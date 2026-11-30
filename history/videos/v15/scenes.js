@@ -141,9 +141,9 @@ S.end = (t) => endCard(t, '1857 का सबसे बड़ा नायक �
 function heroShot(t, z) {
   cam(t, { z, fx: 540, fy: 1100 });
   bg(PAL.battle, noise1(t * 3), 540, 980); rays(540, 980, t, 0.13); sun(540, 980, 240, 0.95);
-  barracks(540, 1330, 0.95); ground(1400);
-  for (let i = 0; i < 5; i++) actor(100 + i * 220, 1402, 0.8, t, { ...SEPOY, wpn: 'spear', fa: [0.5, -1.3], spearA: -0.05, ph: i, still: true });
-  actor(540, 1850, 2.45, t, { ...PANDEY, wpn: 'spear', ...musketPose(1), eye2: 1, ph: 1 });
+  barracks(540, 1560, 1.0); ground(1620);
+  for (let i = 0; i < 5; i++) actor(100 + i * 220, 1622, 0.85, t, { ...SEPOY, wpn: 'spear', fa: [0.5, -1.3], spearA: -0.05, ph: i, still: true });
+  actor(540, 1900, 2.75, t, { ...PANDEY, wpn: 'spear', ...musketPose(1), eye2: 1, ph: 1 });
   embers(t, 40, 151, 0.8);
 }
 S.hook = (t) => { unpush(t); heroShot(t + 100, lerp(1.0, 1.07, prog(t, 0, D))); overlay(() => hookBanner(HOOK, 1)); };
