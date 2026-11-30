@@ -1,6 +1,6 @@
 Part 1/3 (hook, hook_parade, cartridge): 6 lines
   cached take g0_eaa7ca537539.flac: 37.0s, 20.7s spoken, 13.7 letters/s
-  cut by speech recognition (text match 83%)
+  cut by speech recognition (text match 85%)
   line  0:  4.04s spoken (expected ~ 4.2s), pause after 1.55s  अंग्रेज़ हर बाग़ी हिंदुस्तानी सिपाही को 
   line  1:  4.90s spoken (expected ~ 5.0s), pause after 0.84s  वजह था एक सिपाही। 29 मार्च 1857, बैरकपुर
   line  2:  2.35s spoken (expected ~ 2.1s), pause after 1.35s  वो चिल्लाया — भाइयो, उठो! … और गोली चल ग
@@ -15,7 +15,7 @@ Part 1/3 (hook, hook_parade, cartridge): 6 lines
     line  5 final 3.33s
 Part 2/3 (clash, hang): 5 lines
   cached take g1_ccd668438cdb.flac: 20.1s, 13.4s spoken, 15.2 letters/s
-  cut by speech recognition (text match 84%)
+  cut by speech recognition (text match 85%)
   line  6:  2.55s spoken (expected ~ 2.6s), pause after 0.53s  मंगल पांडे अकेले अंग्रेज़ अफ़सरों पर टूट
   line  7:  3.43s spoken (expected ~ 3.5s), pause after 0.76s  हुक्म मिला, पकड़ो उसे! पर जमादार ईश्वरी 
   line  8:  2.06s spoken (expected ~ 1.9s), pause after 0.80s  आख़िर में घायल मंगल पांडे पकड़े गए।
