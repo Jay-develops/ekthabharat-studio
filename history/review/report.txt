@@ -1,7 +1,6 @@
 Part 1/3 (hook, hampi, king): 5 lines
-  gemini-2.5-flash-preview-tts: 29.5s audio (request 1/9)
-  new take: 29.5s, 19.8s spoken, 14.2 letters/s
-  cut by speech recognition (text match 89%)
+  cached take g0_057a702ed4a3.flac: 29.5s, 19.8s spoken, 14.2 letters/s
+  cut by speech recognition (text match 88%)
   line  0:  3.73s spoken (expected ~ 3.2s), pause after 0.95s  भारत का वो शहर, जो कभी रोम जितना बड़ा था
   line  1:  4.82s spoken (expected ~ 5.1s), pause after 0.87s  हम्पी। विजयनगर साम्राज्य की राजधानी। एक 
   line  2:  3.24s spoken (expected ~ 2.9s), pause after 0.86s  और बाज़ारों में हीरे, माणिक और मोती खुले
@@ -13,9 +12,8 @@ Part 1/3 (hook, hampi, king): 5 lines
     line  3 final 4.74s
     line  4 final 5.12s
 Part 2/3 (raichur): 3 lines
-  gemini-2.5-flash-preview-tts: 18.0s audio (request 2/9)
-  new take: 18.0s, 13.8s spoken, 12.6 letters/s
-  cut by speech recognition (text match 89%)
+  cached take g1_d5140131aca9.flac: 18.0s, 13.8s spoken, 12.6 letters/s
+  cut by speech recognition (text match 88%)
   line  5:  5.44s spoken (expected ~ 5.6s), pause after 0.51s  1520। रायचूर का क़िला बीजापुर के आदिल शा
   line  6:  3.56s spoken (expected ~ 3.6s), pause after 0.58s  आदिल शाह तोपें लेकर आया, और विजयनगर की स
   line  7:  4.76s spoken (expected ~ 4.5s), pause after 0.00s  तब राजा ख़ुद घोड़ा दौड़ाकर सबसे आगे! सेन
@@ -23,16 +21,15 @@ Part 2/3 (raichur): 3 lines
     line  6 final 3.97s
     line  7 final 5.69s
 Part 3/3 (twist, loop): 3 lines
-  gemini-2.5-flash-preview-tts: 18.0s audio (request 3/9)
-  new take: 18.0s, 9.5s spoken, 12.7 letters/s
-  cut by speech recognition (text match 88%)
+  cached take g2_b4d148aec177.flac: 18.0s, 9.5s spoken, 12.7 letters/s
+  cut by speech recognition (text match 87%)
   line  8:  5.52s spoken (expected ~ 5.5s), pause after 2.40s  पर उनके जाने के कुछ ही दशक बाद, 1565 में
   line  9:  2.90s spoken (expected ~ 2.8s), pause after 2.51s  आज बचे हैं, बस ये पत्थर… यूनेस्को विश्व 
   line 10:  1.08s spoken (expected ~ 1.2s), pause after 0.00s  और इसीलिए कहते हैं…
     line  8 final 6.73s
     line  9 final 3.73s
     line 10 final 1.20s
-Voice done: 11 lines, 52.4s of speech, 3 new requests
+Voice done: 11 lines, 52.4s of speech, 0 new requests
 
 Length 54.3s (pauses x1.0, voice speed x1.000)
   hook          4.66s  0.00-4.56
@@ -41,5 +38,5 @@ Length 54.3s (pauses x1.0, voice speed x1.000)
   raichur      16.49s  0.15-6.48  6.58-10.55  10.65-16.34
   twist        10.86s  0.15-6.88  6.98-10.71
   loop          1.35s  0.15-1.35
-Rendered 6 scenes in 73s
-Final: 16 - Krishnadevaraya - Vijayanagara.mp4 54.3s (timeline 54.3s) 24.9 MB
+Rendered 6 scenes in 59s
+Final: 16 - Krishnadevaraya - Vijayanagara.mp4 54.3s (timeline 54.3s) 25.0 MB

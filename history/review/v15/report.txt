@@ -1,52 +1,45 @@
-Part 1/3 (hook, hook_parade, cartridge): 6 lines
-  gemini-2.5-flash-preview-tts: 37.0s audio (request 1/9)
-  new take: 37.0s, 20.7s spoken, 13.7 letters/s
-  cut by speech recognition (text match 80%)
-  line  0:  4.04s spoken (expected ~ 4.2s), pause after 1.55s  अंग्रेज़ हर बाग़ी हिंदुस्तानी सिपाही को 
-  line  1:  4.90s spoken (expected ~ 5.0s), pause after 0.84s  वजह था एक सिपाही। 29 मार्च 1857, बैरकपुर
-  line  2:  2.35s spoken (expected ~ 2.1s), pause after 1.35s  वो चिल्लाया — भाइयो, उठो! … और गोली चल ग
-  line  3:  4.08s spoken (expected ~ 4.2s), pause after 1.41s  नाम था मंगल पांडे। ग़ुस्सा था नए कारतूस 
-  line  4:  2.45s spoken (expected ~ 2.4s), pause after 1.43s  अफ़वाह थी, उस पर गाय और सूअर की चर्बी लग
-  line  5:  2.89s spoken (expected ~ 2.8s), pause after 0.00s  हिंदू हो या मुसलमान, हर सिपाही का धर्म द
-    line  0 final 4.65s
-    line  1 final 6.48s
-    line  2 final 3.13s
-    line  3 final 5.07s
-    line  4 final 3.02s
-    line  5 final 3.33s
-Part 2/3 (clash, hang): 5 lines
-  gemini-2.5-flash-preview-tts: 20.1s audio (request 2/9)
-  new take: 20.1s, 13.4s spoken, 15.2 letters/s
-  cut by speech recognition (text match 84%)
-  line  6:  2.55s spoken (expected ~ 2.6s), pause after 0.53s  मंगल पांडे अकेले अंग्रेज़ अफ़सरों पर टूट
-  line  7:  3.43s spoken (expected ~ 3.5s), pause after 0.76s  हुक्म मिला, पकड़ो उसे! पर जमादार ईश्वरी 
-  line  8:  2.06s spoken (expected ~ 1.9s), pause after 0.80s  आख़िर में घायल मंगल पांडे पकड़े गए।
-  line  9:  3.07s spoken (expected ~ 3.0s), pause after 0.94s  8 अप्रैल को, तय तारीख़ से पहले ही, उन्हे
-  line 10:  2.32s spoken (expected ~ 2.4s), pause after 0.00s  अंग्रेज़ों को लगा, क़िस्सा ख़त्म। वो ग़ल
-    line  6 final 2.80s
-    line  7 final 4.20s
-    line  8 final 2.24s
-    line  9 final 3.80s
-    line 10 final 3.14s
-Part 3/3 (spark, loop): 3 lines
-  gemini-2.5-flash-preview-tts: 17.9s audio (request 3/9)
-  new take: 17.9s, 10.9s spoken, 12.9 letters/s
-  cut by speech recognition (text match 86%)
-  line 11:  4.49s spoken (expected ~ 4.3s), pause after 0.91s  एक महीने बाद मेरठ में सिपाही उठ खड़े हुए
-  line 12:  3.47s spoken (expected ~ 3.8s), pause after 4.19s  आग पूरे उत्तर भारत में फैल गई। 1857 की क
-  line 13:  2.90s spoken (expected ~ 2.7s), pause after 0.00s  मंगल पांडे का नाम इतना गूँजा, कि उस दिन 
-    line 11 final 5.10s
-    line 12 final 4.09s
-    line 13 final 3.32s
-Voice done: 14 lines, 54.4s of speech, 3 new requests
+Part 1/3 (hook, hampi, king): 5 lines
+  gemini-2.5-flash-preview-tts: 29.5s audio (request 1/9)
+  new take: 29.5s, 19.8s spoken, 14.2 letters/s
+  cut by speech recognition (text match 89%)
+  line  0:  3.73s spoken (expected ~ 3.2s), pause after 0.95s  भारत का वो शहर, जो कभी रोम जितना बड़ा था
+  line  1:  4.82s spoken (expected ~ 5.1s), pause after 0.87s  हम्पी। विजयनगर साम्राज्य की राजधानी। एक 
+  line  2:  3.24s spoken (expected ~ 2.9s), pause after 0.86s  और बाज़ारों में हीरे, माणिक और मोती खुले
+  line  3:  3.82s spoken (expected ~ 4.0s), pause after 0.85s  राजा थे कृष्णदेवराय। योद्धा भी, और कवि भ
+  line  4:  4.14s spoken (expected ~ 4.6s), pause after 0.00s  दरबार में आठ महान कवि, अष्टदिग्गज। और ते
+    line  0 final 4.56s
+    line  1 final 6.12s
+    line  2 final 4.17s
+    line  3 final 4.74s
+    line  4 final 5.12s
+Part 2/3 (raichur): 3 lines
+  gemini-2.5-flash-preview-tts: 18.0s audio (request 2/9)
+  new take: 18.0s, 13.8s spoken, 12.6 letters/s
+  cut by speech recognition (text match 89%)
+  line  5:  5.44s spoken (expected ~ 5.6s), pause after 0.51s  1520। रायचूर का क़िला बीजापुर के आदिल शा
+  line  6:  3.56s spoken (expected ~ 3.6s), pause after 0.58s  आदिल शाह तोपें लेकर आया, और विजयनगर की स
+  line  7:  4.76s spoken (expected ~ 4.5s), pause after 0.00s  तब राजा ख़ुद घोड़ा दौड़ाकर सबसे आगे! सेन
+    line  5 final 6.33s
+    line  6 final 3.97s
+    line  7 final 5.69s
+Part 3/3 (twist, loop): 3 lines
+  gemini-2.5-flash-preview-tts: 18.0s audio (request 3/9)
+  new take: 18.0s, 9.5s spoken, 12.7 letters/s
+  cut by speech recognition (text match 88%)
+  line  8:  5.52s spoken (expected ~ 5.5s), pause after 2.40s  पर उनके जाने के कुछ ही दशक बाद, 1565 में
+  line  9:  2.90s spoken (expected ~ 2.8s), pause after 2.51s  आज बचे हैं, बस ये पत्थर… यूनेस्को विश्व 
+  line 10:  1.08s spoken (expected ~ 1.2s), pause after 0.00s  और इसीलिए कहते हैं…
+    line  8 final 6.73s
+    line  9 final 3.73s
+    line 10 final 1.20s
+Voice done: 11 lines, 52.4s of speech, 3 new requests
 
-Length 56.8s (pauses x1.0, voice speed x1.000)
-  hook          4.75s  0.00-4.65
-  hook_parade  10.01s  0.15-6.63  6.73-9.86
-  cartridge    11.92s  0.15-5.22  5.32-8.34  8.44-11.77
-  clash         9.74s  0.15-2.95  3.05-7.25  7.35-9.59
-  hang          7.34s  0.15-3.95  4.05-7.19
-  spark         9.59s  0.15-5.25  5.35-9.44
-  loop          3.47s  0.15-3.47
-Rendered 7 scenes in 94s
-Final: 15 - Mangal Pandey - 1857.mp4 56.8s (timeline 56.8s) 35.5 MB
+Length 54.3s (pauses x1.0, voice speed x1.000)
+  hook          4.66s  0.00-4.56
+  hampi        10.69s  0.15-6.27  6.37-10.54
+  king         10.26s  0.15-4.89  4.99-10.11
+  raichur      16.49s  0.15-6.48  6.58-10.55  10.65-16.34
+  twist        10.86s  0.15-6.88  6.98-10.71
+  loop          1.35s  0.15-1.35
+Rendered 6 scenes in 73s
+Final: 16 - Krishnadevaraya - Vijayanagara.mp4 54.3s (timeline 54.3s) 24.9 MB
