@@ -121,8 +121,8 @@ S.end = (t) => endCard(t, 'हम्पी गए हैं? कमेंट म
 function ruinShot(t, z) {
   cam(t, { z, fx: 540, fy: 1100 });
   bg(PAL.temple, noise1(t * 2), 540, 960); rays(540, 960, t, 0.12); sun(540, 960, 230, 0.95);
-  // the king's shadow still stands over his city
-  ctx.save(); ctx.globalAlpha = 0.38; actor(540, 1700, 2.7, t, { ...KDR, ...POSE.raise, wpn: 'sword', still: true, shadow: false }); ctx.restore();
+  // the king still towers over his ruined city
+  glow(540, 1050, 520, '255,214,120', 0.35); actor(540, 1700, 2.7, t, { ...KDR, ...POSE.raise, wpn: 'sword', still: true, shadow: false });
   boulders(t, 1620, 0.9); gopuram(860, 1620, 0.75);
   ctx.fillStyle = INK; for (let i = 0; i < 7; i++) { const h = [420, 260, 350, 200, 390, 290, 230][i]; ctx.fillRect(100 + i * 96, 1620 - h, 42, h); }
   ctx.fillRect(80, 1620 - 445, 380, 34); ground(1620);
