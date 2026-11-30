@@ -1,6 +1,8 @@
 // @common2
 // ---------------- video 16 - Krishnadevaraya & Vijayanagara ----------------
 Object.assign(PAL, { temple: ['#ffeab0', '#2f8f86', '#06201e'], court: ['#f6d8ff', '#8a3a8f', '#1a0620'], battle: ['#ffe2a6', '#b0642a', '#200c02'] }); // v16 look: Hampi jade + royal magenta
+shortsKit({ hideCaptions: ['hook'], hideTail: { loop: 0.45 } });
+const HOOK = ['रोम जितना बड़ा शहर…', 'आज खंडहर क्यों?'];
 const KDR = { hat: 'none', hat2: 'mukut', moustache: true, cloth: '#d4a017' };
 function boulders(t, y = 1180, a = 1) {   // Hampi's boulder hills
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,18,8,0.75)'; const r = rng(16);
@@ -114,3 +116,21 @@ S.twist = (t) => {
 };
 
 S.end = (t) => endCard(t, 'हम्पी गए हैं? कमेंट में लिखिए: हम्पी');
+
+// ---------- HOOK (frame 0 is the cover) and LOOP (its last frame is frame 0 again) ----------
+function ruinShot(t, z) {
+  cam(t, { z, fx: 540, fy: 1100 });
+  bg(PAL.temple, noise1(t * 2), 540, 960); rays(540, 960, t, 0.12); sun(540, 960, 230, 0.95);
+  // the king's shadow still stands over his city
+  ctx.save(); ctx.globalAlpha = 0.3; actor(540, 1640, 2.4, t, { ...KDR, ...POSE.raise, wpn: 'sword', still: true, shadow: false }); ctx.restore();
+  boulders(t, 1440, 0.9); gopuram(860, 1440, 0.6);
+  ctx.fillStyle = INK; for (let i = 0; i < 7; i++) { const h = [320, 200, 270, 150, 300, 220, 180][i]; ctx.fillRect(110 + i * 92, 1440 - h, 36, h); }
+  ctx.fillRect(90, 1440 - 340, 350, 30); ground(1440);
+  embers(t, 24, 161, 0.5);
+}
+S.hook = (t) => { unpush(t); ruinShot(t + 100, lerp(1.0, 1.07, prog(t, 0, D))); overlay(() => hookBanner(HOOK, 1)); };
+S.loop = (t) => {
+  unpush(t); ruinShot(t - D + 100, lerp(1.1, 1.0, ss(prog(t, 0, D)))); // clock arrives at the hook's t = 0
+  const a = prog(t, D - 0.45, D - 0.05); if (a > 0) overlay(() => hookBanner(HOOK, a));
+};
+{ const tw = S.twist; S.twist = (t) => { tw(t); if (t > cue(1)[0]) overlay(() => chip('हम्पी गए हैं? कमेंट करें', 540, 380, 46, prog(t, at(1, 0.5), at(1, 0.8)))); }; }
