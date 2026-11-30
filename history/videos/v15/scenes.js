@@ -1,5 +1,6 @@
 // @common2
 // ---------------- video 15 - Mangal Pandey ----------------
+Object.assign(PAL, { battle: ['#ffd2c4', '#a3302e', '#1c0606'], day: ['#efe6cc', '#7f9e96', '#1c2b28'], court: ['#f2e2c4', '#8a6a4a', '#1e140a'], dusk2: ['#cbb6ea', '#4b3a72', '#0e0a1e'] }); // v15 look: redcoat crimson + barrack teal
 const PANDEY = { hat: 'none', hat2: 'shako', moustache: true, cloth: '#b8231a' };
 const SEPOY = { hat: 'none', hat2: 'shako' };
 function barracks(x, y, s) {   // long colonial barrack block
@@ -131,4 +132,4 @@ S.twist = (t) => {
   grade('archival', t, 0.5);
 };
 
-S.end = (t) => endCard(t, 'क्या आपको ये बात पता थी?');
+S.end = (t) => endCard(t, '1857 का सबसे बड़ा नायक कौन?');
