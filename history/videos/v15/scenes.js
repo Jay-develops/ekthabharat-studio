@@ -1,6 +1,9 @@
 // @common2
 // ---------------- video 15 - Mangal Pandey ----------------
 Object.assign(PAL, { battle: ['#ffd2c4', '#a3302e', '#1c0606'], day: ['#efe6cc', '#7f9e96', '#1c2b28'], court: ['#f2e2c4', '#8a6a4a', '#1e140a'], dusk2: ['#cbb6ea', '#4b3a72', '#0e0a1e'] }); // v15 look: redcoat crimson + barrack teal
+shortsKit({ hideCaptions: ['hook'], hideTail: { loop: 0.45 } });
+const HOOK = ['अंग्रेज़ हर बाग़ी को', '‘पांडे’ क्यों कहते थे?'];
+{ const g0 = grade; grade = (k, t, a) => g0(k, t, k === 'archival' ? a * 0.4 : a); } // brighter than the old sepia look
 const PANDEY = { hat: 'none', hat2: 'shako', moustache: true, cloth: '#b8231a' };
 const SEPOY = { hat: 'none', hat2: 'shako' };
 function barracks(x, y, s) {   // long colonial barrack block
@@ -133,3 +136,19 @@ S.twist = (t) => {
 };
 
 S.end = (t) => endCard(t, '1857 का सबसे बड़ा नायक कौन?');
+
+// ---------- HOOK (frame 0 is the cover) and LOOP (its last frame is frame 0 again) ----------
+function heroShot(t, z) {
+  cam(t, { z, fx: 540, fy: 1100 });
+  bg(PAL.battle, noise1(t * 3), 540, 980); rays(540, 980, t, 0.13); sun(540, 980, 240, 0.95);
+  barracks(540, 1330, 0.95); ground(1400);
+  for (let i = 0; i < 5; i++) actor(100 + i * 220, 1402, 0.8, t, { ...SEPOY, wpn: 'spear', fa: [0.5, -1.3], spearA: -0.05, ph: i, still: true });
+  actor(540, 1850, 2.45, t, { ...PANDEY, wpn: 'spear', ...musketPose(1), eye2: 1, ph: 1 });
+  embers(t, 40, 151, 0.8);
+}
+S.hook = (t) => { unpush(t); heroShot(t + 100, lerp(1.0, 1.07, prog(t, 0, D))); overlay(() => hookBanner(HOOK, 1)); };
+S.loop = (t) => {
+  unpush(t); heroShot(t - D + 100, lerp(1.1, 1.0, ss(prog(t, 0, D)))); // clock arrives at the hook's t = 0
+  const a = prog(t, D - 0.45, D - 0.05); if (a > 0) overlay(() => hookBanner(HOOK, a));
+};
+{ const sp = S.spark; S.spark = (t) => { sp(t); if (t > cue(1)[0]) overlay(() => chip('1857 का आपका हीरो कौन? कमेंट करें', 540, 380, 44, prog(t, at(1, 0.55), at(1, 0.8)))); }; }
