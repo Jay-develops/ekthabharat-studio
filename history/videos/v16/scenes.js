@@ -1,5 +1,6 @@
 // @common2
 // ---------------- video 16 - Krishnadevaraya & Vijayanagara ----------------
+Object.assign(PAL, { temple: ['#ffeab0', '#2f8f86', '#06201e'], court: ['#f6d8ff', '#8a3a8f', '#1a0620'], battle: ['#ffe2a6', '#b0642a', '#200c02'] }); // v16 look: Hampi jade + royal magenta
 const KDR = { hat: 'none', hat2: 'mukut', moustache: true, cloth: '#d4a017' };
 function boulders(t, y = 1180, a = 1) {   // Hampi's boulder hills
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(40,18,8,0.75)'; const r = rng(16);
@@ -49,7 +50,7 @@ S.hampi = (t) => {
     for (const [x, f, ph] of [[220, 1, 0], [860, -1, 2]]) actor(x, 1180, 1.1, t, { hat: 'pagdi', face: f, cloth: x < 540 ? '#2e8b7a' : '#c0392b', ...POSE.forward, ph });
     ctx.fillStyle = INK; ctx.fillRect(420, 1090, 240, 90);
     gems(t, 540, 1080, bazaar);
-    ctx.restore(); chip('हीरे-मोती ढेरों में', 540, 300, 50, bazaar); }
+    ctx.restore(); chip('हीरे-मोती खुलेआम', 540, 300, 50, bazaar); }
 };
 
 // ---------- THE POET KING ----------
@@ -112,4 +113,4 @@ S.twist = (t) => {
     ctx.restore(); slam('यूनेस्को विश्व धरोहर', 230, t, at(1, 0.45), 84); }
 };
 
-S.end = (t) => endCard(t, 'क्या आप कभी हम्पी गए हैं?');
+S.end = (t) => endCard(t, 'हम्पी गए हैं? कमेंट में लिखिए: हम्पी');
