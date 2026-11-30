@@ -142,7 +142,10 @@ def make(pg, v):
     pg.wait_for_function("window.ready === true")
     pg.evaluate('Promise.all([document.fonts.load("700 60px FreeSans"), document.fonts.load("700 60px FreeSerif")])')
     pg.evaluate(f"setScene({json.dumps(sid)}, {d}, {json.dumps([list(c) for c in cues], ensure_ascii=False)})")
-    data = pg.evaluate(f"renderCover({t}, {json.dumps(o, ensure_ascii=False)})")
+    if o.get("style") == "v2":  # the cover IS the video's first frame: hook banner over the hero (shortsKit)
+        data = pg.evaluate(f"(renderFrame({t}, false, false), grab(0.92))")
+    else:
+        data = pg.evaluate(f"renderCover({t}, {json.dumps(o, ensure_ascii=False)})")
     path = OUT / f"{v}.jpg"
     path.write_bytes(base64.b64decode(data))
     print(f"{v}: {sid} @ {t:.2f}s of {d:.2f}s -> {path.name} ({path.stat().st_size // 1024} KB)", flush=True)
