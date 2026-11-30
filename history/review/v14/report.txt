@@ -1,63 +1,58 @@
-Part 1/3 (hook_cliff, title, wedding, fort): 8 lines
-  gemini-2.5-flash-preview-tts: 59.4s audio (request 1/9)
-  new take: 59.4s, 35.5s spoken, 12.9 letters/s
-  speech recognition did not line up (text match 77%) - using pause matching
-  cut by pause matching
-  line  0:  5.70s spoken (expected ~ 5.5s), pause after 1.58s  आधी रात। सीधी खड़ी चट्टान, और रस्सी के स
-  line  1:  4.47s spoken (expected ~ 4.4s), pause after 1.56s  ऊपर क़िले में मुग़लों की फ़ौज सो रही थी।
-  line  2:  2.91s spoken (expected ~ 2.9s), pause after 1.60s  और उनका सरदार, अपने बेटे की शादी छोड़कर 
-  line  3:  3.65s spoken (expected ~ 3.5s), pause after 1.54s  तानाजी मालुसरे! और वो रात, जिसने एक क़िल
-  line  4:  5.79s spoken (expected ~ 5.1s), pause after 1.48s  घर में बेटे की शादी की तैयारी थी — ढोल, 
-  line  5:  4.09s spoken (expected ~ 4.5s), pause after 1.51s  कोंढाणा वापस चाहिए। तानाजी बोले — पहले क
-  line  6:  4.01s spoken (expected ~ 4.5s), pause after 1.34s  कोंढाणा, पुणे के पास पहाड़ की चोटी पर क़
-  line  7:  4.86s spoken (expected ~ 5.1s), pause after 0.00s  सामने से हमला नामुमकिन। तो तानाजी ने चुन
-    line  0 final 7.95s
-    line  1 final 5.46s
-    line  2 final 3.47s
-    line  3 final 4.65s
-    line  4 final 6.65s
-    line  5 final 5.22s
-    line  6 final 5.11s
-    line  7 final 6.10s
-Part 2/3 (climb, fight, rally): 6 lines
-  gemini-2.5-flash-preview-tts: 40.1s audio (request 2/9)
-  new take: 40.1s, 26.2s spoken, 14.1 letters/s
-  cut by speech recognition (text match 80%)
-  line  8:  6.74s spoken (expected ~ 6.3s), pause after 1.48s  कहते हैं, एक घोरपड़ की कमर में रस्सी बाँ
-  line  9:  4.36s spoken (expected ~ 3.6s), pause after 1.30s  फिर अँधेरे में गर्जना गूँजी — हर हर महाद
-  line 10:  4.81s spoken (expected ~ 4.8s), pause after 1.24s  तानाजी और उदयभान आमने-सामने। ढाल टूट गई,
-  line 11:  2.32s spoken (expected ~ 2.6s), pause after 1.30s  आख़िरी वार… और दोनों योद्धा ज़मीन पर गिर
-  line 12:  4.13s spoken (expected ~ 4.8s), pause after 1.38s  सरदार गिरा, मावले पीछे भागने लगे। तभी ता
-  line 13:  3.86s spoken (expected ~ 4.1s), pause after 0.00s  अब लौटने का रास्ता नहीं था। या तो जीतो, 
-    line  8 final 8.85s
-    line  9 final 5.26s
-    line 10 final 5.76s
-    line 11 final 2.75s
-    line 12 final 4.85s
-    line 13 final 4.78s
-Part 3/3 (twist, end): 4 lines
-  gemini-2.5-flash-preview-tts: 28.7s audio (request 3/9)
-  new take: 28.7s, 19.3s spoken, 11.2 letters/s
-  cut by speech recognition (text match 86%)
-  line 14:  3.61s spoken (expected ~ 3.2s), pause after 0.87s  जीत की ख़बर आई, पर साथ में तानाजी के जान
-  line 15:  6.13s spoken (expected ~ 5.9s), pause after 0.91s  कहते हैं, शिवाजी महाराज बोले — गड आला, प
-  line 16:  3.08s spoken (expected ~ 3.0s), pause after 0.93s  और उसी दिन से कोंढाणा का नाम पड़ा — सिंह
-  line 17:  6.50s spoken (expected ~ 7.2s), pause after 0.00s  ऐसे शेर के लिए कमेंट में एक बार लिखिए — 
-    line 14 final 4.48s
-    line 15 final 7.98s
-    line 16 final 3.84s
-    line 17 final 8.23s
-Voice done: 18 lines, 101.4s of speech, 3 new requests
+Part 1/3 (hook_tarain, title, ajmer, ghori): 7 lines
+  gemini-2.5-flash-preview-tts: 48.3s audio (request 1/9)
+  new take: 48.3s, 29.7s spoken, 14.1 letters/s
+  cut by speech recognition (text match 84%)
+  line  0:  4.81s spoken (expected ~ 4.8s), pause after 1.64s  दुश्मन का सुल्तान घायल होकर घोड़े से गिर
+  line  1:  3.96s spoken (expected ~ 3.3s), pause after 1.68s  पर उसे जाने दिया गया। और इसी एक फ़ैसले न
+  line  2:  2.49s spoken (expected ~ 2.3s), pause after 1.69s  पृथ्वीराज चौहान… और उनकी सबसे बड़ी भूल।
+  line  3:  5.93s spoken (expected ~ 5.9s), pause after 1.64s  अजमेर और दिल्ली के युवा राजा। कहते हैं, 
+  line  4:  4.67s spoken (expected ~ 5.3s), pause after 1.63s  उत्तर-पश्चिम से आया मुहम्मद ग़ोरी। 1191 
+  line  5:  3.67s spoken (expected ~ 3.8s), pause after 1.61s  राजपूत हाथियों और घुड़सवारों ने ग़ोरी की
+  line  6:  4.19s spoken (expected ~ 4.4s), pause after 0.00s  ग़ोरी घायल हुआ, एक सिपाही उसे बचाकर भाग 
+    line  0 final 6.00s
+    line  1 final 4.81s
+    line  2 final 2.93s
+    line  3 final 7.28s
+    line  4 final 5.63s
+    line  5 final 4.08s
+    line  6 final 5.12s
+Part 2/3 (return, battle): 4 lines
+  gemini-2.5-flash-preview-tts: 28.2s audio (request 2/9)
+  new take: 28.2s, 18.7s spoken, 10.7 letters/s
+  cut by speech recognition (text match 85%)
+  line  7:  5.91s spoken (expected ~ 5.8s), pause after 0.71s  पर ग़ोरी लौटा। ठीक एक साल बाद, 1192 में,
+  line  8:  5.90s spoken (expected ~ 5.5s), pause after 0.60s  इस बार चाल अलग थी। संधि की बात चलाई, और 
+  line  9:  3.07s spoken (expected ~ 3.7s), pause after 1.72s  तेज़ घुड़सवार तीर बरसाते, पीछे हटते, फिर
+  line 10:  3.78s spoken (expected ~ 3.7s), pause after 0.00s  शाम तक लड़ाई ख़त्म… और पृथ्वीराज बंदी बन
+    line  7 final 7.33s
+    line  8 final 7.37s
+    line  9 final 3.66s
+    line 10 final 4.66s
+Part 3/3 (legend, twist, end): 5 lines
+  gemini-2.5-flash-preview-tts: 41.6s audio (request 3/9)
+  new take: 41.6s, 27.2s spoken, 13.6 letters/s
+  cut by speech recognition (text match 85%)
+  line 11:  4.90s spoken (expected ~ 4.9s), pause after 1.83s  कहते हैं, उन्हें ग़ज़नी ले जाकर अंधा कर 
+  line 12:  8.23s spoken (expected ~ 7.1s), pause after 2.12s  तीरंदाज़ी मुक़ाबले में चंद बरदाई ने एक द
+  line 13:  4.25s spoken (expected ~ 5.2s), pause after 2.03s  पर रुकिए। इतिहासकार कहते हैं, ग़ोरी 1206
+  line 14:  3.46s spoken (expected ~ 3.5s), pause after 1.59s  फिर भी पृथ्वीराज रासो ने ये कहानी सदियों
+  line 15:  6.35s spoken (expected ~ 6.4s), pause after 0.00s  अब आप बताइए — 1191 में ग़ोरी को ज़िंदा ज
+    line 11 final 5.84s
+    line 12 final 9.40s
+    line 13 final 4.67s
+    line 14 final 3.89s
+    line 15 final 7.65s
+Voice done: 16 lines, 90.3s of speech, 3 new requests
 
-Length 107.2s (pauses x1.0, voice speed x1.000)
-  hook_cliff   17.43s  0.00-7.95  8.10-13.56  13.71-17.18
-  title         5.40s  0.15-4.80
-  wedding      12.42s  0.15-6.80  6.95-12.17
-  fort         11.71s  0.15-5.26  5.41-11.51
-  climb         9.20s  0.15-9.00
-  fight        14.52s  0.15-5.41  5.56-11.32  11.47-14.22
-  rally        10.23s  0.15-5.00  5.15-9.93
-  twist        17.30s  0.15-4.63  4.83-12.81  13.11-16.95
-  end           8.98s  0.15-8.38
-Rendered 9 scenes in 78s
-Final: 13 - Tanaji Malusare - Sinhagad.mp4 107.2s (timeline 107.2s) 51.1 MB
+Length 95.7s (pauses x1.0, voice speed x1.000)
+  hook_tarain  11.21s  0.00-6.00  6.15-10.96
+  title         3.68s  0.15-3.08
+  ajmer         7.68s  0.15-7.43
+  ghori        15.53s  0.15-5.78  5.93-10.01  10.16-15.28
+  return       15.20s  0.15-7.48  7.63-15.00
+  battle        8.92s  0.15-3.81  3.96-8.62
+  legend       15.89s  0.15-5.99  6.14-15.54
+  twist         9.21s  0.15-4.82  5.02-8.91
+  end           8.40s  0.15-7.80
+Rendered 9 scenes in 120s
+Final: 14 - Prithviraj Chauhan - Tarain.mp4 95.7s (timeline 95.7s) 42.2 MB

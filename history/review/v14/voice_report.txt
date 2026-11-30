@@ -1,14 +1,45 @@
 Part 1/3 (hook_tarain, title, ajmer, ghori): 7 lines
-  gemini-2.5-flash-preview-tts: 655.1s audio (request 1/9)
-  new take REJECTED (attempt 1): 0.6 letters per spoken second (expected 5-30)
-  gemini-2.5-flash-preview-tts: 232.3s audio (request 2/9)
-  new take REJECTED (attempt 2): 1.8 letters per spoken second (expected 5-30)
-  this part keeps coming back broken as one take - recording it line by line
-  gemini-2.5-flash-preview-tts: 6.6s audio (request 3/9)
-  new take: 6.6s, 5.5s spoken, 12.2 letters/s
-  gemini-2.5-flash-preview-tts: 6.3s audio (request 4/9)
-  new take: 6.3s, 4.0s spoken, 11.4 letters/s
-  gemini-2.5-flash-preview-tts: 5.3s audio (request 5/9)
-  new take: 5.3s, 3.0s spoken, 10.6 letters/s
-  gemini-2.5-flash-preview-tts: 429 { "error": { "code": 429, "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceede
-FAILED: daily voice quota of gemini-2.5-flash-preview-tts is used up - run again after it resets (1:30 PM IST)
+  gemini-2.5-flash-preview-tts: 48.3s audio (request 1/9)
+  new take: 48.3s, 29.7s spoken, 14.1 letters/s
+  cut by speech recognition (text match 84%)
+  line  0:  4.81s spoken (expected ~ 4.8s), pause after 1.64s  दुश्मन का सुल्तान घायल होकर घोड़े से गिर
+  line  1:  3.96s spoken (expected ~ 3.3s), pause after 1.68s  पर उसे जाने दिया गया। और इसी एक फ़ैसले न
+  line  2:  2.49s spoken (expected ~ 2.3s), pause after 1.69s  पृथ्वीराज चौहान… और उनकी सबसे बड़ी भूल।
+  line  3:  5.93s spoken (expected ~ 5.9s), pause after 1.64s  अजमेर और दिल्ली के युवा राजा। कहते हैं, 
+  line  4:  4.67s spoken (expected ~ 5.3s), pause after 1.63s  उत्तर-पश्चिम से आया मुहम्मद ग़ोरी। 1191 
+  line  5:  3.67s spoken (expected ~ 3.8s), pause after 1.61s  राजपूत हाथियों और घुड़सवारों ने ग़ोरी की
+  line  6:  4.19s spoken (expected ~ 4.4s), pause after 0.00s  ग़ोरी घायल हुआ, एक सिपाही उसे बचाकर भाग 
+    line  0 final 6.00s
+    line  1 final 4.81s
+    line  2 final 2.93s
+    line  3 final 7.28s
+    line  4 final 5.63s
+    line  5 final 4.08s
+    line  6 final 5.12s
+Part 2/3 (return, battle): 4 lines
+  gemini-2.5-flash-preview-tts: 28.2s audio (request 2/9)
+  new take: 28.2s, 18.7s spoken, 10.7 letters/s
+  cut by speech recognition (text match 85%)
+  line  7:  5.91s spoken (expected ~ 5.8s), pause after 0.71s  पर ग़ोरी लौटा। ठीक एक साल बाद, 1192 में,
+  line  8:  5.90s spoken (expected ~ 5.5s), pause after 0.60s  इस बार चाल अलग थी। संधि की बात चलाई, और 
+  line  9:  3.07s spoken (expected ~ 3.7s), pause after 1.72s  तेज़ घुड़सवार तीर बरसाते, पीछे हटते, फिर
+  line 10:  3.78s spoken (expected ~ 3.7s), pause after 0.00s  शाम तक लड़ाई ख़त्म… और पृथ्वीराज बंदी बन
+    line  7 final 7.33s
+    line  8 final 7.37s
+    line  9 final 3.66s
+    line 10 final 4.66s
+Part 3/3 (legend, twist, end): 5 lines
+  gemini-2.5-flash-preview-tts: 41.6s audio (request 3/9)
+  new take: 41.6s, 27.2s spoken, 13.6 letters/s
+  cut by speech recognition (text match 85%)
+  line 11:  4.90s spoken (expected ~ 4.9s), pause after 1.83s  कहते हैं, उन्हें ग़ज़नी ले जाकर अंधा कर 
+  line 12:  8.23s spoken (expected ~ 7.1s), pause after 2.12s  तीरंदाज़ी मुक़ाबले में चंद बरदाई ने एक द
+  line 13:  4.25s spoken (expected ~ 5.2s), pause after 2.03s  पर रुकिए। इतिहासकार कहते हैं, ग़ोरी 1206
+  line 14:  3.46s spoken (expected ~ 3.5s), pause after 1.59s  फिर भी पृथ्वीराज रासो ने ये कहानी सदियों
+  line 15:  6.35s spoken (expected ~ 6.4s), pause after 0.00s  अब आप बताइए — 1191 में ग़ोरी को ज़िंदा ज
+    line 11 final 5.84s
+    line 12 final 9.40s
+    line 13 final 4.67s
+    line 14 final 3.89s
+    line 15 final 7.65s
+Voice done: 16 lines, 90.3s of speech, 3 new requests
