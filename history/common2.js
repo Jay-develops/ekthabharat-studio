@@ -569,3 +569,47 @@ function submarine(x, y, s, t, o = {}) {
 }
 PAL.court = ['#ffe0a0', '#d98a3c', '#3a1406'];
 PAL.dusk = PAL.dusk || ['#f6b26b', '#a8452a', '#2a0a08'];
+
+// ---------------- Shorts kit (v15+): first frame = cover, hard cuts, captions in the safe zone ----------------
+// Million-view Shorts open on a bold hook banner over one big subject, cut hard, and keep text out of the
+// bottom quarter (the Shorts title and buttons cover it). Call shortsKit({...}) at the top of a video's scenes.js.
+function hookBanner(lines, a = 1, o = {}) {
+  if (a <= 0) return;
+  const styles = o.styles || [['#ffd60a', '#141414'], ['#e63946', '#ffffff']];
+  const sizes = o.sizes || [90, 104], font = o.font || SANS, maxW = o.maxW || 940;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(o.x || 540, o.y || 330); ctx.rotate(o.rot === undefined ? -0.028 : o.rot);
+  const sc = o.scale || 1; ctx.scale(sc, sc);
+  let y = 0;
+  lines.forEach((txt, i) => {
+    if (!txt) return;
+    const [bgc, fg] = styles[i % styles.length];
+    let s = sizes[i] || sizes[sizes.length - 1];
+    for (; s > 40; s -= 2) { ctx.font = `700 ${s}px ${font}`; if (ctx.measureText(txt).width <= maxW - s * 0.9) break; }
+    const w = ctx.measureText(txt).width + s * 0.9, h = s * 1.5;
+    if (i > 0) y += h / 2;
+    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+    ctx.fillStyle = bgc; ctx.beginPath(); ctx.roundRect(-w / 2, y - h / 2, w, h, s * 0.22); ctx.fill();
+    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, y + s * 0.07);
+    y += h / 2 + (o.gap || 16);
+  });
+  ctx.restore();
+}
+// undo lib's slow 3.5% push inside a scene, so a loop scene can end on exactly the hook's first frame
+function unpush(t) { const zp = 1 + 0.035 * (t / D); ctx.translate(540, 760); ctx.scale(1 / zp, 1 / zp); ctx.translate(-540, -760); }
+function shortsKit(o = {}) {
+  // hard cuts: render.py asks every scene after the first for a 0.35 s dip to black in and out; skip it
+  if (o.hardCuts !== false) {
+    let rf = null;
+    Object.defineProperty(window, 'renderFrame', { configurable: true, set(f) { rf = f; }, get() { return (t) => rf(t, false, false); } });
+  }
+  // captions: bigger and higher (inside the safe zone), hidden in scenes whose banner already says the line
+  const capY = o.capY || 1235, capSize = o.capSize || 68, hide = o.hideCaptions || [], tail = o.hideTail || {};
+  const tb = textBlock;
+  textBlock = function (txt, x, y, size, opt) {
+    if (x === 540 && y === 1420 && size === 60) { y = capY; size = capSize; opt = Object.assign({}, opt, { maxW: 920 }); }
+    return tb(txt, x, y, size, opt);
+  };
+  const cap = captions;
+  captions = function (t) { if (hide.includes(SCN) || (tail[SCN] && t > D - tail[SCN])) return; return cap(t); };
+}
