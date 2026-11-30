@@ -1,55 +1,45 @@
-Part 1/3 (hook_river, title, hampi, king): 8 lines
-  gemini-2.5-flash-preview-tts: 43.5s audio (request 1/9)
-  new take: 43.5s, 33.3s spoken, 12.6 letters/s
+Part 1/3 (hook, hampi, king): 5 lines
+  gemini-2.5-flash-preview-tts: 29.5s audio (request 1/9)
+  new take: 29.5s, 19.8s spoken, 14.2 letters/s
+  cut by speech recognition (text match 89%)
+  line  0:  3.73s spoken (expected ~ 3.2s), pause after 0.95s  भारत का वो शहर, जो कभी रोम जितना बड़ा था
+  line  1:  4.82s spoken (expected ~ 5.1s), pause after 0.87s  हम्पी। विजयनगर साम्राज्य की राजधानी। एक 
+  line  2:  3.24s spoken (expected ~ 2.9s), pause after 0.86s  और बाज़ारों में हीरे, माणिक और मोती खुले
+  line  3:  3.82s spoken (expected ~ 4.0s), pause after 0.85s  राजा थे कृष्णदेवराय। योद्धा भी, और कवि भ
+  line  4:  4.14s spoken (expected ~ 4.6s), pause after 0.00s  दरबार में आठ महान कवि, अष्टदिग्गज। और ते
+    line  0 final 4.56s
+    line  1 final 6.12s
+    line  2 final 4.17s
+    line  3 final 4.74s
+    line  4 final 5.12s
+Part 2/3 (raichur): 3 lines
+  gemini-2.5-flash-preview-tts: 18.0s audio (request 2/9)
+  new take: 18.0s, 13.8s spoken, 12.6 letters/s
+  cut by speech recognition (text match 89%)
+  line  5:  5.44s spoken (expected ~ 5.6s), pause after 0.51s  1520। रायचूर का क़िला बीजापुर के आदिल शा
+  line  6:  3.56s spoken (expected ~ 3.6s), pause after 0.58s  आदिल शाह तोपें लेकर आया, और विजयनगर की स
+  line  7:  4.76s spoken (expected ~ 4.5s), pause after 0.00s  तब राजा ख़ुद घोड़ा दौड़ाकर सबसे आगे! सेन
+    line  5 final 6.33s
+    line  6 final 3.97s
+    line  7 final 5.69s
+Part 3/3 (twist, loop): 3 lines
+  gemini-2.5-flash-preview-tts: 18.0s audio (request 3/9)
+  new take: 18.0s, 9.5s spoken, 12.7 letters/s
   cut by speech recognition (text match 88%)
-  line  0:  6.09s spoken (expected ~ 6.3s), pause after 0.60s  1520। कृष्णा नदी के किनारे दुश्मन की तोप
-  line  1:  5.27s spoken (expected ~ 5.2s), pause after 0.56s  तभी राजा ने वो किया, जो कोई राजा नहीं कर
-  line  2:  2.68s spoken (expected ~ 2.6s), pause after 0.75s  उस दिन क्या हुआ? पहले जानिए… ये राजा था 
-  line  3:  3.07s spoken (expected ~ 2.6s), pause after 0.66s  कृष्णदेवराय… विजयनगर का सबसे महान राजा।
-  line  4:  4.49s spoken (expected ~ 4.4s), pause after 0.43s  राजधानी हम्पी। एक पुर्तगाली यात्री ने लि
-  line  5:  3.88s spoken (expected ~ 3.8s), pause after 0.46s  और यहाँ के बाज़ारों में हीरे, माणिक और म
-  line  6:  4.71s spoken (expected ~ 5.4s), pause after 0.38s  पर कृष्णदेवराय सिर्फ़ योद्धा नहीं, कवि भ
-  line  7:  3.07s spoken (expected ~ 2.9s), pause after 0.00s  और उनके दरबार में थे आठ महान कवि… अष्टदि
-    line  0 final 7.14s
-    line  1 final 6.24s
-    line  2 final 3.39s
-    line  3 final 3.48s
-    line  4 final 5.46s
-    line  5 final 4.41s
-    line  6 final 5.79s
-    line  7 final 3.67s
-Part 2/3 (raichur, tenali): 4 lines
-  gemini-2.5-flash-preview-tts: 27.3s audio (request 2/9)
-  new take: 27.3s, 20.6s spoken, 11.9 letters/s
-  cut by speech recognition (text match 86%)
-  line  8:  4.98s spoken (expected ~ 5.1s), pause after 0.91s  रायचूर का क़िला बीजापुर के आदिल शाह के प
-  line  9:  4.59s spoken (expected ~ 5.0s), pause after 0.95s  आदिल शाह तोपें लेकर पहुँचा। भीषण लड़ाई म
-  line 10:  7.39s spoken (expected ~ 6.2s), pause after 0.94s  और तब राजा ख़ुद सबसे आगे! सेना लौटी, पास
-  line 11:  3.62s spoken (expected ~ 4.3s), pause after 0.00s  और हाँ… इन्हीं के दरबार से जुड़े हैं तेन
-    line  8 final 5.70s
-    line  9 final 5.07s
-    line 10 final 8.69s
-    line 11 final 4.08s
-Part 3/3 (twist, end): 3 lines
-  gemini-2.5-flash-preview-tts: 25.3s audio (request 3/9)
-  new take: 25.3s, 14.7s spoken, 13.7 letters/s
-  cut by speech recognition (text match 58%)
-  line 12:  5.06s spoken (expected ~ 4.9s), pause after 1.68s  पर उनके जाने के कुछ ही दशक बाद, 1565 में
-  line 13:  4.98s spoken (expected ~ 4.8s), pause after 1.61s  आज उसके खंडहर यूनेस्को विश्व धरोहर हैं। 
-  line 14:  4.70s spoken (expected ~ 5.0s), pause after 0.00s  हम्पी गए हैं? तो कमेंट में लिखिए — हम्पी
-    line 12 final 6.27s
-    line 13 final 6.13s
-    line 14 final 6.45s
-Voice done: 15 lines, 82.0s of speech, 3 new requests
+  line  8:  5.52s spoken (expected ~ 5.5s), pause after 2.40s  पर उनके जाने के कुछ ही दशक बाद, 1565 में
+  line  9:  2.90s spoken (expected ~ 2.8s), pause after 2.51s  आज बचे हैं, बस ये पत्थर… यूनेस्को विश्व 
+  line 10:  1.08s spoken (expected ~ 1.2s), pause after 0.00s  और इसीलिए कहते हैं…
+    line  8 final 6.73s
+    line  9 final 3.73s
+    line 10 final 1.20s
+Voice done: 11 lines, 52.4s of speech, 3 new requests
 
-Length 86.9s (pauses x1.0, voice speed x1.000)
-  hook_river   17.32s  0.00-7.14  7.29-13.53  13.68-17.07
-  title         4.23s  0.15-3.63
-  hampi        10.37s  0.15-5.61  5.76-10.17
-  king         10.01s  0.15-5.94  6.09-9.76
-  raichur      20.21s  0.15-5.85  6.00-11.07  11.22-19.91
-  tenali        4.48s  0.15-4.23
-  twist        13.05s  0.15-6.42  6.62-12.75
-  end           7.20s  0.15-6.60
-Rendered 8 scenes in 112s
-Final: 16 - Krishnadevaraya - Vijayanagara.mp4 86.9s (timeline 86.9s) 45.4 MB
+Length 54.3s (pauses x1.0, voice speed x1.000)
+  hook          4.66s  0.00-4.56
+  hampi        10.69s  0.15-6.27  6.37-10.54
+  king         10.26s  0.15-4.89  4.99-10.11
+  raichur      16.49s  0.15-6.48  6.58-10.55  10.65-16.34
+  twist        10.86s  0.15-6.88  6.98-10.71
+  loop          1.35s  0.15-1.35
+Rendered 6 scenes in 73s
+Final: 16 - Krishnadevaraya - Vijayanagara.mp4 54.3s (timeline 54.3s) 24.9 MB
