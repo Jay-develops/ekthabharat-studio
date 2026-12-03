@@ -174,7 +174,7 @@ S.rule = (t) => {
   for (let i = 0; i < 4; i++) actor(640 + i * 105, 1300, 0.85, t, { hat: ['pagdi', 'none', 'turban'][i % 3], face: -1, ...poseMix(POSE.idle, POSE.fist, prog(t, at(0, 0.45) + i * 0.2, at(0, 0.45) + i * 0.2 + 0.4)), prop: i % 2 ? 'lathi' : null, ph: i });
   banda(300, 1320, 1.7, t, { wpn: null, ...POSE.forward });
   scroll(600, 520, 520, 230, prog(t, at(0, 0.3), at(0, 0.42)) * (1 - coin), ['ज़मीन', 'जोतने वाले की'], {});
-  if (coin > 0) { ctx.save(); ctx.globalAlpha = coin; const cx = 600, cy = 520, r = 130 * easeBack(coin); glow(cx, cy, 260, '255,214,120', 0.6);
+  if (coin > 0) { ctx.save(); ctx.globalAlpha = coin; const cx = 600, cy = 520, r = Math.max(24, 130 * easeBack(coin)); glow(cx, cy, 260, '255,214,120', 0.6);
     ctx.fillStyle = '#e8b93a'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.strokeStyle = '#8a5a10'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r - 14, 0, 7); ctx.stroke();
     ctx.fillStyle = '#5a3406'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 44px ${SERIF}`; ctx.fillText('गुरु के', cx, cy - 24); ctx.fillText('नाम', cx, cy + 30); ctx.restore(); }
   slam('ज़मीन किसानों की', 240, t, at(0, 0.45), 84, { until: at(0, 0.68) });
