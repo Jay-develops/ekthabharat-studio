@@ -1,145 +1,132 @@
 // @common2
-// ---------------- video 19 - Nalanda Mahavihara ----------------
-const MONK = { hat: 'none', cloth: '#c8641a' };
-function leaves(x, y, s, n = 6, a = 1, burn = 0) {   // stack of palm-leaf manuscripts tied with cord
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(s, s);
-  for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? '#d9b77a' : '#c9a464'; ctx.fillRect(-110 + (i % 3) * 3, -i * 14, 220, 12); }
-  ctx.fillStyle = '#5a2a10'; ctx.fillRect(-60, -n * 14, 6, n * 14); ctx.fillRect(56, -n * 14, 6, n * 14);
-  if (burn > 0) { ctx.globalCompositeOperation = 'source-atop'; ctx.fillStyle = `rgba(30,10,4,${burn})`; ctx.fillRect(-120, -n * 14, 240 * burn, n * 14 + 4); }
-  ctx.restore();
+// ---------------- video 19 - Rani Abbakka of Ullal ----------------
+// Hero-first: the queen is the biggest, brightest figure; the Portuguese stay small.
+const ABBAKKA = { woman: true, hat: 'none', hat2: 'bun', cloth: '#7a3cbf' };
+const PORT = { hat: 'none', hat2: 'cap', coat: true, beard: true };
+function fireArrows(t, t0, x0, y0, x1, y1, n = 10, seed = 1) {   // flaming arrows in an arc
+  const r = rng(seed);
+  for (let i = 0; i < n; i++) { const d = r() * 0.5, k = prog(t, t0 + d, t0 + d + 1.1); if (k <= 0 || k >= 1) continue;
+    const tx = x1 + (r() - 0.5) * 220, ty = y1 + (r() - 0.5) * 80, x = lerp(x0, tx, k), y = lerp(y0, ty, k) - Math.sin(k * Math.PI) * 300;
+    const dx = tx - x0, dy = (ty - y0) - Math.cos(k * Math.PI) * 300 * Math.PI;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(Math.atan2(dy, dx)); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-50, 0); ctx.lineTo(10, 0); ctx.stroke(); ctx.restore();
+    glow(x, y, 26, '255,150,50', 0.9); }
 }
-function shelves(x, y, s, t, lit = 0) {   // library shelves full of manuscripts
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = INK;
-  ctx.fillRect(-300, -620, 600, 620); ctx.fillStyle = 'rgba(255,200,120,' + (0.2 + 0.25 * lit) + ')';
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) ctx.fillRect(-270 + c * 190, -590 + r * 118, 160, 96);
+function coastGuard(x, y, s, t) {   // modern patrol vessel
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 1.2) * 4); ctx.scale(s, s); ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.moveTo(-420, -40); ctx.lineTo(380, -40); ctx.lineTo(460, -110); ctx.lineTo(-400, -110); ctx.closePath(); ctx.fill();
+  ctx.fillRect(-200, -200, 320, 90); ctx.fillRect(-120, -260, 180, 60); ctx.fillRect(-30, -340, 10, 80);
+  ctx.fillStyle = 'rgba(255,214,150,0.6)'; for (let i = 0; i < 6; i++) ctx.fillRect(-180 + i * 50, -180, 30, 24);
+  ctx.fillStyle = '#e06a1a'; ctx.beginPath(); ctx.moveTo(140, -110); ctx.lineTo(200, -110); ctx.lineTo(160, -40); ctx.lineTo(100, -40); ctx.fill();
   ctx.restore();
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) leaves(x + (-190 + c * 190) * s, y + (-500 + r * 118) * s, 0.55 * s, 5);
-}
-function backpack(x, y, s, p) {   // Xuanzang's travelling frame
-  inFrame(x, y, s, p, (o) => { ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillStyle = INK;
-    ctx.strokeRect(-70, -300 + o, 44, 170); ctx.fillRect(-66, -250 + o, 36, 60);
-    ctx.beginPath(); ctx.moveTo(-48, -300 + o); ctx.lineTo(-48, -350 + o); ctx.stroke(); ctx.beginPath(); ctx.ellipse(-48, -352 + o, 50, 10, 0, 0, 7); ctx.fill(); ctx.restore(); });
 }
 
 // ---------- HOOK ----------
-S.hook_fire = (t) => {
-  const c1 = cue(1)[0];
-  cam(t, { z: lerp(1.0, 1.15, prog(t, 0, D)), fy: 1000, shake: 2 });
-  bg(PAL.fire, noise1(t * 4), 540, 800);
-  ctx.save(); ctx.globalAlpha = 0.6; vihara(540, 1180, 1.25, 1, t); ctx.restore();
-  fireRow(120, 960, 1000, t, 1.1, 3, 0.9); flames(300, 800, 0.9, t, 4); flames(780, 760, 1.0, t, 5);
-  smoke(540, 600, t, 7, 12, 1.6, 0.25); embers(t, 70, 191, 1);
-  ground(1180);
-  // falling burning leaves
-  for (let i = 0; i < 8; i++) { const k = (t * 0.25 + i / 8) % 1, x = 120 + i * 120 + Math.sin(t + i) * 30, y = lerp(500, 1150, k); ctx.save(); ctx.translate(x, y); ctx.rotate(t * 2 + i); ctx.fillStyle = '#d9b77a'; ctx.globalAlpha = 1 - k; ctx.fillRect(-30, -5, 60, 10); ctx.restore(); }
-  slam('बिहार  ·  लगभग 1200 ईस्वी', 220, t, 0.15, 72, { until: c1 });
-  if (t > c1) legendTag(t, prog(t, c1, c1 + 0.3));
-  grade('blood', t, 0.25);
+S.hook_sea = (t) => {
+  const c1 = cue(1)[0], burn = prog(t, 1.6, 3.2);
+  cam(t, { z: lerp(1, 1.12, prog(t, 0, D)), fy: 950, shake: 2 + hit(t, 1.6, 0.6, 10) });
+  bg(PAL.night, noise1(t * 2), 700, 700); stars(t, 0.6); moon(220, 330, 50);
+  for (const [x, s, ph] of [[700, 0.55, 0], [960, 0.45, 2]]) carrack(x, 1000, s, t, { ph, face: -1 });
+  water(1000, t, 0.6);
+  if (burn > 0) { flames(700, 820, 0.7 * burn, t, 3); flames(960, 850, 0.55 * burn, t, 4); smoke(800, 600, t, 5, 8, 1.2, 0.2 * burn); }
+  fireArrows(t, 0.4, 100, 1150, 760, 840, 12, 1); fireArrows(t, 1.4, 100, 1150, 930, 860, 10, 2);
+  ground(1200);
+  { const a = prog(t, c1 - 0.2, c1 + 0.4); glow(260, 880, 260, '255,170,90', 0.2 + 0.4 * a); actor(260, 1215, lerp(1.45, 1.8, ss(a)), t, { ...ABBAKKA, ...poseMix(POSE.point, POSE.raise, a), wpn: 'sword', eye2: 1, ph: 1 }); }
+  slam('उसी दिन महल छिन चुका था', 260, t, cue(2)[0] + 0.3, 70, { maxW: 980 });
+  slam('अरब सागर  ·  सोलहवीं सदी', 220, t, 0.15, 72, { until: c1 });
 };
 
 // ---------- TITLE ----------
 S.title = (t) => {
-  cam(t, { z: lerp(1.1, 1, easeOut(prog(t, 0, 1.2))) });
-  bg(PAL.temple, noise1(t * 2), 540, 860); rays(540, 860, t, 0.09); sun(540, 860, 170, 0.95);
-  ctx.save(); ctx.globalAlpha = 0.6; vihara(540, 1220, 1.0, 0.6, t); stupa(900, 1220, 0.5); ctx.restore(); ground(1220);
-  for (let i = 0; i < 5; i++) actor(160 + i * 190, 1240, 0.9, t, { ...MONK, walk: t * 3 + i, prop: 'book', ph: i });
-  title2(t, 'नालंदा', 'ज्ञान का महाविहार', { y: 220, size: 140 });
+  cam(t, { z: lerp(1.1, 1, easeOut(prog(t, 0, 1.2))), shake: hit(t, 0, 0.6, 14) });
+  bg(PAL.sea, noise1(t * 3), 540, 860); rays(540, 860, t, 0.09); sun(540, 860, 170, 0.95);
+  water(1100, t, 0.5); ground(1200);
+  for (const x of [130, 950]) tree(x, 1200, 1.2, t, x);
+  actor(540, 1210, 1.9, t, { ...ABBAKKA, ...POSE.raise, wpn: 'sword', eye2: 1, ph: 1 });
+  title2(t, 'रानी अब्बक्का', 'उल्लाल  ·  सोलहवीं सदी', { y: 220, size: 120 });
 };
 
-// ---------- CAMPUS ----------
-S.campus = (t) => {
-  const c1 = cue(1)[0], busy = prog(t, c1 - 0.3, c1 + 0.4);
-  cam(t, { z: lerp(1, 1.1, prog(t, 0, D)), fx: 540, fy: lerp(900, 1050, prog(t, 0, D)) });
-  bg(PAL.day, 0, 540, 700); hills(950, 140, 1911, 0.25);
-  ctx.save(); ctx.globalAlpha = 0.6; vihara(260, 1150, 0.62, 0, t); vihara(800, 1150, 0.62, 0, t); stupa(540, 1150, 0.6); ctx.restore();
+// ---------- ULLAL ----------
+S.ullal = (t) => {
+  const c1 = cue(1)[0], port = prog(t, c1 - 0.3, c1 + 0.4);
+  cam(t, { z: lerp(1, 1.08, prog(t, 0, D)) });
+  bg(mixPal(PAL.day, PAL.battle, port), 0, 540, 700);
+  hills(900, 120, 2201, 0.3); water(980, t, 0.5);
+  for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(200 + i * 260 + Math.sin(t + i) * 10, 960); ctx.fillStyle = INK; ctx.beginPath(); ctx.moveTo(-90, 0); ctx.quadraticCurveTo(0, 40, 90, 0); ctx.lineTo(70, -20); ctx.lineTo(-70, -20); ctx.fill(); ctx.fillRect(-3, -150, 6, 130); ctx.beginPath(); ctx.moveTo(3, -150); ctx.lineTo(70, -40); ctx.lineTo(3, -40); ctx.fill(); ctx.restore(); }
   ground(1180);
-  slam('पाँचवीं सदी  ·  गुप्त काल', 220, t, 0.15, 76, { until: c1 });
-  if (busy > 0) { ctx.save(); ctx.globalAlpha = busy;
-    for (let i = 0; i < 9; i++) actor(((i * 150 + t * (i % 2 ? 40 : -40)) % 1300 + 1300) % 1300 - 100, 1200 + (i % 3) * 30, 0.7, t, { ...MONK, face: i % 2 ? 1 : -1, walk: t * 4 + i, prop: i % 3 === 0 ? 'book' : null, ph: i });
-    ctx.restore(); chip('हज़ारों विद्यार्थी  ·  हज़ारों शिक्षक', 540, 360, 46, busy); }
-  chip('700 साल', 540, 460, 52, prog(t, at(0, 0.6), at(0, 0.8)) * (1 - busy));
+  for (let i = 0; i < 3; i++) { const x = 160 + i * 300; ctx.fillStyle = '#7a3a12'; ctx.beginPath(); ctx.arc(x, 1160, 40, Math.PI, 0); ctx.fill(); ctx.fillStyle = ['#c0392b', '#d4a017', '#2e8b3e'][i]; ctx.beginPath(); ctx.arc(x, 1150, 30, Math.PI, 0); ctx.fill(); }
+  chip('उल्लाल  ·  मंगलौर के पास', 540, 230, 46, prog(t, 0.2, 0.6) * (1 - port));
+  chip('मसाले  ·  काली मिर्च  ·  चावल', 540, 330, 42, prog(t, at(0, 0.5), at(0, 0.7)) * (1 - port));
+  if (port > 0) { carrack(820, 980, 0.5 * port, t, { face: -1 }); scroll(540, 480, 520, 260, port, ['पुर्तगाली परमिट', 'और कर दो!'], {}); }
 };
 
-// ---------- THE GATE EXAM ----------
-S.exam = (t) => {
-  const q = at(0, 0.45), back = prog(t, at(0, 0.7), D);
-  cam(t, { z: lerp(1, 1.12, prog(t, 0, D)), fy: 1000 });
-  bg(PAL.court, 0, 540, 700);
-  // the gateway
-  ctx.fillStyle = INK; ctx.fillRect(330, 560, 80, 620); ctx.fillRect(670, 560, 80, 620); ctx.fillRect(300, 520, 480, 70);
-  ctx.fillStyle = 'rgba(255,214,150,0.35)'; ctx.fillRect(410, 590, 260, 590);
-  ground(1180);
-  actor(560, 1180, 1.15, t, { ...MONK, face: -1, beard: true, ...poseMix(POSE.idle, POSE.point, prog(t, q - 0.2, q)), prop: 'staff', ph: 1 });
-  // hopefuls arrive, most turn away
-  for (let i = 0; i < 4; i++) { const leave = i < 3 && back > i * 0.25; actor(lerp(240, -200, leave ? prog(t, at(0, 0.7) + i * 0.4, at(0, 0.7) + i * 0.4 + 1.2) : 0) - i * 90, 1180, 0.95, t, { hat: 'pagdi', face: leave ? -1 : 1, walk: leave ? t * 6 + i : null, ...(leave ? {} : POSE.pray), ph: i + 2 }); }
-  if (t > q) overlay(() => { for (let k = 0; k < 3; k++) { const a = prog(t, q + k * 0.25, q + k * 0.25 + 0.3); if (a > 0) chip('?', 620 + k * 90, 760 - k * 40, 70, a * (1 - back * 0.6)); } });
-  stamp('दाख़िला: सबसे कठिन परीक्षा', 540, 330, t, at(0, 0.2), { size: 58 });
+// ---------- SHE REFUSES ----------
+S.refuse = (t) => {
+  const no = at(0, 0.25);
+  cam(t, { z: lerp(1, 1.1, prog(t, 0, D)), fy: 1000, shake: hit(t, no, 0.5, 12) });
+  bg(PAL.court, 0, 540, 700); ctx.save(); ctx.globalAlpha = 0.45; palace(540, 1060, 0.85); ctx.restore(); ground(1180);
+  actor(200, 1190, 0.95, t, { ...PORT, ...POSE.forward, prop: 'book', ph: 2 });
+  actor(520, 1215, 1.7, t, { ...ABBAKKA, face: -1, ...POSE.hips, eye2: 1, ph: 1 });
+  stamp('इनकार', 540, 380, t, no, { size: 100 });
+  const k = prog(t, at(0, 0.45), at(0, 0.8));
+  for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = prog(t, at(0, 0.45) + i * 0.15, at(0, 0.45) + i * 0.15 + 0.3); actor(700 + i * 70, 1200, 0.75, t, { hat: ['pagdi', 'none', 'turban'][i % 3], face: -1, ...POSE.fist, wpn: 'spear', ph: i }); ctx.restore(); }
+  chip('हिंदू  ·  जैन  ·  मुसलमान', 760, 560, 44, k);
 };
 
-// ---------- XUANZANG ----------
-S.xuanzang = (t) => {
-  const c1 = cue(1)[0];
-  cam(t, { z: lerp(1, 1.06, prog(t, 0, D)) });
-  bg(PAL.map, 0, 540, 700);
-  if (t < c1 + 0.2) {
-    const k = ss(prog(t, 0.3, at(0, 0.9)));
-    mapCard(t, 1, [[820, 360, 'चीन', 0, -24], [300, 760, 'नालंदा', 0, 44]], k, { x: 120, y: 260, w: 840, h: 700 });
-    const p = { hat: 'none', walk: t * 6, ph: 1 };
-    const x = lerp(820, 300, k), y = lerp(360, 760, k) + 40; actor(x, y, 0.32, t, p); backpack(x, y, 0.32, p);
-    chip('ह्वेन त्सांग  ·  सातवीं सदी', 540, 1150, 48, prog(t, 0.2, 0.7));
-  } else {
-    const pts = [[540, 720, 'नालंदा', 0, 44], [880, 420, 'चीन', 0, -24], [940, 560, 'कोरिया', 0, -24], [560, 420, 'तिब्बत', 0, -24], [860, 1000, 'इंडोनेशिया', 0, 44]];
-    mapCard(t, 1, pts.slice(0, 1), 1, { x: 120, y: 260, w: 840, h: 860 });
-    pts.slice(1).forEach(([x, y, n], i) => { const a = prog(t, c1 + i * 0.35, c1 + i * 0.35 + 0.5); if (a <= 0) return;
-      ctx.save(); ctx.globalAlpha = a; ctx.setLineDash([12, 10]); ctx.strokeStyle = '#8a3a14'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(lerp(x, 540, a), lerp(y, 720, a)); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#5a240c'; ctx.font = `700 38px ${SANS}`; ctx.textAlign = 'center'; ctx.fillText(n, x, y - 24); ring(x, y, t, a); ctx.restore(); });
-    slam('पूरा एशिया', 220, t, at(1, 0.5), 96);
-  }
-};
-
-// ---------- THE LIBRARY ----------
-S.library = (t) => {
-  const c1 = cue(1)[0];
-  cam(t, { z: lerp(1.05, 1.15, prog(t, 0, D)), fy: 950 });
-  bg(PAL.temple, noise1(t * 2), 540, 650); rays(540, 500, t, 0.07);
-  shelves(540, 1180, 1.1, t, 0.6 + 0.4 * pulse(t, 0.5)); ground(1180);
-  for (const [x, f] of [[150, 1], [930, -1]]) actor(x, 1180, 1.0, t, { ...MONK, face: f, ...POSE.hold, prop: 'book', ph: x });
-  slam('धर्मगंज', 230, t, at(0, 0.2), 130, { until: c1 + 0.4 });
-  if (t > c1) overlay(() => { ['बौद्ध दर्शन', 'गणित', 'व्याकरण', 'चिकित्सा', 'खगोल'].forEach((s, i) => { const a = prog(t, c1 + i * 0.4, c1 + i * 0.4 + 0.3); if (a > 0) chip(s, i % 2 ? 760 : 320, 300 + i * 90, 48, a); }); });
-};
-
-// ---------- THE ATTACK ----------
+// ---------- THE ATTACKS ----------
 S.attack = (t) => {
-  const c1 = cue(1)[0], burn = prog(t, c1, D);
-  cam(t, { z: lerp(1, 1.12, prog(t, 0, D)), shake: 4 + hit(t, c1 + 0.2, 0.6, 16) });
-  bg(mixPal(PAL.battle, PAL.fire, burn), noise1(t * 4), 540, 760);
-  ctx.save(); ctx.globalAlpha = 0.6; vihara(560, 1180, 0.9, burn, t); ctx.restore();
-  if (burn > 0) { fireRow(240, 880, 1000, t, 0.9 * burn, 6); smoke(560, 700, t, 9, 10, 1.4, 0.22 * burn); embers(t, 50, 192, burn); }
-  ground(1180);
-  if (t < c1 + 0.3) for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) rider(-300 + i * 220 + t * 120 + r * 100, 1180 + r * 60, 0.6 + r * 0.12, t * 1.5, { hat: 'turban', wpn: 'sword', fa: [2.6, 0.2], ph: i + r });
-  else for (let i = 0; i < 4; i++) leaves(260 + i * 190, 1170, 0.7, 4, 1, prog(t, c1 + 0.4 + i * 0.3, c1 + 1.4 + i * 0.3));
-  chip('बख़्तियार ख़िलजी', 540, 260, 46, prog(t, 0.3, 0.8) * (1 - prog(t, c1 - 0.3, c1)));
-  stamp('नालंदा ख़ामोश', 540, 360, t, at(1, 0.7), { size: 80 });
-  grade('blood', t, 0.25 + 0.2 * burn);
+  const c1 = cue(1)[0];
+  cam(t, { z: lerp(1, 1.08, prog(t, 0, D)), shake: 4 + hit(t, 0.6, 0.6, 16) });
+  if (t < c1) { bg(PAL.sea, noise1(t * 3), 540, 700); water(1000, t, 0.6);
+    const back = prog(t, at(0, 0.6), D);
+    for (let i = 0; i < 3; i++) carrack(lerp(700, 1300, back) + i * 180, 990, 0.42, t, { ph: i, face: back > 0 ? 1 : -1 });
+    for (let i = 0; i < 3; i++) boom(560 + i * 160, 900, t, 0.5 + i * 0.6, 0.6, i + 2);
+    ground(1200); for (let i = 0; i < 5; i++) actor(80 + i * 90, 1200, 0.75, t, { hat: 'pagdi', ...POSE.fist, wpn: 'spear', ph: i });
+    slam('1555', 220, t, 0.15, 120); chip('पुर्तगाली हारकर लौटे', 540, 380, 46, back); }
+  else { bg(PAL.blood, noise1(t * 3), 540, 760); ctx.save(); ctx.globalAlpha = 0.55; palace(540, 1080, 0.85); ctx.restore(); fireRow(220, 860, 1000, t, 0.6, 3, 0.8); ground(1180);
+    troop(t - c1, { y: 1220, n: 7, s: 0.7, dir: 1, x: 100, speed: 80, kind: 'redcoat' });
+    slam('1568', 220, t, c1 + 0.1, 120); stamp('उल्लाल पर कब्ज़ा', 540, 400, t, at(1, 0.4), { size: 70 }); grade('blood', t, 0.25); }
+};
+
+// ---------- THE NIGHT RAID ----------
+S.night = (t) => {
+  const c1 = cue(1)[0], burn = prog(t, c1 + 0.6, D);
+  cam(t, { z: lerp(1, 1.15, prog(t, 0, D)), fy: 1000, shake: t > c1 ? 5 + hit(t, c1, 0.6, 18) : 0 });
+  bg(t < c1 ? PAL.night : PAL.fire, noise1(t * 4), 540, 700); if (t < c1) { stars(t, 0.5); moon(820, 300, 45); }
+  if (t < c1) { ground(1180); legendTag(t, prog(t, 0.2, 0.6));
+    for (let i = 6; i >= 0; i--) actor(lerp(60, 640, prog(t, 0.3, D)) - i * 95, i === 0 ? 1215 : 1190, i === 0 ? 1.55 : 0.8, t, { hat: i === 0 ? 'none' : 'pagdi', woman: i === 0, hat2: i === 0 ? 'bun' : null, walk: t * 5 + i, wpn: 'sword', ph: i, cloth: i === 0 ? ABBAKKA.cloth : null, eye2: i === 0 ? 1 : 0 });
+    slam('सिर्फ़ 200 सैनिक', 240, t, at(0, 0.6), 88);
+    for (let i = 0; i < 3; i++) tent(760 + i * 120, 1180, 0.7, 0.4); }
+  else { water(1040, t, 0.6);
+    for (const [x, s, ph] of [[640, 0.45, 0], [900, 0.4, 2]]) carrack(x, 1030, s, t, { ph, face: -1, tilt: 0.06 * burn });
+    if (burn > 0) { flames(640, 880, 0.6 * burn, t, 7); flames(900, 900, 0.5 * burn, t, 8); embers(t, 50, 221, burn); }
+    fireArrows(t, c1 + 0.1, 120, 1200, 700, 900, 14, 4);
+    ground(1200); glow(260, 880, 260, '255,170,90', 0.45); actor(260, 1215, 1.8, t, { ...ABBAKKA, ...poseMix(POSE.point, POSE.raise, pulse(t, 0.8)), wpn: 'sword', eye2: 1, ph: 1 });
+    slam('अग्निबाण!', 260, t, c1 + 0.4, 110); }
+};
+
+// ---------- BETRAYAL ----------
+S.betray = (t) => {
+  cam(t, { z: lerp(1.08, 1, prog(t, 0, D)) });
+  bg(PAL.jail, 0, 540, 700); ctx.fillStyle = INK; ctx.fillRect(-20, 300, W + 40, 100); ground(1180);
+  actor(540, 1215, 1.7, t, { ...ABBAKKA, ...poseMix(POSE.mourn, POSE.hips, prog(t, at(0, 0.6), at(0, 0.8))), eye2: 1, ph: 1 });
+  bars(0.85 * prog(t, 0.3, 1.0), 160, 920, 110);
+  legendTag(t, prog(t, 0.2, 0.6));
+  stamp('धोखा', 540, 420, t, at(0, 0.3), { size: 96, alpha: 1 - prog(t, at(0, 0.55), at(0, 0.65)) });
+  slam('झुकी नहीं', 300, t, at(0, 0.8), 110);
+  grade('archival', t, 0.3);
 };
 
 // ---------- TWIST ----------
 S.twist = (t) => {
-  const c1 = cue(1)[0], nw = prog(t, c1 - 0.3, c1 + 0.4);
+  const c1 = cue(1)[0], ship = prog(t, c1 - 0.3, c1 + 0.4);
   cam(t, { z: lerp(1, 1.08, prog(t, 0, D)) });
-  bg(mixPal(PAL.dawn, PAL.day, nw), 0, 540, 700); rays(540, 640, t, 0.08); sun(540, 640, 130, 0.9);
-  if (nw < 1) { ctx.save(); ctx.globalAlpha = 1 - nw;
-    // ruins: the stepped brick walls of today's site
-    ctx.fillStyle = 'rgba(30,12,5,0.8)'; for (let i = 0; i < 5; i++) ctx.fillRect(140 + i * 70, 1180 - (i + 1) * 60, 800 - i * 140, 60);
-    for (let i = 0; i < 6; i++) { ctx.fillStyle = HOLE; ctx.fillRect(180 + i * 130, 1140, 40, 30); }
-    for (const x of [120, 960]) { ctx.fillStyle = 'rgba(30,12,5,0.8)'; ctx.fillRect(x - 40, 900, 80, 280); }
-    ground(1180); ctx.restore();
-    slam('2016  ·  यूनेस्को विश्व धरोहर', 230, t, at(0, 0.5), 72, { until: c1 }); }
-  if (nw > 0) { ctx.save(); ctx.globalAlpha = nw;
-    ctx.fillStyle = INK; ctx.fillRect(200, 860, 680, 320); for (let i = 0; i < 7; i++) { ctx.fillStyle = 'rgba(255,214,150,0.5)'; ctx.fillRect(240 + i * 92, 920, 50, 70); ctx.fillRect(240 + i * 92, 1040, 50, 70); }
-    ground(1180);
-    for (let i = 0; i < 6; i++) actor(120 + i * 170, 1240, 0.8, t, { hat: 'none', hat2: i % 3 === 0 ? 'bun' : null, woman: i % 3 === 0, walk: t * 4 + i, prop: 'book', ph: i });
-    ctx.restore(); slam('नया नालंदा विश्वविद्यालय', 230, t, at(1, 0.4), 78); }
+  bg(mixPal(PAL.dawn, PAL.sea, ship), 0, 540, 700); rays(540, 640, t, 0.08); sun(540, 640, 120, 0.85);
+  if (ship < 1) { ctx.save(); ctx.globalAlpha = 1 - ship; ground(1180);
+    crowd(t, { y: 1220, n: 9, s: 0.7, seed: 22, fists: 0.3, flags: 0.2, hats: ['pagdi', 'none'] });
+    for (let i = 0; i < 2; i++) lamp(200 + i * 680, 1140, 1.2, t);
+    ctx.restore(); chip('वीर रानी अब्बक्का उत्सव', 540, 300, 48, prog(t, 0.3, 0.8) * (1 - ship)); }
+  if (ship > 0) { ctx.save(); ctx.globalAlpha = ship; water(1060, t, 0.6); coastGuard(540, 1080, 0.9, t); ctx.restore();
+    chip('भारतीय तटरक्षक बल', 540, 300, 46, prog(t, c1, c1 + 0.5)); slam('ICGS रानी अब्बक्का', 420, t, at(1, 0.6), 76); }
 };
 
-S.end = (t) => endCard(t, 'नालंदा में आप कौन-सा विषय पढ़ते?');
+S.end = (t) => endCard(t, 'जय रानी अब्बक्का!', { send: 'ये कहानी एक दोस्त को भेजिए' });
