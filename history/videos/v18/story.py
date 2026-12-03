@@ -1,35 +1,37 @@
-"""Video 18 - Peshwa Bajirao I: Palkhed (1728), Bundelkhand, and the raid on Delhi (1737). Storytelling script (Hindi), under 2 minutes.
+"""Video 18 - Banda Singh Bahadur: the ascetic who became a general and took Sirhind (Chappar Chiri, May 1710). Storytelling script (Hindi), under 2 minutes.
 
-"Never lost a battle" and Montgomery's praise of Palkhed are common claims; framed with "कहा जाता है / कहते हैं".
-Sources: Britannica (Baji Rao I), Wikipedia (Baji Rao I; Battle of Palkhed; Battle of Delhi (1737); Raverkhedi)."""
+Hero-first format (Dec 2026). The doe story and his words to the Guru come from the traditional accounts; framed with "कहते हैं".
+Guru Gobind Singh Ji is never drawn as a figure: the scene shows only light.
+The Sahibzadas' ages differ slightly between accounts, so the script says "दस साल से भी कम".
+Sources: Britannica (Banda Singh Bahadur), Wikipedia (Banda Singh Bahadur; Battle of Chappar Chiri; Siege of Gurdas Nangal), Ganda Singh (Life of Banda Singh Bahadur)."""
 
 LINES = [
-    ("hook_delhi", "दिल्ली के लाल क़िले में अफ़रा-तफ़री… बादशाह के पास एक ख़बर पहुँची, जिस पर किसी को यक़ीन नहीं हुआ।", "urgent, tense, close to the mic", 0.2),
-    ("hook_delhi", "मराठा घुड़सवार… दिल्ली के दरवाज़े तक आ पहुँचे हैं!", "a panicked shout", 0.3),
-    ("hook_delhi", "और उनका सेनापति… वो आदमी था, जिसे कहते हैं कोई लड़ाई नहीं हरा पाई।", "proud, intriguing", 0.4),
-    ("title", "पेशवा बाजीराव… रफ़्तार का दूसरा नाम।", "proud, strong", 0.4),
-    ("young", "सिर्फ़ बीस साल की उम्र में छत्रपति शाहू ने उन्हें पेशवा बना दिया।", "admiring", 0.25),
-    ("young", "दरबार के बड़े-बड़े सरदार हँसे… एक लड़का? उन्हें जल्द पता चलने वाला था।", "mocking, then a knowing smile", 0.4),
-    ("speed", "बाजीराव का हथियार था रफ़्तार। हल्की घुड़सवार फ़ौज… घोड़े पर ही खाना, घोड़े पर ही आराम।", "brisk, energetic", 0.25),
-    ("speed", "दुश्मन एक जगह तैयारी करता… और बाजीराव कहीं और से आ धमकते।", "playful, fast", 0.3),
-    ("palkhed", "1728, पालखेड़। ताक़तवर निज़ाम को उन्होंने ऐसा घेरा कि रसद और पानी कट गए… और उसे संधि करनी पड़ी।", "clever, triumphant", 0.25),
-    ("palkhed", "कहते हैं, दो सौ साल बाद अंग्रेज़ फ़ील्ड मार्शल मोंटगोमरी ने भी इसे रणनीति की मिसाल माना।", "impressed, proud", 0.3),
-    ("bundel", "बुंदेलखंड में बूढ़े राजा छत्रसाल घिरे हुए थे… बाजीराव पहुँचे, और घेरा तोड़ दिया।", "urgent, then triumphant", 0.25),
-    ("bundel", "ख़ुश होकर छत्रसाल ने अपने राज्य का एक हिस्सा बाजीराव को दे दिया।", "warm", 0.3),
-    ("raid", "और 1737 में… मुग़लों को अपनी ताक़त दिखाने, बिजली की रफ़्तार से सीधे दिल्ली जा पहुँचे। यही था वो दिन, जिससे कहानी शुरू हुई।", "fast, thrilling, rising", 0.25),
-    ("raid", "बादशाह ने क़िले के दरवाज़े बंद करवा लिए… और बाजीराव अपना संदेश देकर लौट गए।", "triumphant, a little amused", 0.4),
-    ("twist", "पर 1740 में नर्मदा किनारे, सिर्फ़ 39 साल की उम्र में… एक तेज़ बुख़ार ने वो कर दिया, जो कोई दुश्मन नहीं कर पाया।", "sad, slow", 0.3),
-    ("twist", "रावेरखेड़ी में आज भी उनकी समाधि है… एक योद्धा, जिसे मैदान में कोई नहीं हरा पाया।", "wistful, proud", 0.5),
-    ("end", "आपके हिसाब से बाजीराव की सबसे बड़ी ताक़त क्या थी? कमेंट में बताइए।", "warm, friendly", 0.8),
+    ("hook_charge", "कुछ साल पहले तक ये आदमी एक साधु था। आँखें बंद… हाथ में माला।", "low, intriguing, close to the mic", 0.15),
+    ("hook_charge", "और आज वो तलवार लिए सबसे आगे दौड़ रहा था… उस शहर की ओर, जिससे पूरा पंजाब काँपता था।", "urgent, rising", 0.2),
+    ("hook_charge", "सरहिंद। आज उसका हिसाब होना था।", "cold, final, leave it hanging", 0.3),
+    ("title", "बंदा सिंह बहादुर… साधु, जो सेनापति बन गया।", "proud, strong, each phrase lands", 0.3),
+    ("ashram", "कहते हैं, शिकार में एक हिरणी उनके तीर से मरी… और वो सब छोड़कर बैरागी बन गए। नांदेड़ में, गोदावरी किनारे आश्रम बना लिया।", "calm, a story by the fire", 0.25),
+    ("guru", "1708 में उस आश्रम में आए… गुरु गोबिंद सिंह जी।", "reverent, slow", 0.25),
+    ("guru", "उन्होंने कहा — मैं आपका बंदा हूँ। और नाम पड़ा… बंदा सिंह बहादुर।", "moved, then proud", 0.25),
+    ("guru", "गुरु जी ने पाँच तीर, एक नगाड़ा और एक निशान देकर उन्हें पंजाब भेजा।", "steady, purposeful", 0.3),
+    ("wound", "पंजाब में एक ज़ख़्म अभी हरा था। सरहिंद के सूबेदार वज़ीर ख़ान ने गुरु जी के दो छोटे साहिबज़ादों को… दीवार में ज़िंदा चुनवा दिया था। दोनों की उम्र, दस साल से भी कम।", "heavy, pained, slow", 0.5),
+    ("march", "वो गिनती के साथियों के साथ चले थे। पर रास्ते भर किसान जुड़ते गए… और एक फ़ौज खड़ी हो गई!", "building, energetic", 0.2),
+    ("battle", "मई 1710, चप्पड़ चिड़ी। सामने वज़ीर ख़ान की तोपें और हाथी… इधर ज़्यादातर के हाथ में बस तलवारें और भाले।", "tense, the odds are bad", 0.2),
+    ("battle", "एक वक़्त क़तारें डगमगाने लगीं। तब बंदा सिंह ख़ुद सबसे आगे कूद पड़े!", "worried, then explosive", 0.15),
+    ("battle", "लड़ाई पलट गई। वज़ीर ख़ान मारा गया… और सरहिंद जीत लिया गया।", "triumphant, then grave satisfaction", 0.4),
+    ("rule", "फिर उन्होंने वो किया, जो किसी ने सोचा नहीं था। ज़मींदारों की ज़मीन… उसे जोतने वाले किसानों को दे दी। और सिक्के चलाए — अपने नहीं, गुरु के नाम के।", "admiring, proud", 0.4),
+    ("fall", "1716 में मुग़लों ने उन्हें पकड़ लिया। कहा — धर्म छोड़ दो, जान बच जाएगी। उन्होंने मना कर दिया।", "grave, steady, unshakeable", 0.35),
+    ("fall", "वो शहीद हो गए… पर जो चिंगारी उन्होंने जलाई, उसी से आगे चलकर सिख राज खड़ा हुआ।", "sad, then rising pride", 0.4),
+    ("end", "ये कहानी उस दोस्त को भेजिए, जिसे लगता है अकेला आदमी कुछ नहीं बदल सकता। कमेंट में लिखिए — जय बंदा सिंह बहादुर।", "warm, proud, friendly", 0.7),
 ]
 
-SCENE_LEAD = {"hook_delhi": 0.0}
+SCENE_LEAD = {"hook_charge": 0.0}
 SCENE_EXTRA = {"title": 0.3}
-MUSIC = {"drums": {"speed": (126, 0.3), "palkhed": (108, 0.24), "bundel": (116, 0.28), "raid": (128, 0.32)}, "pulse": ["hook_delhi"],
-         "hits": [("hook_delhi", 1), ("title", 0), ("raid", 1)], "rise": [("hook_delhi", 1), ("raid", 0)], "quiet": ["twist"]}
-GROUPS = [["hook_delhi", "title", "young", "speed"], ["palkhed", "bundel", "raid"], ["twist", "end"]]
-GROUP_MOOD = ["a panicked cold open, then playful, energetic storytelling",
-              "clever victories, then a thrilling lightning raid",
-              "a sad, wistful ending"]
-TITLE = "Peshwa Bajirao - The Lightning Raid on Delhi"
-FILE_NAME = "18 - Peshwa Bajirao - Delhi 1737.mp4"
+MUSIC = {"drums": {"march": (100, 0.24), "battle": (122, 0.34)}, "pulse": ["hook_charge", "wound"],
+         "hits": [("hook_charge", 2), ("title", 0), ("battle", 1), ("battle", 2)], "rise": [("march", 0), ("fall", 1)], "quiet": ["wound", "guru"]}
+GROUPS = [["hook_charge", "title", "ashram", "guru"], ["wound", "march", "battle"], ["rule", "fall", "end"]]
+GROUP_MOOD = ["an intriguing cold open, then calm reverence and a life changing",
+              "an old pain, a people rising, then a furious battle that turns",
+              "pride in a just ruler, then steady courage and lasting pride"]
+TITLE = "Banda Singh Bahadur - The Ascetic Who Took Sirhind"
+FILE_NAME = "18 - Banda Singh Bahadur - Sirhind.mp4"
