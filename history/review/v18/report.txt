@@ -1,61 +1,59 @@
-Part 1/3 (hook_khind, title, panhala): 7 lines
-  gemini-2.5-flash-preview-tts: 58.3s audio (request 1/9)
-  new take: 58.3s, 30.5s spoken, 13.2 letters/s
+Part 1/3 (hook_charge, title, ashram, guru): 8 lines
+  cached take g0_10897e4982de.flac: 46.1s, 31.2s spoken, 13.1 letters/s
   cut by speech recognition (text match 87%)
-  line  0:  4.41s spoken (expected ~ 3.5s), pause after 5.03s  एक तंग घाटी। तीन सौ मावले… और सामने से आ
-  line  1:  3.40s spoken (expected ~ 3.1s), pause after 2.81s  सबसे आगे खड़ा था एक आदमी… दोनों हाथों मे
-  line  2:  4.44s spoken (expected ~ 4.3s), pause after 2.76s  उसकी बस एक ज़िद थी — जब तक तोप की आवाज़ 
-  line  3:  2.84s spoken (expected ~ 2.7s), pause after 2.39s  बाजी प्रभु देशपांडे… और पावनखिंड की लड़ा
-  line  4:  6.60s spoken (expected ~ 7.0s), pause after 2.74s  साल 1660। शिवाजी महाराज पन्हाला के क़िले
-  line  5:  4.66s spoken (expected ~ 5.2s), pause after 1.19s  फिर एक तूफ़ानी रात, मूसलाधार बारिश में, 
-  line  6:  4.12s spoken (expected ~ 4.7s), pause after 0.00s  मंज़िल थी विशालगढ़। पर दुश्मन को ख़बर लग
-    line  0 final 5.34s
-    line  1 final 3.90s
-    line  2 final 5.91s
-    line  3 final 3.49s
-    line  4 final 7.73s
-    line  5 final 5.93s
-    line  6 final 4.93s
-Part 2/3 (vow, stand): 6 lines
-  gemini-2.5-flash-preview-tts: 33.9s audio (request 2/9)
-  new take: 33.9s, 23.6s spoken, 14.1 letters/s
-  cut by speech recognition (text match 86%)
-  line  7:  4.48s spoken (expected ~ 4.2s), pause after 0.40s  रास्ते में पड़ी घोड़खिंड — इतनी तंग घाटी
-  line  8:  4.53s spoken (expected ~ 4.9s), pause after 0.43s  यहीं बाजी प्रभु रुक गए। बोले — महाराज, आ
-  line  9:  4.06s spoken (expected ~ 5.1s), pause after 0.43s  कहते हैं, उन्होंने बस इतना कहा — पहुँचते
-  line 10:  4.33s spoken (expected ~ 3.7s), pause after 0.34s  तीन सौ बनाम हज़ारों। लहर पर लहर आती रही…
-  line 11:  3.62s spoken (expected ~ 3.4s), pause after 0.39s  शरीर पर घाव पर घाव। साथी गिरते गए… पर वो
-  line 12:  2.60s spoken (expected ~ 2.3s), pause after 0.00s  घंटों बीत गए। और कान… बस एक आवाज़ पर लगे
-    line  7 final 6.06s
-    line  8 final 5.92s
-    line  9 final 5.31s
-    line 10 final 5.29s
-    line 11 final 4.77s
-    line 12 final 3.59s
-Part 3/3 (cannon, legacy, end): 5 lines
-  gemini-2.5-flash-preview-tts: 41.3s audio (request 3/9)
-  new take: 41.3s, 22.4s spoken, 12.3 letters/s
+  line  0:  3.66s spoken (expected ~ 3.5s), pause after 0.44s  कुछ साल पहले तक ये आदमी एक साधु था। आँखे
+  line  1:  5.40s spoken (expected ~ 4.7s), pause after 0.61s  और आज वो तलवार लिए सबसे आगे दौड़ रहा था…
+  line  2:  1.95s spoken (expected ~ 1.9s), pause after 1.25s  सरहिंद। आज उसका हिसाब होना था।
+  line  3:  2.87s spoken (expected ~ 2.5s), pause after 1.38s  बंदा सिंह बहादुर… साधु, जो सेनापति बन गय
+  line  4:  6.64s spoken (expected ~ 7.1s), pause after 1.40s  कहते हैं, शिकार में एक हिरणी उनके तीर से
+  line  5:  3.24s spoken (expected ~ 3.7s), pause after 1.21s  1708 में उस आश्रम में आए… गुरु गोबिंद सि
+  line  6:  3.64s spoken (expected ~ 3.8s), pause after 1.39s  उन्होंने कहा — मैं आपका बंदा हूँ। और नाम
+  line  7:  3.76s spoken (expected ~ 4.0s), pause after 0.00s  गुरु जी ने पाँच तीर, एक नगाड़ा और एक निश
+    line  0 final 4.71s
+    line  1 final 6.34s
+    line  2 final 2.36s
+    line  3 final 3.46s
+    line  4 final 7.85s
+    line  5 final 3.67s
+    line  6 final 4.54s
+    line  7 final 4.36s
+Part 2/3 (wound, march, battle): 5 lines
+  cached take g1_4c54f3c52bd2.flac: 42.7s, 27.8s spoken, 13.9 letters/s
+  speech recognition did not line up (text match 43%) - using pause matching
+  cut by pause matching
+  line  8: 10.56s spoken (expected ~ 9.1s), pause after 1.37s  पंजाब में एक ज़ख़्म अभी हरा था। सरहिंद क
+  line  9:  4.48s spoken (expected ~ 4.7s), pause after 1.23s  वो गिनती के साथियों के साथ चले थे। पर रा
+  line 10:  5.93s spoken (expected ~ 6.7s), pause after 1.30s  मई 1710, चप्पड़ चिड़ी। सामने वज़ीर ख़ान 
+  line 11:  3.52s spoken (expected ~ 3.9s), pause after 1.16s  एक वक़्त क़तारें डगमगाने लगीं। तब बंदा स
+  line 12:  3.26s spoken (expected ~ 3.3s), pause after 0.00s  लड़ाई पलट गई। वज़ीर ख़ान मारा गया… और सर
+    line  8 final 12.53s
+    line  9 final 5.28s
+    line 10 final 7.72s
+    line 11 final 4.04s
+    line 12 final 4.10s
+Part 3/3 (rule, fall, end): 4 lines
+  cached take g2_4536da3507d1.flac: 43.1s, 25.1s spoken, 13.5 letters/s
   cut by speech recognition (text match 90%)
-  line 13:  2.40s spoken (expected ~ 1.9s), pause after 2.02s  और तब… दूर विशालगढ़ से तोप गरजी!
-  line 14:  4.99s spoken (expected ~ 5.2s), pause after 2.42s  महाराज सुरक्षित थे। कहते हैं, बाजी मुस्क
-  line 15:  4.78s spoken (expected ~ 4.5s), pause after 1.56s  शिवाजी महाराज ने उस घाटी को नया नाम दिया
-  line 16:  4.47s spoken (expected ~ 4.5s), pause after 1.84s  अगर उस दिन वो घाटी टूट जाती… तो शायद स्व
-  line 17:  5.72s spoken (expected ~ 6.2s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जिसने बाजी प
-    line 13 final 3.29s
-    line 14 final 6.30s
-    line 15 final 6.50s
-    line 16 final 5.81s
-    line 17 final 6.85s
-Voice done: 18 lines, 96.9s of speech, 3 new requests
+  line 13:  8.49s spoken (expected ~ 8.2s), pause after 3.30s  फिर उन्होंने वो किया, जो किसी ने सोचा नह
+  line 14:  5.50s spoken (expected ~ 6.3s), pause after 2.82s  1716 में मुग़लों ने उन्हें पकड़ लिया। कह
+  line 15:  4.79s spoken (expected ~ 4.4s), pause after 3.29s  वो शहीद हो गए… पर जो चिंगारी उन्होंने जल
+  line 16:  6.34s spoken (expected ~ 6.3s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जिसे लगता है
+    line 13 final 10.58s
+    line 14 final 6.79s
+    line 15 final 5.79s
+    line 16 final 7.41s
+Voice done: 17 lines, 101.5s of speech, 0 new requests
 
-Length 103.8s (pauses x1.0, voice speed x1.000)
-  hook_khind   15.80s  0.00-5.34  5.49-9.39  9.59-15.50
-  title         4.24s  0.15-3.64
-  panhala      19.39s  0.15-7.88  8.08-14.01  14.21-19.14
-  vow          18.24s  0.15-6.21  6.41-12.33  12.58-17.89
-  stand        14.60s  0.15-5.44  5.59-10.36  10.56-14.15
-  cannon       10.69s  0.15-3.44  3.79-10.09
-  legacy       13.16s  0.15-6.65  6.95-12.76
-  end           7.70s  0.15-7.00
-Rendered 8 scenes in 100s
-Final: 17 - Baji Prabhu Deshpande - Pavan Khind.mp4 103.8s (timeline 103.8s) 58.0 MB
+Length 108.5s (pauses x1.0, voice speed x1.000)
+  hook_charge  14.06s  0.00-4.71  4.86-11.20  11.40-13.76
+  title         4.21s  0.15-3.61
+  ashram        8.25s  0.15-8.00
+  guru         13.52s  0.15-3.82  4.07-8.61  8.86-13.22
+  wound        13.18s  0.15-12.68
+  march         5.63s  0.15-5.43
+  battle       16.76s  0.15-7.87  8.07-12.11  12.26-16.36
+  rule         11.13s  0.15-10.73
+  fall         13.48s  0.15-6.94  7.29-13.08
+  end           8.26s  0.15-7.56
+Rendered 10 scenes in 163s
+Final: 18 - Banda Singh Bahadur - Sirhind.mp4 108.5s (timeline 108.5s) 75.3 MB

@@ -1,56 +1,59 @@
-Part 1/3 (hook_sea, title, ullal, refuse): 7 lines
-  gemini-2.5-flash-preview-tts: 42.4s audio (request 1/9)
-  new take: 42.4s, 30.3s spoken, 12.3 letters/s
-  cut by speech recognition (text match 90%)
-  line  0:  5.44s spoken (expected ~ 5.0s), pause after 0.71s  आधी रात। पुर्तगाली जहाज़ों पर अचानक आग क
-  line  1:  2.63s spoken (expected ~ 2.6s), pause after 0.66s  और किनारे पर तलवार उठाए खड़ी थी… एक रानी
-  line  2:  2.77s spoken (expected ~ 2.5s), pause after 1.10s  वही रानी, जिसका महल उसी दिन छिन चुका था।
-  line  3:  2.80s spoken (expected ~ 2.8s), pause after 1.01s  रानी अब्बक्का चौटा… उल्लाल की वो निडर रा
-  line  4:  3.43s spoken (expected ~ 3.6s), pause after 0.86s  मंगलौर के पास छोटा-सा राज्य उल्लाल… मसाल
-  line  5:  5.40s spoken (expected ~ 5.8s), pause after 0.78s  उस दौर में समंदर पर पुर्तगालियों का दबदब
-  line  6:  7.83s spoken (expected ~ 7.9s), pause after 0.00s  अब्बक्का ने साफ़ मना कर दिया — उल्लाल कि
-    line  0 final 7.08s
-    line  1 final 3.32s
-    line  2 final 3.21s
-    line  3 final 3.61s
-    line  4 final 4.04s
-    line  5 final 6.40s
-    line  6 final 9.34s
-Part 2/3 (attack, night): 4 lines
-  gemini-2.5-flash-preview-tts: 28.1s audio (request 2/9)
-  new take: 28.1s, 21.0s spoken, 14.8 letters/s
-  cut by speech recognition (text match 84%)
-  line  7:  4.98s spoken (expected ~ 4.3s), pause after 0.62s  1555 में पुर्तगाली बेड़ा सबक़ सिखाने आया
-  line  8:  4.52s spoken (expected ~ 4.8s), pause after 0.44s  पर 1568 में वो बड़ी फ़ौज लेकर लौटे। उल्ल
-  line  9:  4.46s spoken (expected ~ 4.6s), pause after 0.43s  सबने सोचा, रानी अब भाग जाएगी। पर कहते है
-  line 10:  7.00s spoken (expected ~ 7.3s), pause after 0.00s  और सीधे दुश्मन पर धावा बोल दिया! पुर्तगा
-    line  7 final 5.92s
-    line  8 final 5.37s
-    line  9 final 5.82s
-    line 10 final 8.32s
-Part 3/3 (betray, twist, end): 4 lines
-  gemini-2.5-flash-preview-tts: 33.5s audio (request 3/9)
-  new take: 33.5s, 20.3s spoken, 13.5 letters/s
+Part 1/3 (hook_charge, title, ashram, guru): 8 lines
+  cached take g0_10897e4982de.flac: 46.1s, 31.2s spoken, 13.1 letters/s
   cut by speech recognition (text match 87%)
-  line 11:  5.39s spoken (expected ~ 5.7s), pause after 2.23s  आख़िर में, कहते हैं अपनों के धोखे से वो 
-  line 12:  5.10s spoken (expected ~ 5.0s), pause after 2.18s  उल्लाल ने उन्हें कभी नहीं भुलाया। आज भी 
-  line 13:  3.73s spoken (expected ~ 3.4s), pause after 2.28s  और भारतीय तटरक्षक बल के एक जहाज़ का नाम 
-  line 14:  6.05s spoken (expected ~ 6.1s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जिसने रानी अ
-    line 11 final 6.97s
-    line 12 final 6.02s
-    line 13 final 4.48s
-    line 14 final 7.33s
-Voice done: 15 lines, 87.2s of speech, 3 new requests
+  line  0:  3.66s spoken (expected ~ 3.5s), pause after 0.44s  कुछ साल पहले तक ये आदमी एक साधु था। आँखे
+  line  1:  5.40s spoken (expected ~ 4.7s), pause after 0.61s  और आज वो तलवार लिए सबसे आगे दौड़ रहा था…
+  line  2:  1.95s spoken (expected ~ 1.9s), pause after 1.25s  सरहिंद। आज उसका हिसाब होना था।
+  line  3:  2.87s spoken (expected ~ 2.5s), pause after 1.38s  बंदा सिंह बहादुर… साधु, जो सेनापति बन गय
+  line  4:  6.64s spoken (expected ~ 7.1s), pause after 1.40s  कहते हैं, शिकार में एक हिरणी उनके तीर से
+  line  5:  3.24s spoken (expected ~ 3.7s), pause after 1.21s  1708 में उस आश्रम में आए… गुरु गोबिंद सि
+  line  6:  3.64s spoken (expected ~ 3.8s), pause after 1.39s  उन्होंने कहा — मैं आपका बंदा हूँ। और नाम
+  line  7:  3.76s spoken (expected ~ 4.0s), pause after 0.00s  गुरु जी ने पाँच तीर, एक नगाड़ा और एक निश
+    line  0 final 4.71s
+    line  1 final 6.34s
+    line  2 final 2.36s
+    line  3 final 3.46s
+    line  4 final 7.85s
+    line  5 final 3.67s
+    line  6 final 4.54s
+    line  7 final 4.36s
+Part 2/3 (wound, march, battle): 5 lines
+  cached take g1_4c54f3c52bd2.flac: 42.7s, 27.8s spoken, 13.9 letters/s
+  speech recognition did not line up (text match 43%) - using pause matching
+  cut by pause matching
+  line  8: 10.56s spoken (expected ~ 9.1s), pause after 1.37s  पंजाब में एक ज़ख़्म अभी हरा था। सरहिंद क
+  line  9:  4.48s spoken (expected ~ 4.7s), pause after 1.23s  वो गिनती के साथियों के साथ चले थे। पर रा
+  line 10:  5.93s spoken (expected ~ 6.7s), pause after 1.30s  मई 1710, चप्पड़ चिड़ी। सामने वज़ीर ख़ान 
+  line 11:  3.52s spoken (expected ~ 3.9s), pause after 1.16s  एक वक़्त क़तारें डगमगाने लगीं। तब बंदा स
+  line 12:  3.26s spoken (expected ~ 3.3s), pause after 0.00s  लड़ाई पलट गई। वज़ीर ख़ान मारा गया… और सर
+    line  8 final 12.53s
+    line  9 final 5.28s
+    line 10 final 7.72s
+    line 11 final 4.04s
+    line 12 final 4.10s
+Part 3/3 (rule, fall, end): 4 lines
+  cached take g2_4536da3507d1.flac: 43.1s, 25.1s spoken, 13.5 letters/s
+  cut by speech recognition (text match 90%)
+  line 13:  8.49s spoken (expected ~ 8.2s), pause after 3.30s  फिर उन्होंने वो किया, जो किसी ने सोचा नह
+  line 14:  5.50s spoken (expected ~ 6.3s), pause after 2.82s  1716 में मुग़लों ने उन्हें पकड़ लिया। कह
+  line 15:  4.79s spoken (expected ~ 4.4s), pause after 3.29s  वो शहीद हो गए… पर जो चिंगारी उन्होंने जल
+  line 16:  6.34s spoken (expected ~ 6.3s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जिसे लगता है
+    line 13 final 10.58s
+    line 14 final 6.79s
+    line 15 final 5.79s
+    line 16 final 7.41s
+Voice done: 17 lines, 101.5s of speech, 0 new requests
 
-Length 93.4s (pauses x1.0, voice speed x1.000)
-  hook_sea     14.31s  0.00-7.08  7.23-10.55  10.75-13.96
-  title         4.36s  0.15-3.76
-  ullal        11.04s  0.15-4.19  4.39-10.79
-  refuse        9.84s  0.15-9.49
-  attack       11.94s  0.15-6.07  6.27-11.64
-  night        14.89s  0.15-5.97  6.17-14.49
-  betray        7.52s  0.15-7.12
-  twist        11.30s  0.15-6.17  6.37-10.85
-  end           8.18s  0.15-7.48
-Rendered 9 scenes in 81s
-Final: 19 - Rani Abbakka - Ullal.mp4 93.4s (timeline 93.4s) 51.6 MB
+Length 108.5s (pauses x1.0, voice speed x1.000)
+  hook_charge  14.06s  0.00-4.71  4.86-11.20  11.40-13.76
+  title         4.21s  0.15-3.61
+  ashram        8.25s  0.15-8.00
+  guru         13.52s  0.15-3.82  4.07-8.61  8.86-13.22
+  wound        13.18s  0.15-12.68
+  march         5.63s  0.15-5.43
+  battle       16.76s  0.15-7.87  8.07-12.11  12.26-16.36
+  rule         11.13s  0.15-10.73
+  fall         13.48s  0.15-6.94  7.29-13.08
+  end           8.26s  0.15-7.56
+Rendered 10 scenes in 163s
+Final: 18 - Banda Singh Bahadur - Sirhind.mp4 108.5s (timeline 108.5s) 75.3 MB

@@ -1,6 +1,5 @@
 Part 1/3 (hook_charge, title, ashram, guru): 8 lines
-  gemini-2.5-flash-preview-tts: 46.1s audio (request 1/9)
-  new take: 46.1s, 31.2s spoken, 13.1 letters/s
+  cached take g0_10897e4982de.flac: 46.1s, 31.2s spoken, 13.1 letters/s
   cut by speech recognition (text match 87%)
   line  0:  3.66s spoken (expected ~ 3.5s), pause after 0.44s  कुछ साल पहले तक ये आदमी एक साधु था। आँखे
   line  1:  5.40s spoken (expected ~ 4.7s), pause after 0.61s  और आज वो तलवार लिए सबसे आगे दौड़ रहा था…
@@ -19,9 +18,9 @@ Part 1/3 (hook_charge, title, ashram, guru): 8 lines
     line  6 final 4.54s
     line  7 final 4.36s
 Part 2/3 (wound, march, battle): 5 lines
-  gemini-2.5-flash-preview-tts: 42.7s audio (request 2/9)
-  new take: 42.7s, 27.8s spoken, 13.9 letters/s
-  cut by speech recognition (text match 79%)
+  cached take g1_4c54f3c52bd2.flac: 42.7s, 27.8s spoken, 13.9 letters/s
+  speech recognition did not line up (text match 43%) - using pause matching
+  cut by pause matching
   line  8: 10.56s spoken (expected ~ 9.1s), pause after 1.37s  पंजाब में एक ज़ख़्म अभी हरा था। सरहिंद क
   line  9:  4.48s spoken (expected ~ 4.7s), pause after 1.23s  वो गिनती के साथियों के साथ चले थे। पर रा
   line 10:  5.93s spoken (expected ~ 6.7s), pause after 1.30s  मई 1710, चप्पड़ चिड़ी। सामने वज़ीर ख़ान 
@@ -33,11 +32,8 @@ Part 2/3 (wound, march, battle): 5 lines
     line 11 final 4.04s
     line 12 final 4.10s
 Part 3/3 (rule, fall, end): 4 lines
-  gemini-2.5-flash-preview-tts: 11.5s audio (request 3/9)
-  new take REJECTED (attempt 1): 37.5 letters per spoken second (expected 5-30)
-  gemini-2.5-flash-preview-tts: 43.1s audio (request 4/9)
-  new take: 43.1s, 25.1s spoken, 13.5 letters/s
-  cut by speech recognition (text match 91%)
+  cached take g2_4536da3507d1.flac: 43.1s, 25.1s spoken, 13.5 letters/s
+  cut by speech recognition (text match 90%)
   line 13:  8.49s spoken (expected ~ 8.2s), pause after 3.30s  फिर उन्होंने वो किया, जो किसी ने सोचा नह
   line 14:  5.50s spoken (expected ~ 6.3s), pause after 2.82s  1716 में मुग़लों ने उन्हें पकड़ लिया। कह
   line 15:  4.79s spoken (expected ~ 4.4s), pause after 3.29s  वो शहीद हो गए… पर जो चिंगारी उन्होंने जल
@@ -46,4 +42,4 @@ Part 3/3 (rule, fall, end): 4 lines
     line 14 final 6.79s
     line 15 final 5.79s
     line 16 final 7.41s
-Voice done: 17 lines, 101.5s of speech, 4 new requests
+Voice done: 17 lines, 101.5s of speech, 0 new requests
