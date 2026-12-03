@@ -1,34 +1,34 @@
-"""Video 19 - Nalanda Mahavihara: the great university of ancient India, and its destruction (c. 1200). Storytelling script (Hindi), under 2 minutes.
+"""Video 19 - Rani Abbakka Chowta of Ullal and the night she took her city back (16th century). Storytelling script (Hindi), under 2 minutes.
 
-"The library burned for months" is a popular tradition, not from a contemporary record; framed with "कहते हैं".
-Sources: Britannica (Nalanda; Xuanzang), UNESCO (Archaeological Site of Nalanda Mahavihara, inscribed 2016), Wikipedia (Nalanda mahavihara; Bakhtiyar Khalji; Nalanda University)."""
+Hero-first format (Dec 2026): opens on the queen striking back the night her palace fell, and builds to that raid.
+Details of the night raid, the fire arrows and her last days come from tradition and later accounts; framed with "कहते हैं".
+Sources: Wikipedia (Abbakka Chowta; Ullal), Press Information Bureau (ICGS Rani Abbakka, 2012), India Post (stamp, 2003)."""
 
 LINES = [
-    ("hook_fire", "आसमान तक उठती लपटें… और उनमें जल रही थीं लाखों हाथ से लिखी किताबें।", "urgent, shocked, close to the mic", 0.2),
-    ("hook_fire", "कहते हैं, ये लाइब्रेरी इतनी बड़ी थी… कि महीनों तक जलती रही।", "low, heavy, in awe", 0.25),
-    ("hook_fire", "और इसमें पढ़ने के लिए… दुनिया के दूसरे छोर से लोग पैदल चलकर आते थे।", "intriguing, leave it hanging", 0.4),
-    ("title", "नालंदा… दुनिया के सबसे पुराने महान विश्वविद्यालयों में से एक।", "proud, strong", 0.4),
-    ("campus", "पाँचवीं सदी में गुप्त राजाओं के समय यहाँ पढ़ाई शुरू हुई… और सात सौ साल तक चलती रही।", "warm, proud", 0.25),
-    ("campus", "लाल ईंटों के विहार, मंदिर, कुएँ… और हज़ारों विद्यार्थी, हज़ारों शिक्षक।", "wonder", 0.3),
-    ("exam", "पर यहाँ दाख़िला आसान नहीं था। दरवाज़े पर ही विद्वान सवाल पूछते… और कहते हैं, दस में से सिर्फ़ दो-तीन ही अंदर जा पाते।", "playful challenge, impressed", 0.3),
-    ("xuanzang", "सातवीं सदी में चीन से एक यात्री, ह्वेन त्सांग, हज़ारों मील चलकर यहाँ पढ़ने आया… और सालों यहीं रहा।", "admiring, adventurous", 0.25),
-    ("xuanzang", "कोरिया, तिब्बत, इंडोनेशिया से भी विद्यार्थी आते थे… पूरा एशिया यहाँ पढ़ने आता था।", "proud, rising", 0.3),
-    ("library", "इसकी लाइब्रेरी का नाम था धर्मगंज… यानी ज्ञान का ख़ज़ाना। कहते हैं, इसकी एक इमारत नौ मंज़िल ऊँची थी।", "awe, wonder", 0.25),
-    ("library", "बौद्ध दर्शन, गणित, व्याकरण, चिकित्सा, खगोल… सब कुछ पढ़ाया जाता था।", "proud", 0.4),
-    ("attack", "और फिर… बारहवीं सदी के आख़िर में बख़्तियार ख़िलजी की फ़ौज बिहार में घुसी।", "ominous, slow", 0.25),
-    ("attack", "भिक्षु मारे गए, विहार ढहा दिए गए… और वही आग लगी, जिससे ये कहानी शुरू हुई थी। नालंदा ख़ामोश हो गया।", "grave, sad", 0.5),
-    ("twist", "पर कहानी यहीं ख़त्म नहीं हुई। 2016 में इसके खंडहर यूनेस्को की विश्व धरोहर बने…", "hope rising", 0.25),
-    ("twist", "और उसी के पास, नया नालंदा विश्वविद्यालय फिर से पढ़ा रहा है।", "warm, proud", 0.5),
-    ("end", "अगर आप नालंदा में पढ़ते, तो कौन-सा विषय चुनते? कमेंट में बताइए।", "warm, friendly", 0.8),
+    ("hook_sea", "आधी रात। पुर्तगाली जहाज़ों पर अचानक आग के तीर बरसने लगे… पाल धू-धू कर जलने लगे।", "urgent, shocking, close to the mic", 0.15),
+    ("hook_sea", "और किनारे पर तलवार उठाए खड़ी थी… एक रानी।", "a proud reveal, slow", 0.2),
+    ("hook_sea", "वही रानी, जिसका महल उसी दिन छिन चुका था।", "intriguing, leave it hanging", 0.35),
+    ("title", "रानी अब्बक्का चौटा… उल्लाल की वो निडर रानी।", "proud, strong", 0.3),
+    ("ullal", "मंगलौर के पास छोटा-सा राज्य उल्लाल… मसालों का बंदरगाह।", "warm, setting the scene", 0.2),
+    ("ullal", "उस दौर में समंदर पर पुर्तगालियों का दबदबा था। हर जहाज़ उनसे परमिट ले… हर राजा उन्हें कर दे।", "cold, arrogant", 0.25),
+    ("refuse", "अब्बक्का ने साफ़ मना कर दिया — उल्लाल किसी को कर नहीं देगा! उनकी सेना में हिंदू, जैन, मुसलमान… सब कंधे से कंधा मिलाकर लड़ते थे।", "defiant, proud", 0.35),
+    ("attack", "1555 में पुर्तगाली बेड़ा सबक़ सिखाने आया… और ख़ुद हारकर लौट गया।", "triumphant, a little amused", 0.2),
+    ("attack", "पर 1568 में वो बड़ी फ़ौज लेकर लौटे। उल्लाल गिर गया… और महल पर कब्ज़ा हो गया।", "grave, ominous", 0.3),
+    ("night", "सबने सोचा, रानी अब भाग जाएगी। पर कहते हैं, उसी रात वो सिर्फ़ दो सौ सैनिकों के साथ लौट आईं…", "whispered suspense, rising", 0.2),
+    ("night", "और सीधे दुश्मन पर धावा बोल दिया! पुर्तगाली सेनापति मारा गया… और जलते तीरों ने जहाज़ों में आग लगा दी। यही थी वो रात, जिससे ये कहानी शुरू हुई!", "explosive, triumphant", 0.4),
+    ("betray", "आख़िर में, कहते हैं अपनों के धोखे से वो पकड़ी गईं। पर क़ैद में भी… उन्होंने झुकने से इनकार कर दिया।", "sad, then unbroken", 0.4),
+    ("twist", "उल्लाल ने उन्हें कभी नहीं भुलाया। आज भी वहाँ वीर रानी अब्बक्का उत्सव मनाया जाता है।", "warm, proud", 0.2),
+    ("twist", "और भारतीय तटरक्षक बल के एक जहाज़ का नाम है… रानी अब्बक्का।", "proud, a slow reveal", 0.45),
+    ("end", "ये कहानी उस दोस्त को भेजिए, जिसने रानी अब्बक्का का नाम नहीं सुना। और कमेंट में लिखिए — जय रानी अब्बक्का।", "warm, proud, friendly", 0.7),
 ]
 
-SCENE_LEAD = {"hook_fire": 0.0}
+SCENE_LEAD = {"hook_sea": 0.0}
 SCENE_EXTRA = {"title": 0.3}
-MUSIC = {"drums": {"attack": (100, 0.26)}, "pulse": ["hook_fire", "exam"], "hits": [("hook_fire", 1), ("title", 0), ("attack", 1), ("twist", 0)],
-         "rise": [("twist", 0), ("library", 1)], "quiet": ["hook_fire"]}
-GROUPS = [["hook_fire", "title", "campus", "exam"], ["xuanzang", "library", "attack"], ["twist", "end"]]
-GROUP_MOOD = ["a shocking cold open of fire, then wonder and pride",
-              "awe at a great library, then dread and loss",
-              "hope and warm pride"]
-TITLE = "Nalanda - The Great University"
-FILE_NAME = "19 - Nalanda - Mahavihara.mp4"
+MUSIC = {"drums": {"attack": (110, 0.26), "night": (122, 0.32)}, "pulse": ["hook_sea", "ullal"], "hits": [("hook_sea", 1), ("title", 0), ("night", 1), ("twist", 1)],
+         "rise": [("night", 0), ("twist", 1)], "quiet": ["betray"]}
+GROUPS = [["hook_sea", "title", "ullal", "refuse"], ["attack", "night"], ["betray", "twist", "end"]]
+GROUP_MOOD = ["a fiery cold open, then proud defiance",
+              "victory, loss, then a daring night raid",
+              "betrayal that does not break her, then pride"]
+TITLE = "Rani Abbakka - The Night She Took Ullal Back"
+FILE_NAME = "19 - Rani Abbakka - Ullal.mp4"
