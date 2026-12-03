@@ -1,0 +1,49 @@
+Part 1/3 (hook_charge, title, ashram, guru): 8 lines
+  gemini-2.5-flash-preview-tts: 46.1s audio (request 1/9)
+  new take: 46.1s, 31.2s spoken, 13.1 letters/s
+  cut by speech recognition (text match 87%)
+  line  0:  3.66s spoken (expected ~ 3.5s), pause after 0.44s  कुछ साल पहले तक ये आदमी एक साधु था। आँखे
+  line  1:  5.40s spoken (expected ~ 4.7s), pause after 0.61s  और आज वो तलवार लिए सबसे आगे दौड़ रहा था…
+  line  2:  1.95s spoken (expected ~ 1.9s), pause after 1.25s  सरहिंद। आज उसका हिसाब होना था।
+  line  3:  2.87s spoken (expected ~ 2.5s), pause after 1.38s  बंदा सिंह बहादुर… साधु, जो सेनापति बन गय
+  line  4:  6.64s spoken (expected ~ 7.1s), pause after 1.40s  कहते हैं, शिकार में एक हिरणी उनके तीर से
+  line  5:  3.24s spoken (expected ~ 3.7s), pause after 1.21s  1708 में उस आश्रम में आए… गुरु गोबिंद सि
+  line  6:  3.64s spoken (expected ~ 3.8s), pause after 1.39s  उन्होंने कहा — मैं आपका बंदा हूँ। और नाम
+  line  7:  3.76s spoken (expected ~ 4.0s), pause after 0.00s  गुरु जी ने पाँच तीर, एक नगाड़ा और एक निश
+    line  0 final 4.71s
+    line  1 final 6.34s
+    line  2 final 2.36s
+    line  3 final 3.46s
+    line  4 final 7.85s
+    line  5 final 3.67s
+    line  6 final 4.54s
+    line  7 final 4.36s
+Part 2/3 (wound, march, battle): 5 lines
+  gemini-2.5-flash-preview-tts: 42.7s audio (request 2/9)
+  new take: 42.7s, 27.8s spoken, 13.9 letters/s
+  cut by speech recognition (text match 79%)
+  line  8: 10.56s spoken (expected ~ 9.1s), pause after 1.37s  पंजाब में एक ज़ख़्म अभी हरा था। सरहिंद क
+  line  9:  4.48s spoken (expected ~ 4.7s), pause after 1.23s  वो गिनती के साथियों के साथ चले थे। पर रा
+  line 10:  5.93s spoken (expected ~ 6.7s), pause after 1.30s  मई 1710, चप्पड़ चिड़ी। सामने वज़ीर ख़ान 
+  line 11:  3.52s spoken (expected ~ 3.9s), pause after 1.16s  एक वक़्त क़तारें डगमगाने लगीं। तब बंदा स
+  line 12:  3.26s spoken (expected ~ 3.3s), pause after 0.00s  लड़ाई पलट गई। वज़ीर ख़ान मारा गया… और सर
+    line  8 final 12.53s
+    line  9 final 5.28s
+    line 10 final 7.72s
+    line 11 final 4.04s
+    line 12 final 4.10s
+Part 3/3 (rule, fall, end): 4 lines
+  gemini-2.5-flash-preview-tts: 11.5s audio (request 3/9)
+  new take REJECTED (attempt 1): 37.5 letters per spoken second (expected 5-30)
+  gemini-2.5-flash-preview-tts: 43.1s audio (request 4/9)
+  new take: 43.1s, 25.1s spoken, 13.5 letters/s
+  cut by speech recognition (text match 91%)
+  line 13:  8.49s spoken (expected ~ 8.2s), pause after 3.30s  फिर उन्होंने वो किया, जो किसी ने सोचा नह
+  line 14:  5.50s spoken (expected ~ 6.3s), pause after 2.82s  1716 में मुग़लों ने उन्हें पकड़ लिया। कह
+  line 15:  4.79s spoken (expected ~ 4.4s), pause after 3.29s  वो शहीद हो गए… पर जो चिंगारी उन्होंने जल
+  line 16:  6.34s spoken (expected ~ 6.3s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जिसे लगता है
+    line 13 final 10.58s
+    line 14 final 6.79s
+    line 15 final 5.79s
+    line 16 final 7.41s
+Voice done: 17 lines, 101.5s of speech, 4 new requests

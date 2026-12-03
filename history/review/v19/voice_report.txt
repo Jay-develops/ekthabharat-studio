@@ -1,0 +1,43 @@
+Part 1/3 (hook_sea, title, ullal, refuse): 7 lines
+  gemini-2.5-flash-preview-tts: 42.4s audio (request 1/9)
+  new take: 42.4s, 30.3s spoken, 12.3 letters/s
+  cut by speech recognition (text match 90%)
+  line  0:  5.44s spoken (expected ~ 5.0s), pause after 0.71s  आधी रात। पुर्तगाली जहाज़ों पर अचानक आग क
+  line  1:  2.63s spoken (expected ~ 2.6s), pause after 0.66s  और किनारे पर तलवार उठाए खड़ी थी… एक रानी
+  line  2:  2.77s spoken (expected ~ 2.5s), pause after 1.10s  वही रानी, जिसका महल उसी दिन छिन चुका था।
+  line  3:  2.80s spoken (expected ~ 2.8s), pause after 1.01s  रानी अब्बक्का चौटा… उल्लाल की वो निडर रा
+  line  4:  3.43s spoken (expected ~ 3.6s), pause after 0.86s  मंगलौर के पास छोटा-सा राज्य उल्लाल… मसाल
+  line  5:  5.40s spoken (expected ~ 5.8s), pause after 0.78s  उस दौर में समंदर पर पुर्तगालियों का दबदब
+  line  6:  7.83s spoken (expected ~ 7.9s), pause after 0.00s  अब्बक्का ने साफ़ मना कर दिया — उल्लाल कि
+    line  0 final 7.08s
+    line  1 final 3.32s
+    line  2 final 3.21s
+    line  3 final 3.61s
+    line  4 final 4.04s
+    line  5 final 6.40s
+    line  6 final 9.34s
+Part 2/3 (attack, night): 4 lines
+  gemini-2.5-flash-preview-tts: 28.1s audio (request 2/9)
+  new take: 28.1s, 21.0s spoken, 14.8 letters/s
+  cut by speech recognition (text match 84%)
+  line  7:  4.98s spoken (expected ~ 4.3s), pause after 0.62s  1555 में पुर्तगाली बेड़ा सबक़ सिखाने आया
+  line  8:  4.52s spoken (expected ~ 4.8s), pause after 0.44s  पर 1568 में वो बड़ी फ़ौज लेकर लौटे। उल्ल
+  line  9:  4.46s spoken (expected ~ 4.6s), pause after 0.43s  सबने सोचा, रानी अब भाग जाएगी। पर कहते है
+  line 10:  7.00s spoken (expected ~ 7.3s), pause after 0.00s  और सीधे दुश्मन पर धावा बोल दिया! पुर्तगा
+    line  7 final 5.92s
+    line  8 final 5.37s
+    line  9 final 5.82s
+    line 10 final 8.32s
+Part 3/3 (betray, twist, end): 4 lines
+  gemini-2.5-flash-preview-tts: 33.5s audio (request 3/9)
+  new take: 33.5s, 20.3s spoken, 13.5 letters/s
+  cut by speech recognition (text match 87%)
+  line 11:  5.39s spoken (expected ~ 5.7s), pause after 2.23s  आख़िर में, कहते हैं अपनों के धोखे से वो 
+  line 12:  5.10s spoken (expected ~ 5.0s), pause after 2.18s  उल्लाल ने उन्हें कभी नहीं भुलाया। आज भी 
+  line 13:  3.73s spoken (expected ~ 3.4s), pause after 2.28s  और भारतीय तटरक्षक बल के एक जहाज़ का नाम 
+  line 14:  6.05s spoken (expected ~ 6.1s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जिसने रानी अ
+    line 11 final 6.97s
+    line 12 final 6.02s
+    line 13 final 4.48s
+    line 14 final 7.33s
+Voice done: 15 lines, 87.2s of speech, 3 new requests
