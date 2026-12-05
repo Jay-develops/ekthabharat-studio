@@ -1,0 +1,57 @@
+Part 1/3 (hook_hall, bagh, vow): 7 lines
+  gemini-2.5-flash-preview-tts: 55.8s audio (request 1/9)
+  new take: 55.8s, 36.1s spoken, 14.9 letters/s
+  cut by speech recognition (text match 82%)
+  line  0:  6.61s spoken (expected ~ 6.8s), pause after 0.82s  ज़्यादातर लोग सोचते हैं, ऊधम सिंह ने जनर
+  line  1:  5.26s spoken (expected ~ 5.4s), pause after 0.92s  तो फिर 1940 में, लंदन जाकर ऊधम सिंह ने ग
+  line  2:  6.17s spoken (expected ~ 6.0s), pause after 2.11s  13 अप्रैल 1919, बैसाखी। अमृतसर के जलियाँ
+  line  3:  5.56s spoken (expected ~ 5.4s), pause after 0.00s  जनरल डायर आया। इकलौता रास्ता बंद करवाया…
+  line  4:  4.67s spoken (expected ~ 4.6s), pause after 1.59s  कहते हैं, उस दिन बाग़ में लोगों को पानी 
+  line  5:  3.72s spoken (expected ~ 3.4s), pause after 1.53s  और इस क़त्लेआम को सही ठहराया था पंजाब के
+  line  6:  4.10s spoken (expected ~ 4.4s), pause after 0.00s  कहते हैं, ऊधम ने बाग़ की ख़ून से सनी मिट
+    line  0 final 7.95s
+    line  1 final 6.45s
+    line  2 final 8.07s
+    line  3 final 7.03s
+    line  4 final 5.44s
+    line  5 final 4.47s
+    line  6 final 5.18s
+Part 2/3 (years, shot): 5 lines
+  gemini-2.5-flash-preview-tts: 37.7s audio (request 2/9)
+  new take: 37.7s, 19.6s spoken, 12.9 letters/s
+  cut by speech recognition (text match 82%)
+  line  7:  5.86s spoken (expected ~ 5.4s), pause after 2.82s  फिर शुरू हुआ इंतज़ार। अफ़्रीका, अमेरिका,
+  line  8:  4.19s spoken (expected ~ 4.2s), pause after 3.07s  13 मार्च 1940, लंदन। मंच पर बैठा था… वही
+  line  9:  4.65s spoken (expected ~ 5.0s), pause after 3.08s  भीड़ में बैठे ऊधम ने एक मोटी किताब खोली।
+  line 10:  3.08s spoken (expected ~ 3.1s), pause after 2.62s  वो उठे… और इक्कीस साल पुराना हिसाब, वहीं
+  line 11:  1.79s spoken (expected ~ 1.9s), pause after 0.00s  और वो भागे नहीं। वहीं खड़े रहे।
+    line  7 final 7.59s
+    line  8 final 5.25s
+    line  9 final 5.92s
+    line 10 final 3.76s
+    line 11 final 2.15s
+Part 3/3 (trial, twist, end): 4 lines
+  gemini-2.5-flash-preview-tts: 36.8s audio (request 3/9)
+  new take: 36.8s, 20.3s spoken, 13.8 letters/s
+  cut by speech recognition (text match 81%)
+  line 12:  3.72s spoken (expected ~ 3.4s), pause after 2.31s  अदालत में नाम पूछा गया। जवाब मिला — राम 
+  line 13:  3.82s spoken (expected ~ 3.3s), pause after 3.05s  हिंदू, मुसलमान, सिख… और आज़ाद। एक नाम मे
+  line 14:  5.95s spoken (expected ~ 6.9s), pause after 3.21s  1940 में उन्हें फाँसी हुई। पर 1974 में उ
+  line 15:  6.85s spoken (expected ~ 6.7s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जो अब भी सोच
+    line 12 final 4.59s
+    line 13 final 5.33s
+    line 14 final 7.28s
+    line 15 final 7.91s
+Voice done: 16 lines, 94.4s of speech, 3 new requests
+
+Length 100.5s (pauses x1.0, voice speed x1.000)
+  hook_hall    14.85s  0.00-7.95  8.10-14.55
+  bagh         15.85s  0.15-8.22  8.42-15.45
+  vow          16.04s  0.15-5.59  5.79-10.26  10.46-15.64
+  years         8.04s  0.15-7.74
+  shot         18.48s  0.15-5.40  5.60-11.52  11.67-15.43  15.83-17.98
+  trial        10.67s  0.15-4.74  4.94-10.27
+  twist         7.83s  0.15-7.43
+  end           8.76s  0.15-8.06
+Rendered 8 scenes in 157s
+Final: 21 - Udham Singh - 21 Saal Ka Intezaar.mp4 100.5s (timeline 100.5s) 88.7 MB

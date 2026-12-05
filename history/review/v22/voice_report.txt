@@ -1,0 +1,45 @@
+Part 1/3 (hook_hug, khan, invite, armor): 7 lines
+  gemini-2.5-flash-preview-tts: 59.9s audio (request 1/9)
+  new take: 59.9s, 37.6s spoken, 13.0 letters/s
+  cut by speech recognition (text match 88%)
+  line  0:  3.23s spoken (expected ~ 3.0s), pause after 1.20s  वो गले मिलने आया था… और कपड़ों में छुपा 
+  line  1:  4.49s spoken (expected ~ 4.5s), pause after 1.81s  पर उसे नहीं पता था… कि शिवाजी महाराज ने 
+  line  2:  6.93s spoken (expected ~ 6.8s), pause after 1.94s  1659। बीजापुर का सबसे ख़ूँख़ार सेनापति अ
+  line  3:  8.73s spoken (expected ~ 8.2s), pause after 2.17s  सोचिए… आपके सामने वो आदमी है, जिसने आपकी
+  line  4:  4.66s spoken (expected ~ 4.9s), pause after 2.06s  अफ़ज़ल ने संदेश भेजा — अकेले मिलो, सुलह 
+  line  5:  1.32s spoken (expected ~ 1.5s), pause after 1.94s  महाराज बोले — मैं जाऊँगा।
+  line  6:  8.22s spoken (expected ~ 8.6s), pause after 0.00s  मिलने से पहले उन्होंने कुर्ते के नीचे लो
+    line  0 final 3.87s
+    line  1 final 5.45s
+    line  2 final 7.81s
+    line  3 final 10.51s
+    line  4 final 6.18s
+    line  5 final 1.68s
+    line  6 final 9.39s
+Part 2/3 (meet, jiva): 6 lines
+  gemini-2.5-flash-preview-tts: 34.4s audio (request 2/9)
+  new take: 34.4s, 24.6s spoken, 13.6 letters/s
+  cut by speech recognition (text match 86%)
+  line  7:  5.72s spoken (expected ~ 5.9s), pause after 0.70s  10 नवंबर 1659, प्रतापगढ़। सामने दानव जैस
+  line  8:  4.95s spoken (expected ~ 4.6s), pause after 0.65s  अफ़ज़ल ने बाँहें फैलाईं… गले लगाया… और अ
+  line  9:  2.04s spoken (expected ~ 1.8s), pause after 0.43s  खंजर कवच से टकराया… और फिसल गया।
+  line 10:  4.16s spoken (expected ~ 4.0s), pause after 0.44s  उसी पल चला शिवाजी का बाघनख… और विशाल अफ़
+  line 11:  4.38s spoken (expected ~ 4.7s), pause after 0.52s  अफ़ज़ल का अंगरक्षक सैय्यद बंडा तलवार लेक
+  line 12:  3.32s spoken (expected ~ 3.5s), pause after 0.00s  आज भी महाराष्ट्र में कहते हैं — होता जीव
+    line  7 final 7.05s
+    line  8 final 6.22s
+    line  9 final 2.56s
+    line 10 final 4.97s
+    line 11 final 5.06s
+    line 12 final 4.03s
+Part 3/3 (win, end): 3 lines
+  gemini-2.5-flash-preview-tts: 28.5s audio (request 3/9)
+  new take: 28.5s, 17.5s spoken, 12.8 letters/s
+  cut by speech recognition (text match 89%)
+  line 13:  5.15s spoken (expected ~ 4.4s), pause after 3.29s  एक इशारे पर जंगल से मावले टूट पड़े… और अ
+  line 14:  6.07s spoken (expected ~ 6.1s), pause after 3.39s  और वो बाघनख? माना जाता है, वो आज भी मौजू
+  line 15:  6.29s spoken (expected ~ 7.0s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जो मानता है 
+    line 13 final 6.10s
+    line 14 final 6.91s
+    line 15 final 7.40s
+Voice done: 16 lines, 95.2s of speech, 3 new requests

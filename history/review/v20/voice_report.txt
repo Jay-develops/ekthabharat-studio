@@ -1,0 +1,46 @@
+Part 1/3 (hook_park, court, lashes): 7 lines
+  gemini-2.5-flash-preview-tts: 47.9s audio (request 1/9)
+  new take: 47.9s, 26.0s spoken, 13.7 letters/s
+  cut by speech recognition (text match 81%)
+  line  0:  5.54s spoken (expected ~ 5.8s), pause after 1.60s  चारों तरफ़ अंग्रेज़ पुलिस। पिस्तौल में ब
+  line  1:  3.12s spoken (expected ~ 3.4s), pause after 2.06s  क्यों? इसका जवाब छुपा है… एक पंद्रह साल 
+  line  2:  3.35s spoken (expected ~ 3.5s), pause after 1.45s  सोचिए, आप पंद्रह साल के हैं… और अंग्रेज़
+  line  3:  4.28s spoken (expected ~ 3.6s), pause after 2.02s  जज ने पूछा — नाम? लड़का बोला — आज़ाद! पि
+  line  4:  4.83s spoken (expected ~ 5.0s), pause after 1.26s  जज भड़क गया। सज़ा मिली पंद्रह कोड़े। कहत
+  line  5:  1.13s spoken (expected ~ 0.9s), pause after 2.00s  भारत माता की जय!
+  line  6:  3.77s spoken (expected ~ 3.9s), pause after 0.00s  और उसी दिन उसने कसम खाई — अंग्रेज़ मुझे 
+    line  0 final 7.16s
+    line  1 final 4.50s
+    line  2 final 4.51s
+    line  3 final 6.57s
+    line  4 final 6.19s
+    line  5 final 1.36s
+    line  6 final 4.46s
+Part 2/3 (leader, stand): 6 lines
+  gemini-2.5-flash-preview-tts: 43.3s audio (request 2/9)
+  new take: 43.3s, 30.3s spoken, 15.4 letters/s
+  speech recognition did not line up (text match 69%) - using pause matching
+  cut by pause matching
+  line  7:  7.30s spoken (expected ~ 6.9s), pause after 0.71s  वो लड़का बड़ा होकर बना चंद्रशेखर आज़ाद। 
+  line  8:  5.39s spoken (expected ~ 5.2s), pause after 0.94s  पुलिस सालों ढूँढती रही। पर आज़ाद कभी साध
+  line  9:  5.47s spoken (expected ~ 6.1s), pause after 0.95s  फिर 27 फ़रवरी 1931… किसी अपने ने मुख़बिर
+  line 10:  4.38s spoken (expected ~ 4.8s), pause after 1.33s  अकेले एक पिस्तौल से वो पूरी पुलिस से लड़
+  line 11:  4.46s spoken (expected ~ 3.8s), pause after 1.48s  फिर पिस्तौल में बची… आख़िरी गोली। और आज़
+  line 12:  3.33s spoken (expected ~ 3.6s), pause after 0.00s  उन्होंने अपनी कसम निभाई। अंग्रेज़ उन्हें
+    line  7 final 8.51s
+    line  8 final 6.52s
+    line  9 final 6.76s
+    line 10 final 5.31s
+    line 11 final 5.65s
+    line 12 final 3.80s
+Part 3/3 (twist, end): 3 lines
+  gemini-2.5-flash-preview-tts: 22.0s audio (request 3/9)
+  new take: 22.0s, 12.2s spoken, 14.0 letters/s
+  cut by speech recognition (text match 85%)
+  line 13:  3.98s spoken (expected ~ 3.3s), pause after 2.38s  आज़ाद जिए भी आज़ाद… और गए भी आज़ाद। उम्र
+  line 14:  2.70s spoken (expected ~ 2.6s), pause after 1.92s  आज उस पार्क का नाम है… चंद्रशेखर आज़ाद प
+  line 15:  5.52s spoken (expected ~ 6.3s), pause after 0.00s  ये वीडियो उस दोस्त को भेजिए, जो कहता है 
+    line 13 final 4.78s
+    line 14 final 3.58s
+    line 15 final 6.83s
+Voice done: 16 lines, 86.5s of speech, 3 new requests
