@@ -1,31 +1,36 @@
-"""Video 21 - Chandrashekhar Azad: the boy who called himself "Azad" (1921) and the last stand at Alfred Park, Allahabad (27 February 1931). Storytelling script (Hindi), under 2 minutes.
+"""Video 21 - Udham Singh: 21 years, one name. Storytelling script (Hindi), under 2 minutes.
 
-The court exchange (name Azad, father Swatantrata, home jail) is the well-known account from his biographers.
-Sources: Britannica (Chandra Shekhar Azad), Wikipedia (Chandra Shekhar Azad; Hindustan Socialist Republican Association; Kakori conspiracy; Chandrashekhar Azad Park), Allahabad Museum (Azad's Colt pistol)."""
+Format v3 (Dec 2026): the hook corrects a belief most viewers hold (that he killed General Dyer), so the
+question "then who, and why wait 21 years?" carries the whole video; the share line points at that same belief.
+Udham at the Bagh that day and the soil vow are from tradition; framed with "कहते हैं".
+Sources: Wikipedia (Udham Singh; Jallianwala Bagh massacre; Michael O'Dwyer; Reginald Dyer), Britannica."""
 
 LINES = [
-    ("hook_park", "एक पेड़ की आड़ में अकेला नौजवान… चारों तरफ़ पुलिस। और पिस्तौल में बस कुछ गोलियाँ।", "tense, urgent, close to the mic", 0.2),
-    ("hook_park", "उसने बरसों पहले एक कसम खाई थी… और आज उस कसम का इम्तिहान था।", "low, intense, leave it hanging", 0.4),
-    ("title", "चंद्रशेखर आज़ाद… जिन्होंने कहा था, मुझे कोई ज़िंदा नहीं पकड़ पाएगा।", "proud, strong", 0.4),
-    ("court", "ये कहानी शुरू होती है 1921 में, बनारस से। असहयोग आंदोलन में पंद्रह साल का एक लड़का पकड़ा गया।", "calm, inviting", 0.25),
-    ("court", "मजिस्ट्रेट ने नाम पूछा — बोला, आज़ाद! पिता का नाम? स्वतंत्रता! घर? जेल!", "bold, cheeky, defiant", 0.4),
-    ("lashes", "सज़ा मिली पंद्रह बेंत की… और हर बेंत पर वो बोला — भारत माता की जय!", "pain, then a defiant roar", 0.5),
-    ("leader", "बड़े होकर वो क्रांतिकारियों के नेता बने। काकोरी में सरकारी ख़ज़ाना लूटा… भगत सिंह जैसे साथी जुड़े।", "rising, energetic", 0.25),
-    ("leader", "पुलिस सालों ढूँढती रही… पर आज़ाद कभी साधु बनकर, कभी किसी और भेस में हाथ से निकल जाते।", "playful, sly", 0.3),
-    ("stand", "फिर किसी ने मुख़बिरी कर दी… और आया वो दिन, जिससे कहानी शुरू हुई। घिरे हुए आज़ाद अकेले लड़ते रहे… और साथी को निकल जाने दिया।", "tense, then heroic", 0.3),
-    ("stand", "जब आख़िरी गोली बची… तो उन्होंने अपनी कसम निभाई।", "very quiet, slow", 0.6),
-    ("twist", "वो जिए आज़ाद… और गए भी आज़ाद। उम्र थी सिर्फ़ चौबीस साल।", "moved, proud", 0.3),
-    ("twist", "आज उस पार्क का नाम है चंद्रशेखर आज़ाद पार्क… और उनकी पिस्तौल इलाहाबाद संग्रहालय में रखी है।", "warm, proud", 0.5),
-    ("end", "चंद्रशेखर आज़ाद के लिए एक शब्द… कमेंट में लिखिए।", "warm, friendly", 0.8),
+    ("hook_hall", "ज़्यादातर लोग सोचते हैं, ऊधम सिंह ने जनरल डायर को मारा था। पर डायर तो 1927 में… बीमारी से अपने बिस्तर पर मर चुका था।", "a confident myth-buster, close to the mic", 0.15),
+    ("hook_hall", "तो फिर 1940 में, लंदन जाकर ऊधम सिंह ने गोली किसे मारी… और इक्कीस साल इंतज़ार क्यों किया?", "intriguing, leave it hanging", 0.3),
+    ("bagh", "13 अप्रैल 1919, बैसाखी। अमृतसर के जलियाँवाला बाग़ में हज़ारों लोग… परिवार, बूढ़े, बच्चे।", "warm, then uneasy", 0.2),
+    ("bagh", "जनरल डायर आया। इकलौता रास्ता बंद करवाया… और बिना चेतावनी गोलियाँ चलवा दीं। दस मिनट। सैकड़ों लाशें।", "grave, heavy, slow on the last words", 0.4),
+    ("vow", "कहते हैं, उस दिन बाग़ में लोगों को पानी पिला रहा था एक उन्नीस साल का अनाथ लड़का… ऊधम सिंह।", "intimate, sad", 0.2),
+    ("vow", "और इस क़त्लेआम को सही ठहराया था पंजाब के गवर्नर ने… माइकल ओ'डायर।", "cold, naming the enemy", 0.2),
+    ("vow", "कहते हैं, ऊधम ने बाग़ की ख़ून से सनी मिट्टी मुट्ठी में उठाई… और वो नाम दिल पर लिख लिया।", "quiet, iron-hard", 0.4),
+    ("years", "फिर शुरू हुआ इंतज़ार। अफ़्रीका, अमेरिका, फिर लंदन… पर वो एक नाम, इक्कीस साल तक नहीं भूले।", "restless, building", 0.3),
+    ("shot", "13 मार्च 1940, लंदन। मंच पर बैठा था… वही ओ'डायर।", "tense, low", 0.2),
+    ("shot", "भीड़ में बैठे ऊधम ने एक मोटी किताब खोली। अंदर पन्ने काटकर… रिवॉल्वर छुपा रखी थी।", "whispered suspense", 0.15),
+    ("shot", "वो उठे… और इक्कीस साल पुराना हिसाब, वहीं चुका दिया।", "explosive, then still", 0.4),
+    ("shot", "और वो भागे नहीं। वहीं खड़े रहे।", "proud, calm", 0.5),
+    ("trial", "अदालत में नाम पूछा गया। जवाब मिला — राम मोहम्मद सिंह आज़ाद।", "proud, measured", 0.2),
+    ("trial", "हिंदू, मुसलमान, सिख… और आज़ाद। एक नाम में पूरा हिंदुस्तान।", "moved, slow", 0.4),
+    ("twist", "1940 में उन्हें फाँसी हुई। पर 1974 में उनकी अस्थियाँ भारत लौटीं… और पूरे देश ने सलाम किया।", "grave, then rising pride", 0.4),
+    ("end", "ये कहानी उस दोस्त को भेजिए, जो अब भी सोचता है कि ऊधम सिंह ने डायर को मारा था। और कमेंट में लिखिए — शहीद ऊधम सिंह अमर रहें।", "warm, proud, friendly", 0.7),
 ]
 
-SCENE_LEAD = {"hook_park": 0.0}
-SCENE_EXTRA = {"title": 0.3}
-MUSIC = {"drums": {"leader": (112, 0.26), "stand": (120, 0.3)}, "pulse": ["hook_park", "court"], "hits": [("hook_park", 1), ("title", 0), ("lashes", 0), ("stand", 1)],
-         "rise": [("lashes", 0), ("twist", 0)], "quiet": ["twist"]}
-GROUPS = [["hook_park", "title", "court", "lashes"], ["leader", "stand"], ["twist", "end"]]
-GROUP_MOOD = ["a tense cold open, then a cheeky, defiant boy",
-              "a daring rebel, then a last stand",
-              "quiet pride"]
-TITLE = "Chandrashekhar Azad - Forever Free"
-FILE_NAME = "21 - Chandrashekhar Azad - Alfred Park.mp4"
+SCENE_LEAD = {"hook_hall": 0.0}
+SCENE_EXTRA = {}
+MUSIC = {"drums": {"years": (100, 0.22), "shot": (116, 0.28)}, "pulse": ["hook_hall", "vow"],
+         "hits": [("hook_hall", 0), ("bagh", 1), ("shot", 2)], "rise": [("years", 0), ("twist", 0)], "quiet": ["bagh", "trial"]}
+GROUPS = [["hook_hall", "bagh", "vow"], ["years", "shot"], ["trial", "twist", "end"]]
+GROUP_MOOD = ["a confident myth-busting open, then grief and a silent vow",
+              "a long restless wait, then a tense, explosive reckoning",
+              "proud calm, then lasting pride and warmth"]
+TITLE = "Udham Singh - 21 Years, One Name"
+FILE_NAME = "21 - Udham Singh - 21 Saal Ka Intezaar.mp4"
