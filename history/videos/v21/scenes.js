@@ -1,116 +1,128 @@
 // @common2
-// ---------------- video 21 - Chandrashekhar Azad ----------------
-const AZAD = { hat: 'none', moustache: true, cloth: '#e3d6b4' };
-const COP = { hat: 'none', hat2: 'topee', coat: true };
-function bigTree(x, y, s, t) {   // the jamun tree of Alfred Park
-  ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.fillStyle = INK;
-  ctx.beginPath(); ctx.moveTo(-50, 0); ctx.quadraticCurveTo(-30, -300, -60, -520); ctx.lineTo(50, -520); ctx.quadraticCurveTo(30, -300, 60, 0); ctx.fill();
-  for (const [bx, by, r] of [[-200, -620, 170], [0, -760, 220], [210, -620, 170], [-90, -560, 150], [120, -560, 150]]) { ctx.beginPath(); ctx.arc(bx + Math.sin(t * 0.8 + bx) * 4, by, r, 0, 7); ctx.fill(); }
-  ctx.restore();
+// ---------------- video 21 - Udham Singh, 21 years (format v3) ----------------
+// First frame = banner question over the hero; no title card; the myth (Dyer) and the real name (O'Dwyer) carry the story.
+const HOOK = ['ऊधम सिंह ने', 'डायर को नहीं मारा?'];
+const UDHAM = { hat: 'none', hat2: 'fedora', coat: true, moustache: true, cloth: '#2e6b8a' };
+const ODWYER = { hat: 'none', coat: true, beard: false };
+const ERA = 0.5;
+function hallInterior(t) {   // Caxton Hall: stage, lamps, rows of chairs
+  ctx.save(); ctx.fillStyle = 'rgba(20,9,4,0.85)'; ctx.fillRect(-20, 120, W + 40, 1100);
+  for (let i = 0; i < 4; i++) { const x = 180 + i * 240; ctx.fillStyle = 'rgba(255,214,150,0.18)'; ctx.fillRect(x - 50, 240, 100, 300); }
+  ctx.fillStyle = INK; ctx.fillRect(-20, 820, W + 40, 40); ctx.restore();
+  for (const x of [200, 880]) { ctx.fillStyle = INK; ctx.fillRect(x - 4, 560, 8, 260); glow(x, 560, 120, '255,220,150', 0.5); }
 }
-function pistolBig(x, y, s, a = 1, rot = 0) { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = INK;
-  ctx.fillRect(-120, -30, 220, 50); ctx.fillRect(80, -24, 60, 14); ctx.beginPath(); ctx.moveTo(-100, 20); ctx.lineTo(-40, 20); ctx.lineTo(-60, 150); ctx.lineTo(-130, 150); ctx.fill();
-  ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(-20, 40, 26, 0, Math.PI); ctx.stroke(); ctx.restore(); }
+function audience(t, a = 1, skip = -1) { ctx.save(); ctx.globalAlpha = a; for (let r = 0; r < 2; r++) for (let i = 0; i < 7; i++) { if (r === 0 && i === skip) continue; actor(80 + i * 150 + r * 70, 1180 + r * 70, 0.75 + r * 0.1, t, { seated: true, hat: 'none', coat: true, face: -1, ph: i + r, shadow: false }); } ctx.restore(); }
 
-// ---------- HOOK ----------
-S.hook_park = (t) => {
-  const c1 = cue(1)[0];
-  cam(t, { z: lerp(1, 1.2, prog(t, 0, D)), fx: 560, fy: 1000 });
-  bg(PAL.dusk2, noise1(t * 2), 540, 700); fog(1080, t, 0.25, 21);
-  bigTree(560, 1180, 1.0, t); ground(1180);
-  actor(470, 1180, 1.15, t, { ...AZAD, face: 1, ...POSE.guard, prop: 'pistol', eye2: 0.9, ph: 1 });
-  for (let i = 0; i < 4; i++) { const x = i < 2 ? 80 + i * 110 : 860 + (i - 2) * 110; actor(x + Math.sin(t + i) * 8, 1200, 0.85, t, { ...COP, face: x < 540 ? 1 : -1, wpn: 'spear', fa: [1.55, -0.05], sh: [1.2, 0.3], spearA: -1.55, ph: i }); }
-  slam('27 फ़रवरी 1931  ·  इलाहाबाद', 220, t, 0.15, 70, { until: c1 });
-  if (t > c1) { const a = prog(t, c1, c1 + 0.4); ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(255,232,190,0.92)'; ctx.beginPath(); ctx.arc(540, 520, 230, 0, 7); ctx.fill(); ctx.strokeStyle = '#8a3a14'; ctx.lineWidth = 8; ctx.stroke(); ctx.restore();
-    pistolBig(520, 470, 0.95, a, -0.05); for (let k = 0; k < 3; k++) { ctx.save(); ctx.globalAlpha = prog(t, c1 + 0.4 + k * 0.3, c1 + 0.6 + k * 0.3); ctx.fillStyle = '#b8841a'; ctx.fillRect(470 + k * 50, 640, 24, 56); ctx.restore(); } }
-  grade('archival', t, 0.4);
+function bookGun(bx, by, open, t) {
+  ctx.save(); ctx.translate(bx, by); ctx.fillStyle = INK; ctx.fillRect(-60, -10, 120, 24); ctx.save(); ctx.translate(-60, -10); ctx.rotate(-1.9 * open); ctx.fillRect(0, -2, 120, 10); ctx.restore();
+  if (open > 0.5) { ctx.fillStyle = 'rgba(255,214,150,0.6)'; ctx.fillRect(-50, -6, 100, 14); ctx.fillStyle = INK; ctx.fillRect(-40, -4, 60, 8); ctx.fillRect(-40, -4, 14, 20); }
+  ctx.restore(); if (open > 0.5) glow(bx, by, 100, '255,230,170', 0.4 * pulse(t, 1.2));
+}
+// ---------- HOOK: the myth ----------
+S.hook_hall = (t) => {
+  const c1 = cue(1)[0], myth = prog(t, at(0, 0.55), at(0, 0.7)) * (1 - prog(t, c1 - 0.3, c1));
+  cam(t, { z: lerp(1, 1.18, prog(t, 0, D)), fx: 540, fy: 1000 });
+  bg(PAL.court, 0, 540, 600); hallInterior(t);
+  actor(300, 820, 0.75, t, { ...ODWYER, face: 1, ...POSE.point, ph: 1 });
+  audience(t, 0.8, 3);
+  glow(560, 900, 320, '255,214,150', 0.3);
+  actor(560, 1230, 1.65, t, { ...UDHAM, face: -1, ...POSE.idle, eye2: 0.9, ph: 3 });
+  overlay(() => hookBanner(HOOK, 1 - prog(t, at(0, 0.3), at(0, 0.45))));
+  grade('archival', t, ERA * 0.6);
+  if (myth > 0) overlay(() => { quoteCard('जनरल डायर: मौत 1927, बीमारी से', 380, myth, 56); });
+  if (t > c1) { slam('तो गोली किसे मारी?', 300, t, c1 + 0.1, 92); chip('लंदन  ·  1940', 540, 470, 46, prog(t, c1 + 0.3, c1 + 0.7)); }
 };
 
-// ---------- TITLE ----------
-S.title = (t) => {
-  cam(t, { z: lerp(1.1, 1, easeOut(prog(t, 0, 1.2))), shake: hit(t, 0, 0.6, 14) });
-  bg(PAL.fire, noise1(t * 3), 540, 860); rays(540, 860, t, 0.09); sun(540, 860, 170, 0.95);
-  hills(1100, 150, 2101, 0.6); ground(1200);
-  actor(540, 1220, 2.1, t, { ...AZAD, ...POSE.hips, eye2: 0.9, ph: 1 });
-  title2(t, 'चंद्रशेखर आज़ाद', '1906 – 1931', { y: 220, size: 108 });
-  embers(t, 25, 211, 0.6);
-};
-
-// ---------- THE COURT ----------
-S.court = (t) => {
-  const c1 = cue(1)[0];
-  cam(t, { z: lerp(1, 1.1, prog(t, 0, D)), fy: 1000 });
-  bg(PAL.court, 0, 540, 700);
-  ctx.fillStyle = INK; ctx.fillRect(620, 820, 400, 360); ctx.fillRect(600, 810, 440, 20);
-  actor(820, 820, 0.9, t, { ...COP, hat2: null, seated: true, face: -1, glasses: true, ...POSE.point, shadow: false, ph: 2 });
+// ---------- JALLIANWALA BAGH ----------
+S.bagh = (t) => {
+  const c1 = cue(1)[0], c2 = D + 1, fire = prog(t, at(1, 0.45), at(1, 0.55));
+  cam(t, { z: lerp(1, 1.1, prog(t, 0, D)), shake: fire > 0 ? 6 : 0 });
+  bg(t < c1 ? PAL.day : PAL.blood, noise1(t * 3), 540, 700);
+  ctx.save(); ctx.fillStyle = 'rgba(20,9,4,0.55)'; ctx.fillRect(-20, 860, W + 40, 320); ctx.fillStyle = INK; ctx.fillRect(900, 700, 200, 480); ctx.restore();
   ground(1180);
-  actor(330, 1180, 0.85, t, { ...AZAD, moustache: false, ...POSE.hips, ph: 1 });
-  chip('बनारस  ·  1921', 540, 220, 46, prog(t, 0.2, 0.6) * (1 - prog(t, c1 - 0.3, c1)));
-  if (t > c1) overlay(() => { const qa = [['नाम?', 'आज़ाद'], ['पिता?', 'स्वतंत्रता'], ['घर?', 'जेल']];
-    qa.forEach(([q, a], i) => { const t0 = at(1, 0.12 + i * 0.28); const k = prog(t, t0, t0 + 0.25);
-      if (k > 0) { chip(q, 800, 420 + i * 120, 44, k, { color: '#ffd9a0' }); chip(a, 300, 470 + i * 120, 54, prog(t, t0 + 0.35, t0 + 0.55)); } }); });
+  if (t < c2) {
+    crowd(t, { y: 1180, n: 10, s: 0.6, seed: 17, hats: ['pagdi', 'turban', 'none'], x0: 40, x1: 700, sway: fire > 0 ? 6 : 1 });
+    if (t > c1) for (let i = 0; i < 5; i++) { const x = 930 - i * 60; redcoat(x, 1180, 0.8, { face: -1, fa: [1.55, -0.05], sh: [1.2, 0.3], spearA: -1.55 }); if (fire > 0) { const k = Math.floor(t * 1.6 + i * 0.37); muzzle(x - 150, 935, t, (k - i * 0.37) / 1.6, -1, 0.8); } }
+    slam('13 अप्रैल 1919  ·  बैसाखी', 220, t, 0.15, 70, { until: c1 });
+    chip('जनरल डायर', 760, 360, 46, prog(t, c1, c1 + 0.5) * (1 - prog(t, c2 - 0.3, c2)));
+  } else {
+    newspaper(540, 640, 780, 520, prog(t, c2, c2 + 0.6), 'गवर्नर ओ\'डायर ने डायर की कार्रवाई को सही ठहराया', 'पंजाब, 1919', { masthead: 'पंजाब समाचार', size: 56 });
+  }
+  grade('archival', t, ERA);
 };
 
-// ---------- THE LASHES ----------
-S.lashes = (t) => {
-  const n = Math.min(15, Math.floor(prog(t, 0.2, at(0, 0.9)) * 15) + 1);
-  const sw = (t * 2.2) % 1;
-  cam(t, { z: lerp(1.05, 1.15, prog(t, 0, D)), shake: sw < 0.1 ? 8 : 0 });
-  bg(PAL.blood, noise1(t * 3), 540, 760); ground(1180);
-  ctx.fillStyle = INK; ctx.fillRect(520, 760, 30, 420); ctx.fillRect(470, 760, 130, 26);   // the whipping frame
-  actor(560, 1180, 1.0, t, { ...AZAD, moustache: false, fa: [2.9, 0.2], sh: [-2.9, -0.2], ph: 1, still: true });
-  actor(860, 1180, 1.1, t, { ...COP, hat2: null, hat: 'pagdi', face: -1, fa: [lerp(2.6, 1.2, ss(sw * 3)), 0.2], prop: 'lathi', ph: 2 });
-  overlay(() => { textBlock(String(n), 860, 520, 150, { font: SERIF, color: '#ffd27a', alpha: 0.9 }); });
-  slam('भारत माता की जय!', 300, t, 0.6, 92);
+// ---------- THE BOY, THE GOVERNOR, THE VOW ----------
+S.vow = (t) => {
+  const c1 = cue(1)[0], c2 = cue(2)[0], gov = prog(t, c1 - 0.2, c1 + 0.4) * (1 - prog(t, c2 - 0.3, c2 + 0.1)), fist = prog(t, at(2, 0.45), at(2, 0.75));
+  cam(t, { z: lerp(1.05, 1.18, prog(t, 0, D)), fy: 1000 });
+  bg(t < c2 ? PAL.dusk2 : PAL.blood, 0, 540, 700); sun(540, 760, 110, 0.6);
+  ctx.save(); ctx.fillStyle = 'rgba(20,9,4,0.55)'; ctx.fillRect(-20, 860, W + 40, 320); ctx.restore(); ground(1180);
+  const boy = { hat: 'pagdi', cloth: '#2e6b8a', eye2: 0.8, ph: 1 };
+  if (t < c1) { actor(480, 1190, 1.6, t, { ...boy, ...POSE.hold, prop: 'pot' });
+    for (let i = 0; i < 3; i++) actor(820 + i * 90, 1190, 0.8, t, { hat: ['pagdi', 'turban', 'none'][i], seated: true, face: -1, ph: i + 2 });
+    legendTag(t, prog(t, 0.2, 0.6)); chip('उम्र: 19 साल  ·  अनाथ', 480, 700, 44, prog(t, at(0, 0.6), at(0, 0.8)), { color: '#ffd9a0' }); }
+  else actor(540, 1200, 1.7, t, { ...boy, ...poseMix(POSE.mourn, POSE.fist, fist) });
+  if (gov > 0) newspaper(540, 600, 780, 520, gov, 'गवर्नर ओ\'डायर ने डायर की कार्रवाई को सही ठहराया', 'पंजाब, 1919', { masthead: 'पंजाब समाचार', size: 56 });
+  if (t > c2) { legendTag(t, prog(t, c2, c2 + 0.4)); slam('माइकल ओ\'डायर', 320, t, at(2, 0.6), 96); }
+  grade('archival', t, ERA);
 };
 
-// ---------- THE LEADER ----------
-S.leader = (t) => {
+// ---------- 21 YEARS ----------
+S.years = (t) => {
+  cam(t, { z: lerp(1, 1.06, prog(t, 0, D)) });
+  bg(PAL.map, 0, 540, 700);
+  mapCard(t, 1, [[700, 560, 'अमृतसर', 0, 44], [470, 900, 'अफ़्रीका', 0, 44], [180, 420, 'अमेरिका', 0, -24], [420, 360, 'लंदन', 0, -24]], prog(t, 0.3, at(0, 0.9)), { x: 100, y: 260, w: 880, h: 820 });
+  overlay(() => { const names = ['शेर सिंह', 'उदे सिंह', 'फ़्रैंक ब्राज़ील', 'राम मोहम्मद सिंह आज़ाद']; names.forEach((n, i) => { const a = prog(t, at(0, 0.45 + i * 0.12), at(0, 0.5 + i * 0.12)); if (a > 0) stamp(n, 300 + (i % 2) * 480, 960 + Math.floor(i / 2) * 90, t, at(0, 0.45 + i * 0.12), { size: 46, rot: (i % 2 ? 0.08 : -0.08) }); }); });
+  slam('21 साल', 200, t, at(0, 0.2), 96);
+  grade('archival', t, ERA * 0.6);
+};
+
+// ---------- THE SHOT ----------
+S.shot = (t) => {
+  const c1 = cue(1)[0], c3 = cue(3)[0], sh = at(2, 0.55), open = prog(t, at(1, 0.4), at(1, 0.75));
+  cam(t, { z: lerp(1.1, 1.0, prog(t, 0, sh)) + bump(t, sh, 0.5, 0.07), fx: 540, fy: 1000, shake: hit(t, sh, 0.8, 22) + hit(t, sh + 0.35, 0.6, 14) });
+  bg(PAL.court, 0, 540, 600); hallInterior(t);
+  const fall = prog(t, sh + 0.2, sh + 1.0);
+  actor(300, 820, 0.9, t, { ...ODWYER, face: 1, rot: -fall * 1.3, ...POSE.point, ph: 1 });
+  audience(t, 1 - prog(t, sh + 0.2, sh + 0.8), 3);
+  if (t > sh + 0.2) for (let i = 0; i < 5; i++) actor(150 + i * 200 + (t - sh) * (i % 2 ? 300 : -300), 1180, 0.75, t, { walk: t * 9 + i, coat: true, hat: 'none', face: i % 2 ? 1 : -1, ...POSE.reach, lean: 0.2, ph: i });
+  const stand = prog(t, at(2, 0.1), at(2, 0.4));
+  actor(560, 1200, 1.5, t, { ...UDHAM, face: -1, seated: stand < 0.5, ...poseMix(stand < 0.5 ? { fa: [1.2, -1.0], sh: [0.6, -1.0] } : POSE.idle, POSE.point, stand), prop: stand > 0.5 ? 'pistol' : null, eye2: 0.9, ph: 3 });
+  if (stand < 0.5 && t > c1 - 0.2) bookGun(470, 1040, open, t);
+  chip('कैक्सटन हॉल  ·  13 मार्च 1940', 540, 230, 44, prog(t, 0.3, 0.8) * (1 - prog(t, c1 - 0.3, c1)));
+  chip('माइकल ओ\'डायर', 300, 560, 42, prog(t, at(0, 0.5), at(0, 0.7)) * (1 - prog(t, sh - 0.3, sh)), { color: '#ffd9a0' });
+  muzzle(330, 900, t, sh, -1, 1.2); muzzle(330, 900, t, sh + 0.35, -1, 1.2);
+  if (t > c3) slam('वो भागे नहीं', 260, t, at(3, 0.3), 96);
+  else if (t > sh) slam('21 साल का हिसाब', 260, t, sh + 0.2, 76, { maxW: 900 });
+  grade('archival', t, ERA);
+};
+
+// ---------- THE TRIAL ----------
+S.trial = (t) => {
   const c1 = cue(1)[0];
-  cam(t, { z: lerp(1, 1.06, prog(t, 0, D)), shake: t < c1 ? 2 : 0 });
-  if (t < c1) { bg(PAL.night, noise1(t * 2), 540, 700); stars(t, 0.5); moon(820, 320, 50);
-    rails(1180, t, 0); train(lerp(1300, 540, ss(prog(t, 0, at(0, 0.35)))), 1180, 0.85, t, {}); ground(1200);
-    for (let i = 0; i < 4; i++) actor(200 + i * 110, 1240, 0.8, t, { hat: 'none', moustache: i === 0, cloth: i === 0 ? AZAD.cloth : null, ...POSE.guard, prop: 'pistol', ph: i });
-    chip('काकोरी  ·  1925', 540, 240, 48, prog(t, 0.2, 0.6));
-    if (t > at(0, 0.7)) { const k = prog(t, at(0, 0.7), at(0, 0.9)); for (let i = 0; i < 4; i++) actor(lerp(1000, 760, k) + i * 60, 1240, 0.75, t, { hat: i === 0 ? 'turban' : 'none', walk: t * 5 + i, ph: i + 4 }); chip('भगत सिंह, सुखदेव, राजगुरु…', 540, 340, 42, k); } }
-  else { bg(PAL.day, 0, 540, 700); ctx.save(); ctx.globalAlpha = 0.5; temple(780, 1180, 0.7); ctx.restore(); ground(1180);
-    const dis = prog(t, at(1, 0.4), at(1, 0.55));
-    actor(400, 1180, 1.3, t, { hat: 'none', hat2: dis > 0.5 ? 'shikha' : null, moustache: dis < 0.5, cloth: dis > 0.5 ? SAFF : AZAD.cloth, ...POSE.idle, prop: dis > 0.5 ? 'kamandal' : null, ph: 1 });
-    if (dis > 0 && dis < 1) glow(400, 900, 220, '255,240,200', Math.sin(dis * Math.PI) * 0.9);
-    actor(840, 1180, 1.0, t, { ...COP, face: -1, walk: t * 4, ph: 3 });
-    chip('पुलिस को चकमा', 540, 300, 46, prog(t, c1 + 0.2, c1 + 0.6)); }
-};
-
-// ---------- THE LAST STAND ----------
-S.stand = (t) => {
-  const c1 = cue(1)[0], hush = prog(t, c1, c1 + 0.8);
-  cam(t, { z: lerp(1, 1.15, prog(t, 0, c1)), fx: 540, fy: 1000, shake: t < c1 ? 5 : 0 });
-  bg(mixPal(PAL.battle, PAL.dawn, hush), noise1(t * 3), 540, 700);
-  bigTree(540, 1180, 1.0, t); ground(1180);
-  if (t < c1 + 0.3) {
-    actor(450, 1180, 1.15, t, { ...AZAD, ...poseMix(POSE.guard, POSE.point, pulse(t, 1.6)), prop: 'pistol', eye2: 0.9, ph: 1 });
-    for (let k = 0; k < 6; k++) muzzle(370, 960, t, 0.3 + k * 0.9, -1, 0.9);
-    for (let i = 0; i < 5; i++) { const x = i < 2 ? 40 + i * 120 : 820 + (i - 2) * 100; actor(x, 1200, 0.8, t, { ...COP, face: x < 540 ? 1 : -1, wpn: 'spear', fa: [1.55, -0.05], sh: [1.2, 0.3], spearA: -1.55, ph: i }); muzzle(x + (x < 540 ? 130 : -130), 1000, t, 0.7 + i * 0.6, x < 540 ? 1 : -1, 0.7); }
-    actor(lerp(700, 1250, prog(t, at(0, 0.6), at(0, 0.95))), 1240, 0.8, t, { hat: 'none', walk: t * 9, ...POSE.reach, lean: 0.2, ph: 6 });
-    chip('साथी निकल गया', 900, 360, 42, prog(t, at(0, 0.75), at(0, 0.9)) * (1 - prog(t, c1 - 0.2, c1))); }
-  if (hush > 0) { ctx.save(); ctx.globalAlpha = hush; rays(540, 600, t, 0.1 * hush); glow(540, 700, 380, '255,240,210', 0.45 * hush); ctx.restore();
-    slam('कसम निभाई', 300, t, at(1, 0.55), 110); }
-  grade('archival', t, 0.4 * (1 - hush));
+  cam(t, { z: lerp(1, 1.08, prog(t, 0, D)) });
+  bg(PAL.sepia, 0, 540, 700);
+  ctx.fillStyle = INK; ctx.fillRect(640, 820, 380, 360); ctx.fillRect(620, 810, 420, 20); actor(830, 820, 0.9, t, { seated: true, face: -1, hat: 'none', coat: true, still: true, shadow: false });
+  ground(1180);
+  actor(330, 1180, 1.35, t, { ...UDHAM, hat2: null, hat: 'pagdi', ...POSE.idle, eye2: 0.9, ph: 1 });
+  bars(0.3, 180, 480, 80);
+  slam('राम मोहम्मद सिंह आज़ाद', 260, t, at(0, 0.45), 84);
+  if (t > c1) overlay(() => { const w = ['हिंदू', 'मुसलमान', 'सिख', 'आज़ाद']; w.forEach((s, i) => { const a = prog(t, at(1, i * 0.18), at(1, i * 0.18) + 0.25); if (a > 0) chip(s, 180 + i * 240, 420, 50, a); }); });
+  grade('archival', t, ERA);
 };
 
 // ---------- TWIST ----------
 S.twist = (t) => {
-  const c1 = cue(1)[0], now = prog(t, c1 - 0.3, c1 + 0.4);
-  cam(t, { z: lerp(1, 1.08, prog(t, 0, D)) });
-  bg(mixPal(PAL.dusk2, PAL.dawn, now), 0, 540, 700); rays(540, 640, t, 0.08); sun(540, 640, 120, 0.85);
-  if (now < 1) { ctx.save(); ctx.globalAlpha = 1 - now; actor(540, 1180, 1.8, t, { ...AZAD, fa: [2.0, 2.2], sh: [-0.3, -0.4], ph: 1 }); ground(1180); ctx.restore();
-    slam('उम्र: 24 साल', 260, t, at(0, 0.5), 96, { until: c1 }); }
-  if (now > 0) { ctx.save(); ctx.globalAlpha = now;
-    bigTree(220, 1180, 0.6, t); ctx.fillStyle = INK; ctx.fillRect(470, 1040, 220, 140); ctx.fillRect(450, 1030, 260, 16);
-    actor(580, 1030, 1.15, 0, { ...AZAD, cloth: null, fa: [2.0, 2.2], sh: [-0.3, -0.4], still: true, shadow: false });
-    ctx.strokeStyle = 'rgba(255,240,200,0.7)'; ctx.lineWidth = 4; ctx.strokeRect(790, 860, 220, 160); pistolBig(900, 930, 0.35);
-    ground(1180); ctx.restore();
-    chip('चंद्रशेखर आज़ाद पार्क', 540, 300, 50, prog(t, c1, c1 + 0.5)); chip('इलाहाबाद संग्रहालय', 900, 820, 34, prog(t, at(1, 0.6), at(1, 0.8))); }
+  const c1 = at(0, 0.42), home = prog(t, c1 - 0.3, c1 + 0.4);
+  cam(t, { z: lerp(1, 1.06, prog(t, 0, D)) });
+  bg(mixPal(PAL.night, PAL.dawn, home), 0, 540, 700);
+  if (home < 1) { ctx.save(); ctx.globalAlpha = 1 - home; stars(t, 0.5); ctx.fillStyle = INK; ctx.fillRect(140, 700, 800, 480); bars(0.7 * (1 - home), 300, 780, 90); ground(1180); ctx.restore();
+    slam('फाँसी  ·  1940', 230, t, at(0, 0.3), 90, { until: c1 }); }
+  if (home > 0) { ctx.save(); ctx.globalAlpha = home; rays(540, 640, t, 0.08); sun(540, 640, 130, 0.9);
+    tiranga(380, 520, 300, 190, t, { chakra: true, pole: 660 }); ground(1180);
+    for (let i = 0; i < 7; i++) actor(120 + i * 140, 1180, 0.8, t, { hat: i % 2 ? 'pagdi' : 'none', ...POSE.salute, ph: i, still: true });
+    ctx.restore(); slam('1974  ·  घर वापसी', 230, t, at(0, 0.6), 90); }
+  grade('archival', t, ERA * 0.5);
 };
 
-S.end = (t) => endCard(t, 'चंद्रशेखर आज़ाद के लिए एक शब्द लिखिए');
+S.end = (t) => endCard(t, 'शहीद ऊधम सिंह अमर रहें!', { send: 'ये कहानी एक दोस्त को भेजिए' });
