@@ -1,0 +1,93 @@
+name: Ek Tha Bharat - make an AI video (Wan 2.2)
+
+# Realistic AI video clips made on free Hugging Face GPUs (ZeroGPU, a few minutes a day).
+# Each run makes the clips it can until the free daily quota runs out, keeps them in history/wan_cache/,
+# and once every shot of a video has its clip it adds the voice, captions and music and publishes
+# a Release (tag vNN). Nothing is posted from here.
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Video folder in history/videos with SHOTS in its story.py, e.g. v30"
+        default: ""
+  schedule:
+    - cron: "23 */4 * * *"    # carries on unfinished videos when the free GPU quota is back
+
+permissions:
+  contents: write
+
+concurrency:
+  group: etb-wan
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Which video
+        id: pick
+        run: |
+          v="${{ inputs.video }}"
+          if [ -z "$v" ]; then
+            for d in history/videos/*/; do
+              n=$(basename $d)
+              grep -q "^SHOTS" $d/story.py 2>/dev/null || continue
+              [ -f history/wan_cache/$n/done ] && continue
+              v=$n; break
+            done
+          fi
+          echo "video=$v" >> $GITHUB_OUTPUT
+          echo "Video: ${v:-none waiting}"
+
+      - uses: actions/setup-python@v5
+        if: steps.pick.outputs.video != ''
+        with:
+          python-version: "3.11"
+
+      - name: Clips
+        id: clips
+        if: steps.pick.outputs.video != ''
+        env:
+          VIDEO: ${{ steps.pick.outputs.video }}
+        run: |
+          pip install -q gradio_client pillow
+          python history/wan.py
+
+      - name: Tools
+        if: steps.clips.outputs.ready == '1'
+        run: |
+          timeout 120 sudo apt-get update -qq || true
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-core fonts-freefont-ttf
+          fc-list | grep -i "Noto Sans Devanagari" | head -2
+          pip install -q requests numpy pillow faster-whisper
+
+      - name: Voice, captions, music
+        if: steps.clips.outputs.ready == '1'
+        env:
+          VIDEO: ${{ steps.pick.outputs.video }}
+        run: |
+          v=$VIDEO
+          python history/tts.py && python history/build_wan.py
+          mp4=$(ls history/out/final/*.mp4 | head -1); stem=$(basename "$mp4" .mp4)
+          cp history/out/covers/$v.jpg "history/out/final/$stem.jpg"
+          mkdir -p history/review/$v
+          cp history/review/sheet.jpg history/out/voice_report.txt history/review/$v/ 2>/dev/null || true
+          gh release delete $v -y --cleanup-tag 2>/dev/null || true
+          gh release create $v "$mp4" "history/out/final/$stem.jpg" --title "$stem" --notes "AI video (Wan 2.2) and cover for $stem. Not posted."
+          touch history/wan_cache/$v/done
+
+      - name: Keep clips and results
+        if: always() && steps.pick.outputs.video != ''
+        run: |
+          git config user.name "etb-bot"
+          git config user.email "etb-bot@users.noreply.github.com"
+          git add history/wan_cache history/voice_cache history/review 2>/dev/null || true
+          git diff --cached --quiet || git commit -q -m "AI clips and results: ${{ steps.pick.outputs.video }}"
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
