@@ -1,0 +1,39 @@
+Part 1/3 (hook_mother, tiger, march): 6 lines
+  gemini-2.5-flash-preview-tts: 22.8s audio (request 1/9)
+  new take: 22.8s, 17.0s spoken, 13.7 letters/s
+  cut by speech recognition (text match 83%)
+  line  0:  3.95s spoken (expected ~ 4.0s), pause after 0.52s  अफ़ग़ानिस्तान की माएँ रोते बच्चों को… एक
+  line  1:  1.87s spoken (expected ~ 1.8s), pause after 0.51s  चुप हो जा… वरना हरि सिंह आ जाएगा!
+  line  2:  3.36s spoken (expected ~ 3.5s), pause after 0.36s  कहते हैं, शिकार पर एक बाघ उन पर झपट पड़ा
+  line  3:  2.70s spoken (expected ~ 2.6s), pause after 0.57s  फिर भी हरि सिंह ने उस बाघ को… अकेले मार 
+  line  4:  1.35s spoken (expected ~ 1.2s), pause after 0.60s  तभी से नाम पड़ा — नलवा।
+  line  5:  3.73s spoken (expected ~ 3.9s), pause after 0.00s  रणजीत सिंह के इस सेनापति ने मुल्तान, कश्
+    line  0 final 4.71s
+    line  1 final 2.32s
+    line  2 final 3.88s
+    line  3 final 3.25s
+    line  4 final 1.63s
+    line  5 final 4.41s
+Part 2/3 (khyber, jamrud): 4 lines
+  gemini-2.5-flash-preview-tts: 136.0s audio (request 2/9)
+  new take REJECTED (attempt 1): 136s long, far more than its text needs (limit 47s)
+  gemini-2.5-flash-preview-tts: 22.4s audio (request 3/9)
+  new take: 22.4s, 15.7s spoken, 12.7 letters/s
+  cut by speech recognition (text match 89%)
+  line  6:  3.77s spoken (expected ~ 3.2s), pause after 0.48s  सदियों से हमलावर ख़ैबर दर्रे से भारत में
+  line  7:  3.80s spoken (expected ~ 3.8s), pause after 0.39s  पर नलवा ने ख़ैबर के मुहाने पर ही… जमरूद 
+  line  8:  4.90s spoken (expected ~ 5.1s), pause after 0.47s  1837… हज़ारों अफ़ग़ान जमरूद पर टूट पड़े।
+  line  9:  3.26s spoken (expected ~ 3.6s), pause after 0.00s  आख़िरी साँसों में बोले — मेरी मौत की ख़ब
+    line  6 final 4.34s
+    line  7 final 4.80s
+    line  8 final 6.07s
+    line  9 final 4.24s
+Part 3/3 (twist, end): 2 lines
+  gemini-2.5-flash-preview-tts: 14.0s audio (request 4/9)
+  new take: 14.0s, 8.2s spoken, 12.9 letters/s
+  cut by speech recognition (text match 90%)
+  line 10:  4.44s spoken (expected ~ 4.3s), pause after 2.06s  कहा जाता है, दुश्मन को लगा नलवा ज़िंदा ह
+  line 11:  3.78s spoken (expected ~ 4.0s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जो सोचता है 
+    line 10 final 5.19s
+    line 11 final 4.43s
+Voice done: 12 lines, 49.3s of speech, 4 new requests

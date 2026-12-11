@@ -1,57 +1,50 @@
-Part 1/3 (hook_hug, khan, invite, armor): 7 lines
-  gemini-2.5-flash-preview-tts: 59.9s audio (request 1/9)
-  new take: 59.9s, 37.6s spoken, 13.0 letters/s
-  cut by speech recognition (text match 88%)
-  line  0:  3.23s spoken (expected ~ 3.0s), pause after 1.20s  वो गले मिलने आया था… और कपड़ों में छुपा 
-  line  1:  4.49s spoken (expected ~ 4.5s), pause after 1.81s  पर उसे नहीं पता था… कि शिवाजी महाराज ने 
-  line  2:  6.93s spoken (expected ~ 6.8s), pause after 1.94s  1659। बीजापुर का सबसे ख़ूँख़ार सेनापति अ
-  line  3:  8.73s spoken (expected ~ 8.2s), pause after 2.17s  सोचिए… आपके सामने वो आदमी है, जिसने आपकी
-  line  4:  4.66s spoken (expected ~ 4.9s), pause after 2.06s  अफ़ज़ल ने संदेश भेजा — अकेले मिलो, सुलह 
-  line  5:  1.32s spoken (expected ~ 1.5s), pause after 1.94s  महाराज बोले — मैं जाऊँगा।
-  line  6:  8.22s spoken (expected ~ 8.6s), pause after 0.00s  मिलने से पहले उन्होंने कुर्ते के नीचे लो
-    line  0 final 3.87s
-    line  1 final 5.45s
-    line  2 final 7.81s
-    line  3 final 10.51s
-    line  4 final 6.18s
-    line  5 final 1.68s
-    line  6 final 9.39s
-Part 2/3 (meet, jiva): 6 lines
-  gemini-2.5-flash-preview-tts: 34.4s audio (request 2/9)
-  new take: 34.4s, 24.6s spoken, 13.6 letters/s
-  cut by speech recognition (text match 86%)
-  line  7:  5.72s spoken (expected ~ 5.9s), pause after 0.70s  10 नवंबर 1659, प्रतापगढ़। सामने दानव जैस
-  line  8:  4.95s spoken (expected ~ 4.6s), pause after 0.65s  अफ़ज़ल ने बाँहें फैलाईं… गले लगाया… और अ
-  line  9:  2.04s spoken (expected ~ 1.8s), pause after 0.43s  खंजर कवच से टकराया… और फिसल गया।
-  line 10:  4.16s spoken (expected ~ 4.0s), pause after 0.44s  उसी पल चला शिवाजी का बाघनख… और विशाल अफ़
-  line 11:  4.38s spoken (expected ~ 4.7s), pause after 0.52s  अफ़ज़ल का अंगरक्षक सैय्यद बंडा तलवार लेक
-  line 12:  3.32s spoken (expected ~ 3.5s), pause after 0.00s  आज भी महाराष्ट्र में कहते हैं — होता जीव
-    line  7 final 7.05s
-    line  8 final 6.22s
-    line  9 final 2.56s
-    line 10 final 4.97s
-    line 11 final 5.06s
-    line 12 final 4.03s
-Part 3/3 (win, end): 3 lines
-  gemini-2.5-flash-preview-tts: 28.5s audio (request 3/9)
-  new take: 28.5s, 17.5s spoken, 12.8 letters/s
+Part 1/3 (hook_mother, tiger, march): 6 lines
+  gemini-2.5-flash-preview-tts: 22.8s audio (request 1/9)
+  new take: 22.8s, 17.0s spoken, 13.7 letters/s
+  cut by speech recognition (text match 83%)
+  line  0:  3.95s spoken (expected ~ 4.0s), pause after 0.52s  अफ़ग़ानिस्तान की माएँ रोते बच्चों को… एक
+  line  1:  1.87s spoken (expected ~ 1.8s), pause after 0.51s  चुप हो जा… वरना हरि सिंह आ जाएगा!
+  line  2:  3.36s spoken (expected ~ 3.5s), pause after 0.36s  कहते हैं, शिकार पर एक बाघ उन पर झपट पड़ा
+  line  3:  2.70s spoken (expected ~ 2.6s), pause after 0.57s  फिर भी हरि सिंह ने उस बाघ को… अकेले मार 
+  line  4:  1.35s spoken (expected ~ 1.2s), pause after 0.60s  तभी से नाम पड़ा — नलवा।
+  line  5:  3.73s spoken (expected ~ 3.9s), pause after 0.00s  रणजीत सिंह के इस सेनापति ने मुल्तान, कश्
+    line  0 final 4.71s
+    line  1 final 2.32s
+    line  2 final 3.88s
+    line  3 final 3.25s
+    line  4 final 1.63s
+    line  5 final 4.41s
+Part 2/3 (khyber, jamrud): 4 lines
+  gemini-2.5-flash-preview-tts: 136.0s audio (request 2/9)
+  new take REJECTED (attempt 1): 136s long, far more than its text needs (limit 47s)
+  gemini-2.5-flash-preview-tts: 22.4s audio (request 3/9)
+  new take: 22.4s, 15.7s spoken, 12.7 letters/s
   cut by speech recognition (text match 89%)
-  line 13:  5.15s spoken (expected ~ 4.4s), pause after 3.29s  एक इशारे पर जंगल से मावले टूट पड़े… और अ
-  line 14:  6.07s spoken (expected ~ 6.1s), pause after 3.39s  और वो बाघनख? माना जाता है, वो आज भी मौजू
-  line 15:  6.29s spoken (expected ~ 7.0s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जो मानता है 
-    line 13 final 6.10s
-    line 14 final 6.91s
-    line 15 final 7.40s
-Voice done: 16 lines, 95.2s of speech, 3 new requests
+  line  6:  3.77s spoken (expected ~ 3.2s), pause after 0.48s  सदियों से हमलावर ख़ैबर दर्रे से भारत में
+  line  7:  3.80s spoken (expected ~ 3.8s), pause after 0.39s  पर नलवा ने ख़ैबर के मुहाने पर ही… जमरूद 
+  line  8:  4.90s spoken (expected ~ 5.1s), pause after 0.47s  1837… हज़ारों अफ़ग़ान जमरूद पर टूट पड़े।
+  line  9:  3.26s spoken (expected ~ 3.6s), pause after 0.00s  आख़िरी साँसों में बोले — मेरी मौत की ख़ब
+    line  6 final 4.34s
+    line  7 final 4.80s
+    line  8 final 6.07s
+    line  9 final 4.24s
+Part 3/3 (twist, end): 2 lines
+  gemini-2.5-flash-preview-tts: 14.0s audio (request 4/9)
+  new take: 14.0s, 8.2s spoken, 12.9 letters/s
+  cut by speech recognition (text match 90%)
+  line 10:  4.44s spoken (expected ~ 4.3s), pause after 2.06s  कहा जाता है, दुश्मन को लगा नलवा ज़िंदा ह
+  line 11:  3.78s spoken (expected ~ 4.0s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए, जो सोचता है 
+    line 10 final 5.19s
+    line 11 final 4.43s
+Voice done: 12 lines, 49.3s of speech, 4 new requests
 
-Length 101.2s (pauses x1.0, voice speed x1.000)
-  hook_hug      9.77s  0.00-3.87  4.02-9.47
-  khan         19.02s  0.15-7.96  8.16-18.67
-  invite        8.61s  0.15-6.33  6.53-8.21
-  armor         9.89s  0.15-9.54
-  meet         22.00s  0.15-7.20  7.40-13.62  13.77-16.33  16.63-21.60
-  jiva          9.84s  0.15-5.21  5.41-9.44
-  win          13.86s  0.15-6.25  6.55-13.46
-  end           8.25s  0.15-7.55
-Rendered 8 scenes in 132s
-Final: 22 - Shivaji Maharaj - Afzal Khan.mp4 101.3s (timeline 101.2s) 55.4 MB
+Length 54.0s (pauses x1.0, voice speed x1.000)
+  hook_mother   7.58s  0.00-4.71  4.91-7.23
+  tiger         9.66s  0.15-4.03  4.18-7.43  7.73-9.36
+  march         4.86s  0.15-4.56
+  khyber        9.79s  0.15-4.49  4.64-9.44
+  jamrud       11.11s  0.15-6.22  6.52-10.76
+  twist         5.64s  0.15-5.34
+  end           5.38s  0.15-4.58
+Rendered 7 scenes in 68s
+Final: 29 - Hari Singh Nalwa - Jamrud 1837.mp4 54.0s (timeline 54.0s) 35.8 MB
