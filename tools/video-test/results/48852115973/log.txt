@@ -1,0 +1,10 @@
+
+=== FLUX.1-schnell start image (ZeroGPU) ===
+  endpoints: {"/infer": ["prompt", "seed", "randomize_seed", "width", "height", "num_inference_steps"]}
+  start image out/start.webp
+  OK in 5s
+
+=== Wan 2.2 14B image-to-video fast (ZeroGPU) ===
+  endpoints: {"/generate_video": ["input_image", "prompt", "steps", "negative_prompt", "duration_seconds", "guidance_scale", "guidance_scale_2", "seed", "randomize_seed"]}
+  saved out/wan2.2-14B-i2v.mp4 1010735 bytes
+  OK in 42s
