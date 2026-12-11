@@ -4,7 +4,9 @@ on:
     branches: [claude/video-route-test]
   workflow_dispatch:
     inputs:
-      routes: {description: "routes to try", default: "flux wan14 wan5 ltx"}
+      routes: {description: "routes to try", default: "flux ltx"}
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -14,8 +16,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q gradio_client
-      - run: python tools/video-test/test.py ${{ inputs.routes || 'flux wan14 wan5 ltx' }}
+      - run: python tools/video-test/test.py ${{ inputs.routes || 'flux ltx' }}
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: video-test, path: out/}
+      - if: always()
+        run: |
+          mkdir -p tools/video-test/results/$GITHUB_RUN_ID && cp -r out/* tools/video-test/results/$GITHUB_RUN_ID/ || true
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add tools/video-test/results && git commit -m "Video test results $GITHUB_RUN_ID" && git push || true

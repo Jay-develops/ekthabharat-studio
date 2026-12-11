@@ -80,17 +80,19 @@ def wan5_t2v():
 def ltx():
     c = api("Lightricks/ltx-video-distilled")
     eps = c.view_api(return_format="dict", print_info=False)["named_endpoints"]
-    ep = next((k for k in eps if "text_to_video" in k or "t2v" in k), None) or next(k for k in eps if "generat" in k)
+    ep = "/image_to_video" if start_img else "/text_to_video"
     params = {p["parameter_name"]: p for p in eps[ep]["parameters"]}
     kw = {}
     for n, p in params.items():
         if n == "prompt": kw[n] = PROMPT
-        elif "image" in n or "video" in n: kw[n] = None
+        elif "image" in n: kw[n] = handle_file(start_img["p"]) if start_img else None
+        elif "video" in n: kw[n] = None
         elif p.get("parameter_has_default"): kw[n] = p["parameter_default"]
     for n in params:
         if "height" in n: kw[n] = 704
         if "width" in n: kw[n] = 480
         if "duration" in n: kw[n] = 5
+        if n == "mode": kw[n] = "image-to-video" if start_img else "text-to-video"
     say("  calling", ep, {k: (str(v)[:40]) for k, v in kw.items()})
     save(c.predict(api_name=ep, **kw), "ltx-distilled-t2v.mp4")
 
@@ -98,4 +100,4 @@ which = sys.argv[1:] or ["flux", "wan14", "wan5", "ltx"]
 if "flux" in which: route("FLUX.1-schnell start image (ZeroGPU)", flux)
 if "wan14" in which and start_img: route("Wan 2.2 14B image-to-video fast (ZeroGPU)", wan14_i2v)
 if "wan5" in which: route("Wan 2.2 5B text-to-video (ZeroGPU)", wan5_t2v)
-if "ltx" in which: route("LTX-Video distilled text-to-video (ZeroGPU)", ltx)
+if "ltx" in which and ("flux" not in which or start_img): route("LTX-Video distilled text-to-video (ZeroGPU)", ltx)
