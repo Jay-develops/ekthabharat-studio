@@ -1,0 +1,19 @@
+name: video-test
+on:
+  workflow_dispatch:
+    inputs:
+      routes: {description: "routes to try", default: "flux wan14 wan5 ltx"}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q gradio_client
+      - run: python tools/video-test/test.py ${{ inputs.routes }}
+        env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: video-test, path: out/}
