@@ -34,7 +34,10 @@ def route(name, fn):
         say(f"  FAILED after {time.time()-t:.0f}s: {type(e).__name__}: {str(e)[:600]}")
 
 def api(space):
-    c = Client(space, hf_token=TOK, verbose=False)
+    try:
+        c = Client(space, token=TOK, verbose=False)
+    except TypeError:
+        c = Client(space, hf_token=TOK, verbose=False)
     info = c.view_api(return_format="dict", print_info=False)
     say("  endpoints:", json.dumps({k: [p.get("parameter_name") for p in v.get("parameters", [])]
                                     for k, v in info.get("named_endpoints", {}).items()})[:1500])
