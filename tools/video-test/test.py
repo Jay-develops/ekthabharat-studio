@@ -53,12 +53,13 @@ def flux():
     if isinstance(p, dict): p = p.get("path")
     dst = OUT / "start.webp"; shutil.copy(p, dst); start_img["p"] = str(dst); say("  start image", dst)
 
-def wan14_i2v():
+def wan14_i2v(prompt=None, name="wan2.2-14B-i2v.mp4"):
+    prompt = prompt or PROMPT
     c = api("zerogpu-aoti/wan2-2-fp8da-aoti-faster")
     eps = list(c.view_api(return_format="dict", print_info=False)["named_endpoints"])
     ep = "/generate_video" if "/generate_video" in eps else eps[0]
-    r = c.predict(handle_file(start_img["p"]), PROMPT, 4, "", 5.0, 1, 1, 42, False, api_name=ep)
-    save(r, "wan2.2-14B-i2v.mp4")
+    r = c.predict(handle_file(start_img["p"]), prompt, 4, "", 5.0, 1, 1, 42, False, api_name=ep)
+    save(r, name)
 
 def wan5_t2v():
     c = api("Wan-AI/Wan-2.2-5B")

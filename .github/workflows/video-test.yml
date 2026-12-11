@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q gradio_client
-      - run: python tools/video-test/test.py ${{ inputs.routes || 'flux ltx' }}
+      - run: python tools/video-test/test.py ${{ inputs.routes || 'flux wan14' }}
         env: {HF_TOKEN: "${{ secrets.HF_TOKEN }}"}
       - if: always()
         uses: actions/upload-artifact@v4
