@@ -8,6 +8,9 @@ on:
       shots: {description: "shot numbers from 0 (story.SHOTS)", default: "3 4"}
       steps: {description: "sampling steps", default: "30"}
       machine: {description: "NvidiaTeslaT4 or NvidiaTeslaP100", default: "NvidiaTeslaT4"}
+  # Jay's yes (Dec 12): retry every 6 hours during Dec 13 IST until 2 test clips exist.
+  schedule:
+    - cron: "0 0,6,12,18 13 12 *"
 
 permissions:
   contents: write
@@ -19,15 +22,21 @@ jobs:
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-      SHOTS: ${{ inputs.shots }}
-      STEPS: ${{ inputs.steps }}
-      MACHINE: ${{ inputs.machine }}
+      SHOTS: ${{ inputs.shots || '3 4' }}
+      STEPS: ${{ inputs.steps || '30' }}
+      MACHINE: ${{ inputs.machine || 'NvidiaTeslaT4' }}
       VIDEO: v30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
+      - name: Skip if the test clips already exist
+        if: github.event_name == 'schedule'
+        run: |
+          n=$(ls history/kaggle_test/*/*.mp4 2>/dev/null | wc -l)
+          if [ "$n" -ge 2 ]; then echo "Test clips already exist ($n), not retrying"; echo "SKIP=1" >> $GITHUB_ENV; fi
       - name: Check the Kaggle secrets
+        if: env.SKIP != '1'
         run: |
           [ -n "$KAGGLE_USERNAME" ] || { echo "MISSING SECRET: KAGGLE_USERNAME"; exit 1; }
           [ -n "$KAGGLE_KEY" ] || { echo "MISSING SECRET: KAGGLE_KEY"; exit 1; }
@@ -37,6 +46,7 @@ jobs:
           kaggle --version
           kaggle kernels list --mine --page-size 1 && echo "Kaggle sign-in OK"
       - name: Push and run the Kaggle script
+        if: env.SKIP != '1'
         run: |
           python tools/kaggle/make_kernel.py
           kaggle kernels push -p kaggle_kernel 2>&1 | tee push.txt
@@ -50,7 +60,7 @@ jobs:
           mkdir -p kout && kaggle kernels output $K -p kout || true
           ls -la kout; cat kout/log.txt 2>/dev/null || cat kout/*.log 2>/dev/null | tail -80
       - name: Keep the clips
-        if: always()
+        if: always() && env.SKIP != '1'
         run: |
           d=history/kaggle_test/$GITHUB_RUN_ID; mkdir -p $d
           cp kout/*.mp4 kout/log.txt $d/ 2>/dev/null || true
