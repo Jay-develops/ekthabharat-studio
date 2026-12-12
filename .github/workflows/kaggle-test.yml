@@ -32,7 +32,9 @@ jobs:
           [ -n "$KAGGLE_USERNAME" ] || { echo "MISSING SECRET: KAGGLE_USERNAME"; exit 1; }
           [ -n "$KAGGLE_KEY" ] || { echo "MISSING SECRET: KAGGLE_KEY"; exit 1; }
           echo "user: $KAGGLE_USERNAME (key length ${#KAGGLE_KEY})"
-          pip install -q kaggle gradio_client
+          pip install -q kaggle six gradio_client
+          case "$KAGGLE_KEY" in KGAT_*) echo "KAGGLE_API_TOKEN=$KAGGLE_KEY" >> $GITHUB_ENV; export KAGGLE_API_TOKEN=$KAGGLE_KEY; echo 'new-style API token';; esac
+          kaggle --version
           kaggle kernels list --mine --page-size 1 && echo "Kaggle sign-in OK"
       - name: Push and run the Kaggle script
         run: |
