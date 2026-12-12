@@ -39,11 +39,12 @@ jobs:
       - name: Push and run the Kaggle script
         run: |
           python tools/kaggle/make_kernel.py
-          kaggle kernels push -p kaggle_kernel
+          kaggle kernels push -p kaggle_kernel 2>&1 | tee push.txt
+          if grep -qiE "error|too new|denied|invalid" push.txt; then echo "KAGGLE REFUSED THE JOB: $(cat push.txt)"; exit 1; fi
           K="$KAGGLE_USERNAME/etb-wan-test"
           for i in $(seq 1 330); do
             s=$(kaggle kernels status $K 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
-            echo "$s" | grep -qiE "complete|error|cancel" && break
+            echo "$s" | grep -qiE "complete|error|cancel|not found|search for one" && break
             sleep 60
           done
           mkdir -p kout && kaggle kernels output $K -p kout || true
