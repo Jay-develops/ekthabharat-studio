@@ -1,0 +1,57 @@
+name: Ek Tha Bharat - Wan clips on Kaggle (test)
+
+# Test of Kaggle's free GPU for the AI clips: pushes a private Kaggle script that makes Wan 2.2 TI2V-5B clips
+# from the same first frames as the Hugging Face route, waits for it and keeps the clips in history/kaggle_test/.
+on:
+  workflow_dispatch:
+    inputs:
+      shots: {description: "shot numbers from 0 (story.SHOTS)", default: "3 4"}
+      steps: {description: "sampling steps", default: "30"}
+      machine: {description: "NvidiaTeslaT4 or NvidiaTeslaP100", default: "NvidiaTeslaT4"}
+
+permissions:
+  contents: write
+
+jobs:
+  kaggle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      SHOTS: ${{ inputs.shots }}
+      STEPS: ${{ inputs.steps }}
+      MACHINE: ${{ inputs.machine }}
+      VIDEO: v30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - name: Check the Kaggle secrets
+        run: |
+          [ -n "$KAGGLE_USERNAME" ] || { echo "MISSING SECRET: KAGGLE_USERNAME"; exit 1; }
+          [ -n "$KAGGLE_KEY" ] || { echo "MISSING SECRET: KAGGLE_KEY"; exit 1; }
+          echo "user: $KAGGLE_USERNAME (key length ${#KAGGLE_KEY})"
+          pip install -q kaggle gradio_client
+          kaggle kernels list --mine --page-size 1 && echo "Kaggle sign-in OK"
+      - name: Push and run the Kaggle script
+        run: |
+          python tools/kaggle/make_kernel.py
+          kaggle kernels push -p kaggle_kernel
+          K="$KAGGLE_USERNAME/etb-wan-test"
+          for i in $(seq 1 330); do
+            s=$(kaggle kernels status $K 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
+            echo "$s" | grep -qiE "complete|error|cancel" && break
+            sleep 60
+          done
+          mkdir -p kout && kaggle kernels output $K -p kout || true
+          ls -la kout; cat kout/log.txt 2>/dev/null || cat kout/*.log 2>/dev/null | tail -80
+      - name: Keep the clips
+        if: always()
+        run: |
+          d=history/kaggle_test/$GITHUB_RUN_ID; mkdir -p $d
+          cp kout/*.mp4 kout/log.txt $d/ 2>/dev/null || true
+          cp kout/*.log $d/ 2>/dev/null || true
+          git config user.name "etb-bot"; git config user.email "etb-bot@users.noreply.github.com"
+          git add history/kaggle_test && git commit -q -m "Kaggle Wan test results $GITHUB_RUN_ID" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
