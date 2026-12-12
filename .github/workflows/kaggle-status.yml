@@ -1,0 +1,14 @@
+name: Ek Tha Bharat - Kaggle job status
+on: workflow_dispatch
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - run: |
+          pip install -q kaggle six
+          kaggle kernels status "$KAGGLE_USERNAME/etb-wan-test" || true
+          kaggle kernels list --mine --page-size 5 || true
