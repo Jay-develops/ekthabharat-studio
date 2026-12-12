@@ -11,7 +11,7 @@ on:
         description: "Video folder in history/videos with SHOTS in its story.py, e.g. v30"
         default: ""
   schedule:
-    - cron: "23 */4 * * *"    # carries on unfinished videos when the free GPU quota is back
+    - cron: "23 * * * *"      # hourly; carries on unfinished videos when the free GPU quota is back
 
 permissions:
   contents: write
