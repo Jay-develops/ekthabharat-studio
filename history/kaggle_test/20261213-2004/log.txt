@@ -1,0 +1,10 @@
+[      0s] GPU: Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+[     51s] torch 2.11.0+cu130 cuda True
+[    334s] GPUs: 2
+[    353s] loaded WanImageToVideoPipeline text encoder on cuda:1 | cuda:0 used GB 12.8
+[    405s] shot 4: out of memory at 121 frames
+[   1229s] shot 4: 480x832 81 frames @ 24 fps in 876s
+[   1285s] shot 5: out of memory at 121 frames
+[   2122s] shot 5: 480x832 81 frames @ 24 fps in 892s
+[   2122s] end
