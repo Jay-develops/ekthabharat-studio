@@ -1,0 +1,36 @@
+[      0s] GPU: Tesla T4, 15360 MiB
+Tesla T4, 15360 MiB
+[     49s] torch 2.11.0+cu130 cuda True
+[    346s] GPUs: 2
+[    365s] loaded WanImageToVideoPipeline text encoder on cuda:1 | cuda:0 used GB 12.8
+[    373s] shot 4 FAILED after 8s:
+/dist-packages/diffusers/utils/peft_utils.py", line 352, in wrapper
+    result = forward_fn(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py", line 704, in forward
+    hidden_states = block(hidden_states, encoder_hidden_states, timestep_proj, rotary_emb)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py", line 472, in forward
+    self.scale_shift_table.unsqueeze(0) + temb.float()
+                                          ~~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.88 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.06 GiB is free. Including non-PyTorch memory, this process has 13.50 GiB memory in use. Of the allocated memory 13.29 GiB is allocated by PyTorch, and 86.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[    377s] shot 5 FAILED after 4s:
+/dist-packages/diffusers/utils/peft_utils.py", line 352, in wrapper
+    result = forward_fn(self, *args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py", line 704, in forward
+    hidden_states = block(hidden_states, encoder_hidden_states, timestep_proj, rotary_emb)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py", line 472, in forward
+    self.scale_shift_table.unsqueeze(0) + temb.float()
+                                          ~~~~~~~~~~^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.88 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.10 GiB is free. Including non-PyTorch memory, this process has 13.46 GiB memory in use. Of the allocated memory 13.29 GiB is allocated by PyTorch, and 46.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+
+[    377s] end

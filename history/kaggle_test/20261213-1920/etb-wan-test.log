@@ -1,0 +1,146 @@
+[{"stream_name":"stdout","time":0.876711307,"data":"[      0s] GPU: Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stdout","time":0.876756875,"data":"Tesla T4, 15360 MiB\n"}
+,{"stream_name":"stderr","time":26.107867285,"data":"ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.\n"}
+,{"stream_name":"stderr","time":26.107905743,"data":"litellm 1.109.1 requires huggingface-hub\u003c2.0,\u003e=0.34.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.107912358,"data":"datasets 4.8.5 requires huggingface-hub\u003c2.0,\u003e=0.25.0, but you have huggingface-hub 2.7.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.107916845,"data":"moviepy 1.0.3 requires decorator\u003c5.0,\u003e=4.0.2, but you have decorator 5.3.1 which is incompatible.\n"}
+,{"stream_name":"stderr","time":26.107921351,"data":"gradio 6.30.0 requires pillow\u003c13.0,\u003e=8.0, but you have pillow 13.0.0 which is incompatible.\n"}
+,{"stream_name":"stderr","time":39.382061975,"data":"Disabling torchao because diffusers requires `torchao\u003e=0.15.0` but found version 0.10.0. Upgrade it with `pip install -U 'torchao\u003e=0.15.0'`.\n"}
+,{"stream_name":"stdout","time":50.269782571,"data":"[     49s] torch 2.11.0+cu130 cuda True\n"}
+,{"stream_name":"stderr","time":50.350494926,"data":"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py:205: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.\n"}
+,{"stream_name":"stderr","time":50.350542695,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":50.367962976,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":79.092435742,"data":"The config attributes {'clip_output': False} were passed to AutoencoderKLWan, but are not expected and will be ignored. Please verify your config.json configuration file.\n"}
+,{"stream_name":"stderr","time":79.278527907,"data":"/usr/local/lib/python3.13/dist-packages/diffusers/utils/deprecation_utils.py:23: FutureWarning: `torch_dtype` is deprecated and will be removed in version 1.0.0. Please use `dtype` instead.\n"}
+,{"stream_name":"stderr","time":79.278570322,"data":"  deprecate(\"torch_dtype\", \"1.0.0\", _TORCH_DTYPE_DEPRECATION_MESSAGE)\n"}
+,{"stream_name":"stderr","time":222.407455064,"data":"\rFetching 18 files:   0%|          | 0/18 [00:00\u003c?, ?it/s]\rFetching 18 files:  44%|████▍     | 8/18 [00:00\u003c00:00, 19.06it/s]\rFetching 18 files:  50%|█████     | 9/18 [00:10\u003c00:00, 19.06it/s]\rFetching 18 files:  56%|█████▌    | 10/18 [00:56\u003c00:58,  7.37s/it]\rFetching 18 files:  72%|███████▏  | 13/18 [02:23\u003c01:15, 15.16s/it]\rFetching 18 files: 100%|██████████| 18/18 [02:23\u003c00:00,  7.95s/it]\n"}
+,{"stream_name":"stderr","time":224.668992946,"data":"\rLoading pipeline components...:   0%|          | 0/5 [00:00\u003c?, ?it/s]\rLoading pipeline components...:  20%|██        | 1/5 [00:01\u003c00:07,  1.99s/it]\n"}
+,{"stream_name":"stderr","time":225.234113395,"data":"\rLoading weights:   0%|          | 0/242 [00:00\u003c?, ?it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.505256305,"data":"\rLoading weights:   0%|          | 1/242 [00:00\u003c02:16,  1.77it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":226.919008488,"data":"\rLoading weights:   3%|▎         | 7/242 [00:01\u003c00:58,  4.02it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":227.839586025,"data":"\rLoading weights:   5%|▌         | 13/242 [00:02\u003c00:33,  6.76it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":228.26591029,"data":"\rLoading weights:   7%|▋         | 17/242 [00:03\u003c00:39,  5.67it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":228.384727944,"data":"\rLoading weights:   8%|▊         | 19/242 [00:03\u003c00:40,  5.44it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":229.428668534,"data":"\rLoading weights:  10%|▉         | 23/242 [00:03\u003c00:28,  7.82it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":229.748935871,"data":"\rLoading weights:  11%|█         | 27/242 [00:04\u003c00:37,  5.77it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":229.958796378,"data":"\rLoading weights:  12%|█▏        | 29/242 [00:05\u003c00:36,  5.86it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":230.903886321,"data":"\rLoading weights:  14%|█▎        | 33/242 [00:05\u003c00:26,  7.80it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":231.285182229,"data":"\rLoading weights:  15%|█▌        | 37/242 [00:06\u003c00:33,  6.06it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":231.420523407,"data":"\rLoading weights:  16%|█▌        | 39/242 [00:06\u003c00:34,  5.89it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":231.558294695,"data":"\rLoading weights:  18%|█▊        | 43/242 [00:06\u003c00:24,  8.25it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":232.238151132,"data":"\rLoading weights:  19%|█▊        | 45/242 [00:06\u003c00:21,  9.04it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":232.563697065,"data":"\rLoading weights:  19%|█▉        | 47/242 [00:07\u003c00:31,  6.16it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":232.678076082,"data":"\rLoading weights:  20%|██        | 49/242 [00:07\u003c00:31,  6.16it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":232.826979472,"data":"\rLoading weights:  22%|██▏       | 53/242 [00:08\u003c00:20,  9.30it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":233.656520946,"data":"\rLoading weights:  23%|██▎       | 55/242 [00:08\u003c00:18, 10.00it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":233.906231305,"data":"\rLoading weights:  24%|██▎       | 57/242 [00:08\u003c00:32,  5.65it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":234.186587176,"data":"\rLoading weights:  24%|██▍       | 59/242 [00:09\u003c00:29,  6.12it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":235.085070509,"data":"\rLoading weights:  26%|██▌       | 63/242 [00:09\u003c00:22,  8.08it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":235.377762331,"data":"\rLoading weights:  28%|██▊       | 67/242 [00:10\u003c00:28,  6.18it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":235.616128517,"data":"\rLoading weights:  29%|██▊       | 69/242 [00:10\u003c00:27,  6.31it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":235.744717736,"data":"\rLoading weights:  32%|███▏      | 77/242 [00:10\u003c00:14, 11.39it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":235.848877942,"data":"\rLoading weights:  36%|███▌      | 87/242 [00:11\u003c00:07, 19.67it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":235.97958812,"data":"\rLoading weights:  39%|███▉      | 95/242 [00:11\u003c00:05, 26.90it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":236.480253068,"data":"\rLoading weights:  41%|████▏     | 100/242 [00:11\u003c00:04, 29.00it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":237.754255702,"data":"\rLoading weights:  43%|████▎     | 105/242 [00:11\u003c00:07, 19.44it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":238.074278856,"data":"\rLoading weights:  45%|████▌     | 109/242 [00:13\u003c00:14,  8.90it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":239.072628501,"data":"\rLoading weights:  48%|████▊     | 115/242 [00:13\u003c00:11, 10.76it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":239.589788937,"data":"\rLoading weights:  49%|████▉     | 118/242 [00:14\u003c00:17,  7.22it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":240.478866647,"data":"\rLoading weights:  51%|█████     | 123/242 [00:14\u003c00:15,  7.84it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":240.881855304,"data":"\rLoading weights:  52%|█████▏    | 127/242 [00:15\u003c00:17,  6.56it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":240.991506819,"data":"\rLoading weights:  53%|█████▎    | 129/242 [00:16\u003c00:18,  6.24it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":242.04551169,"data":"\rLoading weights:  55%|█████▍    | 133/242 [00:16\u003c00:12,  8.41it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":242.352903777,"data":"\rLoading weights:  57%|█████▋    | 137/242 [00:17\u003c00:17,  6.12it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":242.570300933,"data":"\rLoading weights:  57%|█████▋    | 139/242 [00:17\u003c00:16,  6.19it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":242.671574322,"data":"\rLoading weights:  59%|█████▉    | 143/242 [00:17\u003c00:12,  7.99it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":243.527601669,"data":"\rLoading weights:  60%|█████▉    | 145/242 [00:18\u003c00:10,  9.04it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":243.930798968,"data":"\rLoading weights:  61%|██████    | 147/242 [00:18\u003c00:17,  5.56it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":244.041092472,"data":"\rLoading weights:  62%|██████▏   | 149/242 [00:19\u003c00:17,  5.40it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":244.15407831,"data":"\rLoading weights:  63%|██████▎   | 153/242 [00:19\u003c00:10,  8.24it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":244.971019032,"data":"\rLoading weights:  64%|██████▍   | 155/242 [00:19\u003c00:09,  9.36it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":245.278736813,"data":"\rLoading weights:  65%|██████▍   | 157/242 [00:20\u003c00:15,  5.56it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":245.512239682,"data":"\rLoading weights:  66%|██████▌   | 159/242 [00:20\u003c00:14,  5.77it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":245.718441054,"data":"\rLoading weights:  67%|██████▋   | 163/242 [00:20\u003c00:09,  8.03it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":246.57923931,"data":"\rLoading weights:  68%|██████▊   | 165/242 [00:21\u003c00:09,  8.36it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":246.871238568,"data":"\rLoading weights:  69%|██████▉   | 167/242 [00:21\u003c00:14,  5.08it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":247.106310266,"data":"\rLoading weights:  70%|██████▉   | 169/242 [00:22\u003c00:13,  5.45it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":248.042958493,"data":"\rLoading weights:  71%|███████▏  | 173/242 [00:22\u003c00:08,  7.69it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":248.144616126,"data":"\rLoading weights:  73%|███████▎  | 177/242 [00:23\u003c00:11,  5.90it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":248.358919343,"data":"\rLoading weights:  74%|███████▎  | 178/242 [00:23\u003c00:10,  6.19it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":248.55039417,"data":"\rLoading weights:  74%|███████▍  | 179/242 [00:23\u003c00:10,  5.91it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":249.424203309,"data":"\rLoading weights:  76%|███████▌  | 183/242 [00:23\u003c00:06,  8.77it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":249.615766856,"data":"\rLoading weights:  77%|███████▋  | 187/242 [00:24\u003c00:08,  6.45it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":249.778756977,"data":"\rLoading weights:  78%|███████▊  | 188/242 [00:24\u003c00:08,  6.26it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":249.914448467,"data":"\rLoading weights:  78%|███████▊  | 189/242 [00:25\u003c00:08,  6.24it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":250.16081997,"data":"\rLoading weights:  80%|███████▉  | 193/242 [00:25\u003c00:04,  9.81it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":250.940052605,"data":"\rLoading weights:  81%|████████  | 195/242 [00:25\u003c00:05,  9.33it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":251.105643351,"data":"\rLoading weights:  81%|████████▏ | 197/242 [00:26\u003c00:08,  5.52it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":251.230986364,"data":"\rLoading weights:  82%|████████▏ | 198/242 [00:26\u003c00:07,  5.60it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":251.411353438,"data":"\rLoading weights:  82%|████████▏ | 199/242 [00:26\u003c00:07,  5.92it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":251.564789151,"data":"\rLoading weights:  84%|████████▍ | 203/242 [00:26\u003c00:04,  9.48it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":252.538274526,"data":"\rLoading weights:  85%|████████▍ | 205/242 [00:26\u003c00:03, 10.23it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":252.77301665,"data":"\rLoading weights:  86%|████████▌ | 207/242 [00:27\u003c00:07,  4.87it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":253.061232089,"data":"\rLoading weights:  86%|████████▋ | 209/242 [00:28\u003c00:05,  5.54it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":253.98241694,"data":"\rLoading weights:  88%|████████▊ | 213/242 [00:28\u003c00:03,  7.58it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":254.096172093,"data":"\rLoading weights:  90%|████████▉ | 217/242 [00:29\u003c00:04,  5.87it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":254.399436342,"data":"\rLoading weights:  90%|█████████ | 218/242 [00:29\u003c00:03,  6.12it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":254.507807569,"data":"\rLoading weights:  90%|█████████ | 219/242 [00:29\u003c00:04,  5.43it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":254.648854844,"data":"\rLoading weights:  92%|█████████▏| 223/242 [00:29\u003c00:02,  8.93it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":255.51714872,"data":"\rLoading weights:  93%|█████████▎| 225/242 [00:29\u003c00:01,  9.82it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":255.834760559,"data":"\rLoading weights:  94%|█████████▍| 227/242 [00:30\u003c00:02,  5.31it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":256.027170083,"data":"\rLoading weights:  95%|█████████▍| 229/242 [00:31\u003c00:02,  5.54it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":256.295204824,"data":"\rLoading weights:  96%|█████████▋| 233/242 [00:31\u003c00:01,  8.16it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":257.093949584,"data":"\rLoading weights:  97%|█████████▋| 235/242 [00:31\u003c00:00,  7.98it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":257.30229799,"data":"\rLoading weights:  98%|█████████▊| 237/242 [00:32\u003c00:00,  5.13it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":265.328304431,"data":"\rLoading weights:  99%|█████████▉| 239/242 [00:32\u003c00:00,  5.86it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":265.328770533,"data":"\rLoading weights: 100%|██████████| 242/242 [00:40\u003c00:00,  1.08s/it]\u001b[A\rLoading weights: 100%|██████████| 242/242 [00:40\u003c00:00,  5.95it/s]\n"}
+,{"stream_name":"stderr","time":267.136936658,"data":"\rLoading pipeline components...:  40%|████      | 2/5 [00:43\u003c01:14, 24.95s/it]\rLoading pipeline components...:  60%|██████    | 3/5 [00:44\u003c00:28, 14.28s/it]\n"}
+,{"stream_name":"stderr","time":286.811884105,"data":"\rLoading checkpoint shards:   0%|          | 0/5 [00:00\u003c?, ?it/s]\u001b[A\n"}
+,{"stream_name":"stderr","time":306.225616145,"data":"\rLoading checkpoint shards:  20%|██        | 1/5 [00:19\u003c01:18, 19.67s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":326.127411913,"data":"\rLoading checkpoint shards:  40%|████      | 2/5 [00:39\u003c00:58, 19.52s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":345.572985388,"data":"\rLoading checkpoint shards:  60%|██████    | 3/5 [00:58\u003c00:39, 19.69s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":347.038072773,"data":"\rLoading checkpoint shards:  80%|████████  | 4/5 [01:18\u003c00:19, 19.60s/it]\u001b[A\n"}
+,{"stream_name":"stderr","time":347.038417248,"data":"\rLoading checkpoint shards: 100%|██████████| 5/5 [01:19\u003c00:00, 13.06s/it]\u001b[A\rLoading checkpoint shards: 100%|██████████| 5/5 [01:19\u003c00:00, 15.98s/it]\n"}
+,{"stream_name":"stderr","time":347.108894629,"data":"\rLoading pipeline components...:  80%|████████  | 4/5 [02:04\u003c00:40, 40.24s/it]\rLoading pipeline components...: 100%|██████████| 5/5 [02:04\u003c00:00, 24.94s/it]\n"}
+,{"stream_name":"stdout","time":347.170680297,"data":"[    346s] GPUs: 2\n"}
+,{"stream_name":"stdout","time":365.723379726,"data":"[    365s] loaded WanImageToVideoPipeline text encoder on cuda:1 | cuda:0 used GB 12.8\n"}
+,{"stream_name":"stderr","time":373.493869956,"data":"\r  0%|          | 0/30 [00:00\u003c?, ?it/s]\r  0%|          | 0/30 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":373.505129028,"data":"[    373s] shot 4 FAILED after 8s:\n"}
+,{"stream_name":"stdout","time":373.50515155,"data":"/dist-packages/diffusers/utils/peft_utils.py\", line 352, in wrapper\n"}
+,{"stream_name":"stdout","time":373.505157127,"data":"    result = forward_fn(self, *args, **kwargs)\n"}
+,{"stream_name":"stdout","time":373.505161659,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py\", line 704, in forward\n"}
+,{"stream_name":"stdout","time":373.505171687,"data":"    hidden_states = block(hidden_states, encoder_hidden_states, timestep_proj, rotary_emb)\n"}
+,{"stream_name":"stdout","time":373.505174981,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":373.50517796,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":373.505180877,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":373.505183815,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":373.50518672,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":373.505189561,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py\", line 472, in forward\n"}
+,{"stream_name":"stdout","time":373.505192427,"data":"    self.scale_shift_table.unsqueeze(0) + temb.float()\n"}
+,{"stream_name":"stdout","time":373.505195135,"data":"                                          ~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":373.505200817,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.88 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.06 GiB is free. Including non-PyTorch memory, this process has 13.50 GiB memory in use. Of the allocated memory 13.29 GiB is allocated by PyTorch, and 86.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":373.505218225,"data":"\n"}
+,{"stream_name":"stderr","time":377.464781482,"data":"\r  0%|          | 0/30 [00:00\u003c?, ?it/s]\r  0%|          | 0/30 [00:00\u003c?, ?it/s]\n"}
+,{"stream_name":"stdout","time":377.466887692,"data":"[    377s] shot 5 FAILED after 4s:\n"}
+,{"stream_name":"stdout","time":377.466908238,"data":"/dist-packages/diffusers/utils/peft_utils.py\", line 352, in wrapper\n"}
+,{"stream_name":"stdout","time":377.46691354,"data":"    result = forward_fn(self, *args, **kwargs)\n"}
+,{"stream_name":"stdout","time":377.466918657,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py\", line 704, in forward\n"}
+,{"stream_name":"stdout","time":377.466923871,"data":"    hidden_states = block(hidden_states, encoder_hidden_states, timestep_proj, rotary_emb)\n"}
+,{"stream_name":"stdout","time":377.466928832,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1779, in _wrapped_call_impl\n"}
+,{"stream_name":"stdout","time":377.466933831,"data":"    return self._call_impl(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":377.466938744,"data":"           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stdout","time":377.466943353,"data":"  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1790, in _call_impl\n"}
+,{"stream_name":"stdout","time":377.466948465,"data":"    return forward_call(*args, **kwargs)\n"}
+,{"stream_name":"stdout","time":377.466953249,"data":"  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_wan.py\", line 472, in forward\n"}
+,{"stream_name":"stdout","time":377.466971892,"data":"    self.scale_shift_table.unsqueeze(0) + temb.float()\n"}
+,{"stream_name":"stdout","time":377.466976558,"data":"                                          ~~~~~~~~~~^^\n"}
+,{"stream_name":"stdout","time":377.466981112,"data":"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.88 GiB. GPU 0 has a total capacity of 14.56 GiB of which 1.10 GiB is free. Including non-PyTorch memory, this process has 13.46 GiB memory in use. Of the allocated memory 13.29 GiB is allocated by PyTorch, and 46.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n"}
+,{"stream_name":"stdout","time":377.466987135,"data":"\n"}
+,{"stream_name":"stdout","time":377.540010346,"data":"[    377s] end\n"}
+,{"stream_name":"stderr","time":385.53827537,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":385.538308237,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":385.773719885,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":385.773747375,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":386.819294118,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":387.775994459,"data":"[NbConvertApp] Writing 298130 bytes to __results__.html\n"}
+]
