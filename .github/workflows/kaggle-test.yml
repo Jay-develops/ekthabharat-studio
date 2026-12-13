@@ -8,9 +8,9 @@ on:
       shots: {description: "shot numbers from 0 (story.SHOTS)", default: "3 4"}
       steps: {description: "sampling steps", default: "30"}
       machine: {description: "NvidiaTeslaT4 or NvidiaTeslaP100", default: "NvidiaTeslaT4"}
-  # Jay's yes (Dec 12): retry every 6 hours during Dec 13 IST until 2 test clips exist.
+  # Jay's yes (Dec 12): retry until 2 test clips exist (Dec 14 tries after the first job sat queued).
   schedule:
-    - cron: "0 0,6,12,18 13 12 *"
+    - cron: "10 3,9,15 14 12 *"
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ concurrency: {group: kaggle-test, cancel-in-progress: false}
 jobs:
   kaggle:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 20
     env:
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
@@ -48,26 +48,16 @@ jobs:
           case "$KAGGLE_KEY" in KGAT_*) echo "KAGGLE_API_TOKEN=$KAGGLE_KEY" >> $GITHUB_ENV; export KAGGLE_API_TOKEN=$KAGGLE_KEY; echo 'new-style API token';; esac
           kaggle --version
           kaggle kernels list --mine --page-size 1 && echo "Kaggle sign-in OK"
-      - name: Push and run the Kaggle script
+      - name: Push the Kaggle script (the pull job collects the clips later)
         if: env.SKIP != '1'
         run: |
+          K="$KAGGLE_USERNAME/etb-wan-test"
+          st=$(kaggle kernels status $K 2>&1 | tail -1); echo "current: $st"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && echo "$st" | grep -qiE "queued|running"; then echo "A test is already queued or running, not pushing again"; exit 0; fi
           python tools/kaggle/make_kernel.py
           kaggle kernels push -p kaggle_kernel 2>&1 | tee push.txt
           if grep -qiE "error|too new|denied|invalid" push.txt; then echo "KAGGLE REFUSED THE JOB: $(cat push.txt)"; exit 1; fi
-          K="$KAGGLE_USERNAME/etb-wan-test"
-          for i in $(seq 1 330); do
-            s=$(kaggle kernels status $K 2>&1 | tail -1); echo "$(date -u +%H:%M) $s"
-            echo "$s" | grep -qiE "complete|error|cancel|not found|search for one" && break
-            sleep 60
-          done
-          mkdir -p kout && kaggle kernels output $K -p kout || true
-          ls -la kout; cat kout/log.txt 2>/dev/null || cat kout/*.log 2>/dev/null | tail -80
-      - name: Keep the clips
-        if: always() && env.SKIP != '1'
-        run: |
-          d=history/kaggle_test/$GITHUB_RUN_ID; mkdir -p $d
-          cp kout/*.mp4 kout/log.txt $d/ 2>/dev/null || true
-          cp kout/*.log $d/ 2>/dev/null || true
+          date -u +%FT%TZ > /tmp/pushed; echo "pushed at $(cat /tmp/pushed)"
+          mkdir -p history/kaggle_test && echo "$(cat /tmp/pushed) shots=$SHOTS steps=$STEPS machine=$MACHINE run=$GITHUB_RUN_ID" >> history/kaggle_test/pushes.txt
           git config user.name "etb-bot"; git config user.email "etb-bot@users.noreply.github.com"
-          git add history/kaggle_test && git commit -q -m "Kaggle Wan test results $GITHUB_RUN_ID" || exit 0
-          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
+          git add history/kaggle_test && git commit -q -m "Kaggle test pushed" && for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done

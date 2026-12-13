@@ -1,0 +1,41 @@
+name: Ek Tha Bharat - collect Kaggle test clips
+
+# Short check every 30 minutes: when the Kaggle test script has finished, pull its clips and log into
+# history/kaggle_test/<date>/. Does nothing once 2 clips exist.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/30 * 13-16 12 *"
+
+permissions:
+  contents: write
+
+concurrency: {group: kaggle-pull, cancel-in-progress: false}
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+      KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and collect
+        run: |
+          n=$(ls history/kaggle_test/*/*.mp4 2>/dev/null | wc -l)
+          [ "$n" -ge 2 ] && { echo "clips already collected ($n)"; exit 0; }
+          pip install -q kaggle six
+          K="$KAGGLE_USERNAME/etb-wan-test"
+          st=$(kaggle kernels status $K 2>&1 | tail -1); echo "status: $st"
+          echo "$(date -u +%FT%TZ) $st" >> /tmp/s
+          echo "$st" | grep -qiE "complete|error|cancel" || { echo "not finished yet"; exit 0; }
+          d=history/kaggle_test/$(date -u +%Y%m%d-%H%M); mkdir -p kout $d
+          kaggle kernels output $K -p kout || true
+          ls -la kout
+          cp kout/*.mp4 kout/*.txt kout/*.log $d/ 2>/dev/null || true
+          echo "$st" > $d/status.txt
+          git config user.name "etb-bot"; git config user.email "etb-bot@users.noreply.github.com"
+          git add history/kaggle_test && git commit -q -m "Kaggle test output" || exit 0
+          for i in 1 2 3; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
