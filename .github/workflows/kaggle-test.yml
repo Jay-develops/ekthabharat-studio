@@ -15,6 +15,9 @@ on:
 permissions:
   contents: write
 
+# A later retry waits for a running test instead of restarting the Kaggle job.
+concurrency: {group: kaggle-test, cancel-in-progress: false}
+
 jobs:
   kaggle:
     runs-on: ubuntu-latest
