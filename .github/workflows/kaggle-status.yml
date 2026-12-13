@@ -10,5 +10,6 @@ jobs:
     steps:
       - run: |
           pip install -q kaggle six
+          kaggle --version; kaggle quota || true
           kaggle kernels status "$KAGGLE_USERNAME/etb-wan-test" || true
           kaggle kernels list --mine --page-size 5 || true
