@@ -41,21 +41,29 @@ try:
         pass
     te = pipe.text_encoder
     log("loaded", kind, "text encoder on", TE_DEV, "| cuda:0 used GB", round(torch.cuda.memory_allocated(0) / 1e9, 1))
-    H, W, N, FPS = int(os.environ.get("H", 1280)), int(os.environ.get("W", 704)), 121, 24
+    H, W, FPS = 832, 480, 24  # 704x1280 left only 1 GB free on a 15 GB T4; 480x832 is also what the Hugging Face clips use
     for s in SHOTS:
         k = s["k"]
         urllib.request.urlretrieve(s["image_url"], f"/kaggle/working/{k:02d}.png")
         img = Image.open(f"/kaggle/working/{k:02d}.png").convert("RGB").resize((W, H))
         t = time.time()
         try:
-            pipe.register_modules(text_encoder=te)
+            img = img.resize((W, H)); pipe.register_modules(text_encoder=te)
             with torch.no_grad():
                 pe, ne = pipe.encode_prompt(prompt=s["prompt"], negative_prompt=s["neg"], do_classifier_free_guidance=True, device=TE_DEV)
             pe, ne = pe.to("cuda:0", dtype), ne.to("cuda:0", dtype)
             pipe.register_modules(text_encoder=None)  # so the pipeline runs on cuda:0
-            out = pipe(image=img, prompt_embeds=pe, negative_prompt_embeds=ne, height=H, width=W, num_frames=N,
-                       num_inference_steps=int(s.get("steps", 30)), guidance_scale=5.0,
-                       generator=torch.Generator("cpu").manual_seed(42 + k)).frames[0]
+            out = None
+            for N in (121, 81):  # 5 s, or 3.4 s if 5 s still runs out of memory
+                try:
+                    out = pipe(image=img, prompt_embeds=pe, negative_prompt_embeds=ne, height=H, width=W, num_frames=N,
+                               num_inference_steps=int(s.get("steps", 30)), guidance_scale=5.0,
+                               generator=torch.Generator("cpu").manual_seed(42 + k)).frames[0]
+                    break
+                except torch.OutOfMemoryError:
+                    log(f"shot {k + 1}: out of memory at {N} frames"); torch.cuda.empty_cache()
+            if out is None:
+                raise RuntimeError("out of memory at every length")
             export_to_video(out, f"/kaggle/working/kaggle-shot-{k + 1}.mp4", fps=FPS)
             log(f"shot {k + 1}: {W}x{H} {N} frames @ {FPS} fps in {time.time() - t:.0f}s")
         except Exception:
