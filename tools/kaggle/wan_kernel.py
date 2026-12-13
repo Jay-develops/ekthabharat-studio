@@ -2,6 +2,7 @@
 # for shots of an Ek Tha Bharat video, from the same first frames and prompts as history/wan.py.
 # SHOTS_JSON is filled in by the GitHub workflow. Everything is logged to log.txt.
 import json, os, subprocess, sys, time, traceback, urllib.request
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 T0 = time.time()
 LOG = open("/kaggle/working/log.txt", "w")
 def log(*a):
@@ -26,12 +27,20 @@ try:
         log("I2V pipeline class failed:", repr(e)[:300])
         from diffusers import WanPipeline as P
         pipe = P.from_pretrained(mid, vae=vae, torch_dtype=dtype); kind = "WanPipeline"
-    pipe.enable_model_cpu_offload()
+    # The text encoder (umt5-xxl, ~11 GB) and the video model (~10 GB) don't fit one 15 GB T4 together, and
+    # cpu offload ran out of memory. Kaggle's "T4 x2" has two cards: text encoder on the second, video model on the first.
+    ngpu = torch.cuda.device_count(); log("GPUs:", ngpu)
+    TE_DEV = torch.device("cuda:1" if ngpu > 1 else "cpu")
+    if TE_DEV.type == "cpu":
+        pipe.text_encoder.to(torch.float32)
+    pipe.text_encoder.to(TE_DEV)
+    pipe.transformer.to("cuda:0"); pipe.vae.to("cuda:0")
     try:
         pipe.vae.enable_tiling()
     except Exception:
         pass
-    log("loaded", kind)
+    te = pipe.text_encoder
+    log("loaded", kind, "text encoder on", TE_DEV, "| cuda:0 used GB", round(torch.cuda.memory_allocated(0) / 1e9, 1))
     H, W, N, FPS = int(os.environ.get("H", 1280)), int(os.environ.get("W", 704)), 121, 24
     for s in SHOTS:
         k = s["k"]
@@ -39,7 +48,12 @@ try:
         img = Image.open(f"/kaggle/working/{k:02d}.png").convert("RGB").resize((W, H))
         t = time.time()
         try:
-            out = pipe(image=img, prompt=s["prompt"], negative_prompt=s["neg"], height=H, width=W, num_frames=N,
+            pipe.register_modules(text_encoder=te)
+            with torch.no_grad():
+                pe, ne = pipe.encode_prompt(prompt=s["prompt"], negative_prompt=s["neg"], do_classifier_free_guidance=True, device=TE_DEV)
+            pe, ne = pe.to("cuda:0", dtype), ne.to("cuda:0", dtype)
+            pipe.register_modules(text_encoder=None)  # so the pipeline runs on cuda:0
+            out = pipe(image=img, prompt_embeds=pe, negative_prompt_embeds=ne, height=H, width=W, num_frames=N,
                        num_inference_steps=int(s.get("steps", 30)), guidance_scale=5.0,
                        generator=torch.Generator("cpu").manual_seed(42 + k)).frames[0]
             export_to_video(out, f"/kaggle/working/kaggle-shot-{k + 1}.mp4", fps=FPS)
