@@ -66,11 +66,11 @@ SHOTS = [
           "mouth of a mountain pass, a saffron flag on the fort, mountains behind",
           "workers lift stones and the fort walls rise, the saffron flag waves, the general watches proudly, camera slowly rises"),
     ([8], f"night battle, thousands of Afghan warriors storming the walls of a stone fort with ladders, fire and smoke, "
-          f"{HERO} fighting on the rampart, wounded, blood on his armour",
-          "chaotic battle, warriors climb ladders, the general swings his sword, then is struck and staggers, sparks and smoke"),
-    ([9], f"inside a dim stone fort chamber lit by one torch, {HERO} lying badly wounded on a cot, gripping the hand of a "
+          f"{HERO} fighting fiercely on the rampart, torchlight on his armour",
+          "chaotic battle, warriors climb ladders, the general swings his sword and drives them back, then steadies himself against the wall, sparks and smoke"),
+    ([9], f"inside a dim stone fort chamber lit by one torch, {HERO} resting exhausted on a cot, armour loosened, gripping the hand of a "
           "young Sikh soldier kneeling beside him",
-          "the dying general lifts his head slightly and whispers to the soldier, the soldier nods with tears in his eyes, the torch flickers"),
+          "the tired general lifts his head slightly and speaks quietly to the soldier, the soldier nods with tears in his eyes, the torch flickers"),
     ([10], "dawn, a stone fort at the mouth of a mountain pass, a saffron Sikh flag still flying high on its tower, an Afghan "
            "army in the foreground hesitating, looking up at the fort in fear",
            "the flag flutters in the wind, the Afghan soldiers lower their weapons and slowly step back, sunrise light grows"),
