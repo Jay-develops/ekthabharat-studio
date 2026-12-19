@@ -47,7 +47,10 @@ def path_of(r):
 
 def quota_hit(e):
     s = str(e).lower()
-    return "quota" in s or "exceeded" in s and "gpu" in s
+    return "quota" in s or ("exceeded" in s and "gpu" in s) or "run out" in s
+
+
+IMG = getattr(story, "IMG", "schnell")   # "dev": sharper FLUX.1-dev pictures (videos 31+)
 
 
 def make_image(k, desc):
@@ -55,8 +58,11 @@ def make_image(k, desc):
     if out.exists():
         return out
     prompt = f"{story.STYLE}. {desc}"
-    r = client(IMG_SPACE).predict(prompt=prompt, seed=1000 + k, randomize_seed=False, width=576, height=1024,
-                                  num_inference_steps=4, api_name="/infer")
+    if IMG == "dev":
+        r = client("black-forest-labs/FLUX.1-dev").predict(prompt, 1000 + k, False, 768, 1344, 3.5, 24, api_name="/infer")
+    else:
+        r = client(IMG_SPACE).predict(prompt=prompt, seed=1000 + k, randomize_seed=False, width=576, height=1024,
+                                      num_inference_steps=4, api_name="/infer")
     from PIL import Image
     Image.open(path_of(r)).convert("RGB").save(out)
     log(f"  picture {out.name}")
@@ -76,19 +82,25 @@ def make_clip(k, img, motion, desc):
     return out
 
 
+def done(k):
+    """A still shot (no motion) only needs its picture; build_wan.py moves the camera over it."""
+    return (DIR / f"{k:02d}.mp4").exists() or (not story.SHOTS[k][2] and (DIR / f"{k:02d}.png").exists())
+
+
 def main():
     DIR.mkdir(parents=True, exist_ok=True)
     shots = story.SHOTS
     stopped = ""
     for k, (lines, desc, motion) in enumerate(shots):
-        if (DIR / f"{k:02d}.mp4").exists():
+        if done(k):
             continue
         log(f"Shot {k + 1}/{len(shots)}: lines {lines}")
         for attempt in (1, 2):
             t = time.time()
             try:
                 img = make_image(k, desc)
-                make_clip(k, img, motion, desc)
+                if motion:
+                    make_clip(k, img, motion, desc)
                 log(f"  done in {time.time() - t:.0f}s")
                 break
             except Exception as e:  # noqa: BLE001
@@ -99,7 +111,7 @@ def main():
                 time.sleep(20)
         if stopped:
             break
-    left = [k for k in range(len(shots)) if not (DIR / f"{k:02d}.mp4").exists()]
+    left = [k for k in range(len(shots)) if not done(k)]
     status = {"video": story.VIDEO, "shots": len(shots), "left": left, "note": stopped,
               "at": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())}
     (DIR / "status.json").write_text(json.dumps(status, indent=1) + "\n")

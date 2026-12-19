@@ -25,9 +25,33 @@ def probe(p):
                                 capture_output=True, text=True).stdout)
 
 
+MOVES = ["in", "left", "out", "right", "in", "up"]
+
+
+def still(k, dur, out):
+    """A still picture with a quick camera move (push in, pull out or pan), 1080x1920 at 30 fps."""
+    n = max(2, int(round(dur * FPS))); z0, z1 = 1.0, 1.16
+    mv = (getattr(story, "SHOT_MOVES", {}) or {}).get(k) or MOVES[k % len(MOVES)]
+    if mv == "out":
+        z0, z1 = z1, z0
+    z = f"{z0}+({z1}-{z0})*on/{n}"
+    cx, cy = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    if mv in ("left", "right"):
+        z = "1.14"; sgn = "" if mv == "left" else "-"
+        cx = f"(iw-iw/zoom)/2{'+' if mv == 'left' else '-'}(iw-iw/zoom)/2*(1-2*on/{n})"
+    if mv == "up":
+        z = "1.14"; cy = f"(ih-ih/zoom)*(1-on/{n})"
+    vf = (f"scale=2160:3840:flags=lanczos,zoompan=z='{z}':x='{cx}':y='{cy}':d={n}:s={W}x{H}:fps={FPS},"
+          f"unsharp=5:5:0.5:5:5:0.0,eq=contrast=1.06:saturation=1.1,vignette=PI/5,format=yuv420p")
+    run("ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(DIR / f"{k:02d}.png"), "-vf", vf, "-frames:v", str(n),
+        "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "17", str(out))
+
+
 def segment(k, dur, out):
     """Clip k fitted to dur seconds, 1080x1920 at 30 fps."""
     src = DIR / f"{k:02d}.mp4"
+    if not story.SHOTS[k][2] or not src.exists():
+        return still(k, dur, out)
     L = probe(src) - 0.05
     f = dur / L
     if f > 1.03:      # slower: make in-between frames first so the motion stays smooth
@@ -105,7 +129,17 @@ def overlay_video(ev, total, out):
                 else:
                     l, tt, r, bb = dr.textbbox((0, 0), t, font=f_cap, stroke_width=7)
                     x = (W - (r - l)) // 2; y = H - 560 - (bb - tt)
-                    dr.text((x - l, y - tt), t, font=f_cap, fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+                    G = set(getattr(story, "GOLD", [])); P = "।…!?,—\"'"
+                    gold = [wd for wd in t.split(" ") if wd.strip(P) in G]
+                    if not gold:
+                        dr.text((x - l, y - tt), t, font=f_cap, fill=(255, 255, 255, 255), stroke_width=7, stroke_fill=(0, 0, 0, 255))
+                    else:   # key words in gold, the rest white, drawn word by word
+                        sp = dr.textlength(" ", font=f_cap); cx = x - l
+                        for wd in t.split(" "):
+                            isg = wd.strip(P) in G
+                            dr.text((cx, y - tt), wd, font=f_cap, fill=(255, 205, 40, 255) if isg else (255, 255, 255, 255),
+                                    stroke_width=7, stroke_fill=(0, 0, 0, 255))
+                            cx += dr.textlength(wd, font=f_cap) + sp
             p = d / f"c{len(cache):03d}.png"; im.save(p); cache[on] = p
         rows.append((cache[on], b - a))
     lst = "".join(f"file '{p}'\nduration {dur:.3f}\n" for p, dur in rows) + f"file '{rows[-1][0]}'\n"
@@ -128,7 +162,7 @@ def main():
         d = bounds[k + 1] - bounds[k]
         out = OUT / f"seg{k:02d}.mp4"
         segment(k, d, out)
-        print(f"  shot {k:2d} {d:5.2f}s (clip x{d / (probe(DIR / f'{k:02d}.mp4') - 0.05):.2f})", flush=True)
+        print(f"  shot {k:2d} {d:5.2f}s", flush=True)
         segs.append(out)
     (OUT / "segs.txt").write_text("".join(f"file '{p.name}'\n" for p in segs))
     run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(OUT / "segs.txt"), "-c", "copy", str(OUT / "pic.mp4"))
