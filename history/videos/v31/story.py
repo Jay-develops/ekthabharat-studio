@@ -64,11 +64,13 @@ SHOTS = [
           "army halted below in the fog, cold blue light, ominous", ""),
     ([1], "close-up of a frightened Afghan warrior's face with a dark turban and beard, staring up at a fort in the morning fog, "
           "hundreds of warriors behind him hesitating", ""),
-    ([2], f"{HERO} as a young man in his twenties, in tall jungle grass at dusk, a huge Bengal tiger leaping at him out of the "
-          "grass, claws out, mid-air", ""),
+    ([2], "action shot at dusk in tall jungle grass: a huge Bengal tiger in mid-air leaping onto a young bearded Sikh warrior "
+          "in a dark blue turban and saffron tunic, the warrior thrown backwards with his arms up in shock, claws inches from him, "
+          "motion blur, dust and grass flying", ""),
     ([3], "close-up of a curved sword spinning through the air above tall grass at dusk, a tiger's paw in the foreground", ""),
-    ([4], f"{HERO} as a young man, wrestling a huge Bengal tiger with his bare hands in tall grass, gripping its jaws, dust in "
-          "golden evening light, raw strength", ""),
+    ([4], "a young bearded Sikh warrior in a dark blue turban and saffron tunic on the ground locked in a fierce struggle with "
+          "a huge Bengal tiger, his bare hands forcing its open jaws apart, muscles straining, face roaring with effort, dust "
+          "and grass flying in golden evening light", ""),
     ([5], f"heroic low-angle portrait of {HERO} standing tall at sunrise, a saffron flag behind him, looking into the distance", ""),
     ([6], "night, inside a mud-brick house in an Afghan mountain village, a mother in a dark shawl holding her crying small "
           "child beside an oil lamp, glancing fearfully at the wooden door", ""),
