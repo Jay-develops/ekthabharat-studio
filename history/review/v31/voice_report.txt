@@ -1,0 +1,77 @@
+Part 1/3 (hook, tiger, fear): 8 lines
+  gemini-2.5-flash-preview-tts: 32.4s audio (request 1/9)
+  new take: 32.4s, 19.3s spoken, 12.2 letters/s
+  cut by speech recognition (text match 82%)
+  line  0:  3.26s spoken (expected ~ 3.0s), pause after 0.91s  1837… उनका सेनापति मर चुका था।
+  line  1:  3.31s spoken (expected ~ 3.7s), pause after 1.15s  फिर भी हज़ारों अफ़ग़ान… उस क़िले में घुस
+  line  2:  2.45s spoken (expected ~ 2.4s), pause after 0.91s  कहते हैं, जवानी में एक बाघ उन पर झपटा।
+  line  3:  1.11s spoken (expected ~ 1.2s), pause after 0.89s  तलवार हाथ से छूट गई…
+  line  4:  2.37s spoken (expected ~ 2.6s), pause after 0.98s  फिर भी उन्होंने बाघ को… अकेले मार गिराया
+  line  5:  2.20s spoken (expected ~ 2.0s), pause after 1.12s  तभी से नाम पड़ा… हरि सिंह नलवा।
+  line  6:  2.31s spoken (expected ~ 2.5s), pause after 0.98s  अफ़ग़ान माएँ रोते बच्चों से कहती थीं…
+  line  7:  2.33s spoken (expected ~ 2.0s), pause after 0.00s  चुप हो जा… वरना हरि सिंह आ जाएगा!
+    line  0 final 4.38s
+    line  1 final 4.10s
+    line  2 final 2.92s
+    line  3 final 1.28s
+    line  4 final 2.86s
+    line  5 final 2.56s
+    line  6 final 2.45s
+    line  7 final 2.68s
+Part 2/3 (khyber, trap, rise, order): 11 lines
+  gemini-2.5-flash-preview-tts: 46.2s audio (request 2/9)
+  new take: 46.2s, 21.4s spoken, 13.3 letters/s
+  speech recognition did not line up (text match 79%) - using pause matching
+  cut by pause matching
+  line  8:  3.23s spoken (expected ~ 2.7s), pause after 1.42s  सदियों से हमलावर ख़ैबर से भारत में घुसते
+  line  9:  2.48s spoken (expected ~ 2.5s), pause after 1.80s  नलवा ने वहीं… जमरूद का क़िला खड़ा कर दिय
+  line 10:  3.12s spoken (expected ~ 3.3s), pause after 1.93s  अप्रैल 1837… क़िले में बस कुछ सौ सिपाही।
+  line 11:  1.82s spoken (expected ~ 1.7s), pause after 2.12s  और सामने… हज़ारों अफ़ग़ान।
+  line 12:  1.57s spoken (expected ~ 1.4s), pause after 1.94s  और नलवा… बीमार पड़े थे।
+  line 13:  1.53s spoken (expected ~ 1.4s), pause after 1.76s  पर ख़बर सुनते ही… वो उठे…
+  line 14:  1.51s spoken (expected ~ 1.6s), pause after 1.85s  और सीधे दुश्मन पर टूट पड़े!
+  line 15:  1.45s spoken (expected ~ 1.7s), pause after 1.83s  अफ़ग़ान फ़ौज पीछे हटने लगी…
+  line 16:  1.27s spoken (expected ~ 1.6s), pause after 3.22s  तभी… उन्हें गोलियाँ लगीं।
+  line 17:  1.57s spoken (expected ~ 1.8s), pause after 1.94s  आख़िरी साँसों में हुक्म दिया…
+  line 18:  1.85s spoken (expected ~ 2.0s), pause after 0.00s  मेरी मौत की ख़बर… किसी को मत देना।
+    line  8 final 3.69s
+    line  9 final 2.99s
+    line 10 final 3.79s
+    line 11 final 2.25s
+    line 12 final 2.05s
+    line 13 final 1.97s
+    line 14 final 1.77s
+    line 15 final 1.67s
+    line 16 final 1.64s
+    line 17 final 1.65s
+    line 18 final 2.28s
+Part 3/3 (twist, end): 6 lines
+  gemini-2.5-flash-preview-tts: bad response 'content' {
+  "candidates": [
+    {
+      "finishReason": "OTHER",
+      "index": 0
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 314,
+    "totalTokenCount": 314,
+    "promptTokensDetails": [
+      {
+
+  gemini-2.5-flash-preview-tts: 31.6s audio (request 4/9)
+  new take: 31.6s, 14.7s spoken, 12.2 letters/s
+  cut by speech recognition (text match 87%)
+  line 19:  2.78s spoken (expected ~ 2.5s), pause after 3.06s  रात भर… क़िले पर उनका झंडा लहराता रहा।
+  line 20:  1.73s spoken (expected ~ 1.8s), pause after 2.01s  सुबह अफ़ग़ानों ने ऊपर देखा…
+  line 21:  2.47s spoken (expected ~ 2.6s), pause after 2.02s  कहा जाता है, उन्हें लगा… नलवा ज़िंदा है।
+  line 22:  2.50s spoken (expected ~ 2.5s), pause after 2.44s  और वो आगे नहीं बढ़े… जब तक मदद नहीं आ गई
+  line 23:  1.86s spoken (expected ~ 1.6s), pause after 2.55s  जो मर कर भी… क़िला बचा गया।
+  line 24:  3.31s spoken (expected ~ 3.7s), pause after 0.00s  ये कहानी उस दोस्त को भेजिए… जिसे लगता है
+    line 19 final 3.26s
+    line 20 final 1.90s
+    line 21 final 2.88s
+    line 22 final 2.98s
+    line 23 final 2.27s
+    line 24 final 4.00s
+Voice done: 25 lines, 66.3s of speech, 4 new requests
